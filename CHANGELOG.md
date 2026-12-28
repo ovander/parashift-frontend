@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.5] - 2026-12-29
+
+Fix release: planning, tablets and readable text. **Upgrading from v3.0.4:** no API release and no build
+setting to change.
+
 ### Added
 
 - "Publishing" in the manager's menu: the page that generates and publishes a week had no link.
