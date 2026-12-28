@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-28
+
+Security release. **Upgrading from v3.0.0:** no API release and no build setting to change.
+
 ### Security
 
 - `vue-i18n` 11, `axios` and `follow-redirects` updated: fixes the high-severity advisories `npm audit`
