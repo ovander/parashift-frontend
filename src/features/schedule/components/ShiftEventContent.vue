@@ -6,7 +6,7 @@
       <span class="flex-1 min-w-0 font-medium text-[11px] truncate">{{ event.title }}</span>
       <i
         v-if="needsCover"
-        class="pi pi-user-minus text-[10px] text-rose-400 flex-shrink-0"
+        class="pi pi-user-minus text-[10px] flex-shrink-0"
         :title="t('schedule.shift.needsCoverTooltip')"
       />
       <i
@@ -16,7 +16,7 @@
       />
     </div>
     <!-- Row 2: time range -->
-    <span v-if="timeLabel" class="text-[9px] text-white/70 truncate">{{ timeLabel }}</span>
+    <span v-if="timeLabel" class="text-[9px] text-white truncate">{{ timeLabel }}</span>
   </div>
 </template>
 
@@ -46,9 +46,9 @@ const timeLabel = computed(() => {
 
 const violationIcon = computed(() => {
   switch (worstSev.value) {
-    case 'BLOCKING': return 'pi pi-ban text-red-600'
-    case 'WARNING':  return 'pi pi-exclamation-triangle text-amber-500'
-    case 'INFO':     return 'pi pi-info-circle text-blue-400'
+    case 'BLOCKING': return 'pi pi-ban'
+    case 'WARNING':  return 'pi pi-exclamation-triangle'
+    case 'INFO':     return 'pi pi-info-circle'
     default: return ''
   }
 })

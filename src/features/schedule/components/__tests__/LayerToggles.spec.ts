@@ -57,7 +57,7 @@ describe('LayerToggles.vue', () => {
 
     const buttons = wrapper.findAll('button')
     const aiButton = buttons[3]
-    expect(aiButton.classes()).not.toContain('bg-brand-500')
+    expect(aiButton.classes()).not.toContain('bg-brand-700')
   })
 
   it('clicking coverage toggles its active state', async () => {
@@ -71,7 +71,7 @@ describe('LayerToggles.vue', () => {
     const coverageButton = buttons[1]
 
     // Initially active (has brand background)
-    expect(coverageButton.classes('bg-brand-500')).toBe(true)
+    expect(coverageButton.classes('bg-brand-700')).toBe(true)
 
     // Click to toggle
     await coverageButton.trigger('click')
@@ -79,7 +79,7 @@ describe('LayerToggles.vue', () => {
 
     // Now should be inactive
     const updatedButtons = wrapper.findAll('button')
-    expect(updatedButtons[1].classes('bg-brand-500')).toBe(false)
+    expect(updatedButtons[1].classes('bg-brand-700')).toBe(false)
   })
 
   it('clicking core does nothing (stays active)', async () => {
@@ -93,7 +93,7 @@ describe('LayerToggles.vue', () => {
     const coreButton = buttons[0]
 
     // Initially active (has brand background)
-    expect(coreButton.classes('bg-brand-500')).toBe(true)
+    expect(coreButton.classes('bg-brand-700')).toBe(true)
 
     // Click (should do nothing)
     await coreButton.trigger('click')
@@ -101,7 +101,7 @@ describe('LayerToggles.vue', () => {
 
     // Still active
     const updatedButtons = wrapper.findAll('button')
-    expect(updatedButtons[0].classes('bg-brand-500')).toBe(true)
+    expect(updatedButtons[0].classes('bg-brand-700')).toBe(true)
   })
 
   it('active layers have brand styling class', () => {
@@ -114,9 +114,9 @@ describe('LayerToggles.vue', () => {
     const buttons = wrapper.findAll('button')
 
     // Core, coverage, and violations are active by default - check they have brand-500 class
-    expect(buttons[0].element.className).toContain('bg-brand-500')
-    expect(buttons[1].element.className).toContain('bg-brand-500')
-    expect(buttons[2].element.className).toContain('bg-brand-500')
+    expect(buttons[0].element.className).toContain('bg-brand-700')
+    expect(buttons[1].element.className).toContain('bg-brand-700')
+    expect(buttons[2].element.className).toContain('bg-brand-700')
   })
 
   it('inactive layers have gray styling class', async () => {

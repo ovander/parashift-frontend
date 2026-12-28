@@ -71,7 +71,7 @@
               @change="markHoursDirty"
             />
           </template>
-          <span v-else class="text-sm text-gray-300 italic">–</span>
+          <span v-else class="text-sm text-gray-400 italic">–</span>
         </div>
       </div>
     </section>
@@ -129,7 +129,7 @@
               >
                 {{ req.required_role }}
               </span>
-              <span v-else class="text-gray-300 italic text-xs">{{ t('config.coverage.anyRole') }}</span>
+              <span v-else class="text-gray-400 italic text-xs">{{ t('config.coverage.anyRole') }}</span>
             </span>
             <div class="flex gap-1">
               <Button icon="pi pi-pencil" text rounded size="small" @click="openEditDialog(req)" />
@@ -257,8 +257,8 @@
               class="grid grid-cols-[120px_90px_90px_80px] gap-2 px-3 py-1.5 border-b border-gray-100 last:border-b-0 items-center"
             >
               <span>{{ row.label }}</span>
-              <span :class="row.open ? 'text-gray-700' : 'text-gray-300'">{{ row.open ? row.open_time : '—' }}</span>
-              <span :class="row.open ? 'text-gray-700' : 'text-gray-300'">{{ row.open ? row.close_time : '—' }}</span>
+              <span :class="row.open ? 'text-gray-700' : 'text-gray-400'">{{ row.open ? row.open_time : '—' }}</span>
+              <span :class="row.open ? 'text-gray-700' : 'text-gray-400'">{{ row.open ? row.close_time : '—' }}</span>
               <span :class="row.open ? 'text-green-600' : 'text-gray-400'">{{ row.open ? 'open' : 'closed' }}</span>
             </div>
           </div>

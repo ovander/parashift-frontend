@@ -8,6 +8,15 @@ import Tooltip from 'primevue/tooltip'
 import 'primeicons/primeicons.css'
 
 // ParaShift brand: sky-blue palette (brand.500 = #0ea5e9)
+// Aura's 500 and 600 shades are below a contrast of 4.5:1 with white, so text and filled buttons use 700.
+const HUES = { info: 'sky', success: 'green', warn: 'orange', help: 'purple', danger: 'red' }
+const eachHue = <T>(style: (hue: string) => T) =>
+  Object.fromEntries(Object.entries(HUES).map(([severity, hue]) => [severity, style(hue)]))
+const textOnly = eachHue((hue) => ({ color: `{${hue}.700}` }))
+const notices = {
+  info: { color: '{blue.700}' }, success: { color: '{green.700}' }, warn: { color: '{yellow.700}' }, error: { color: '{red.700}' },
+}
+
 const ParaShiftPreset = definePreset(Aura, {
   semantic: {
     primary: {
@@ -23,6 +32,29 @@ const ParaShiftPreset = definePreset(Aura, {
       900: '{sky.900}',
       950: '{sky.950}',
     },
+    colorScheme: {
+      light: {
+        primary: { color: '{primary.700}', hoverColor: '{primary.800}', activeColor: '{primary.900}' },
+      },
+    },
+  },
+  components: {
+    button: {
+      colorScheme: {
+        light: {
+          root: eachHue((hue) => ({
+            background: `{${hue}.700}`, hoverBackground: `{${hue}.800}`, activeBackground: `{${hue}.900}`,
+            borderColor: `{${hue}.700}`, hoverBorderColor: `{${hue}.800}`, activeBorderColor: `{${hue}.900}`,
+          })),
+          outlined: textOnly,
+          text: textOnly,
+        },
+      },
+    },
+    badge:   { colorScheme: { light: eachHue((hue) => ({ background: `{${hue}.700}` })) } },
+    message: { colorScheme: { light: notices } },
+    toast:   { colorScheme: { light: notices } },
+    togglebutton: { colorScheme: { light: { root: { color: '{surface.600}' } } } },
   },
 })
 

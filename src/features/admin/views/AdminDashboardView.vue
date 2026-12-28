@@ -303,7 +303,7 @@ const KpiCard = {
         h('div', { class: 'flex items-end justify-between' }, [
           h('span', { class: `text-3xl font-bold tabular-nums ${c.text}` }, String(props.value)),
           active
-            ? h('span', { class: `text-xs ${c.text} opacity-60 flex items-center gap-1` }, [
+            ? h('span', { class: `text-xs ${c.text} flex items-center gap-1` }, [
                 t('admin.dashboard.view') + ' ',
                 h('i', { class: 'pi pi-arrow-right text-[10px]' }),
               ])

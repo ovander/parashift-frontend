@@ -159,7 +159,7 @@
               <span v-if="data.resource_type" class="text-xs text-gray-600 capitalize">
                 {{ resourceLabel(data.resource_type) }}
               </span>
-              <span v-else class="text-gray-300">—</span>
+              <span v-else class="text-gray-400">—</span>
             </template>
           </Column>
 
@@ -169,7 +169,7 @@
               <span v-if="data.resource_id" class="text-xs font-mono text-gray-400" :title="data.resource_id">
                 {{ data.resource_id.slice(0, 8) }}…
               </span>
-              <span v-else class="text-gray-300">—</span>
+              <span v-else class="text-gray-400">—</span>
             </template>
           </Column>
 

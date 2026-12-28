@@ -6,7 +6,7 @@
       class="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors"
       :class="[
         isActive(layer.key)
-          ? 'bg-brand-500 text-white'
+          ? 'bg-brand-700 text-white'
           : 'text-gray-500 hover:bg-gray-100',
         layer.key === 'core' ? 'cursor-not-allowed opacity-70' : 'cursor-pointer',
       ]"
