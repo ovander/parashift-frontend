@@ -76,7 +76,7 @@ const search = ref('')
 const filteredEmployees = computed(() => {
   const q = search.value.toLowerCase()
   return (employeeStore.employees ?? []).filter(
-    (e) => !q || e.name.toLowerCase().includes(q) || e.job_role.toLowerCase().includes(q)
+    (e) => !q || e.name.toLowerCase().includes(q) || jobRoleLabel(e.job_role).toLowerCase().includes(q)
   )
 })
 

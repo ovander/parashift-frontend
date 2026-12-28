@@ -81,3 +81,13 @@ test('publishing does not promise a notification', async ({ page }) => {
   await page.getByRole('button', { name: 'Publier la semaine' }).click()
   await expect(page.getByRole('dialog')).toContainText('Vous allez publier le planning de la semaine du 2026-03-30')
 })
+
+test('the planning finds an employee by the job title it shows', async ({ page }) => {
+  await open(page, MOCK_MANAGER, 'schedule')
+  const row = page.getByText('Assistant(e) en pharmacie', { exact: true })
+  await expect(row).toBeVisible()
+  await page.getByPlaceholder('Rechercher un employé').fill('assistant(e) en')
+  await expect(row).toBeVisible()
+  await page.getByPlaceholder('Rechercher un employé').fill('caissier')
+  await expect(row).toBeHidden()
+})
