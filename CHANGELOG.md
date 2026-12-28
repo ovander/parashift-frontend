@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
 - Every button of the planning toolbar is on screen, from phone to computer: up to 870 px of it was cut off. On
   a phone or tablet, the display layers are in the side panel.
 - Publishing or editing a published week no longer promises a notification: none is sent.
+- On a tablet held upright, managers and admins have the full width of the screen: the side menu opens from
+  the top bar, as on a phone.
 - The previous and next arrows of the coverage page have a name for screen readers.
 - The version at the bottom of the menu no longer starts with "vv".
 - The app uses the full width of the screen: it stopped at 1126 px, with larger text on computers and a dark
