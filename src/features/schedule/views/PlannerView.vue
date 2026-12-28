@@ -141,12 +141,7 @@ watch(() => ctx.weekStart, loadWeek)
   min-width: 90px;
 }
 
-/*
- * The global style.css sets h2 { color: var(--text-h); font-size: 24px; margin: 0 0 8px }
- * and in dark OS mode --text-h becomes near-white (#f3f4f6), making the title invisible
- * on FC's always-white (#fff) background. Override specifically for the toolbar title so
- * it stays dark and readable regardless of the host app's color scheme.
- */
+/* FullCalendar's own title is too large for the toolbar. */
 .fc .fc-toolbar-title {
   color:       #1e293b !important; /* slate-800 — readable on FC's white bg */
   font-size:   1.2rem  !important;
