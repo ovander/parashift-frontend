@@ -6,6 +6,14 @@
   "week": "Week",
   "previousWeek": "Previous week",
   "nextWeek": "Next week",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "status": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "LIVE": "Live",
+    "ARCHIVED": "Archived"
+  },
   "schemeA": "Schedule A",
   "schemeB": "Schedule B",
   "noShifts": "No shifts this week",
@@ -99,7 +107,7 @@
   },
   "override": {
     "editMode": "Post-publish edit mode",
-    "editModeDescription": "Changes will be logged as overrides. Employees will be notified.",
+    "editModeDescription": "Changes will be logged as overrides.",
     "reasonLabel": "Reason for edit:",
     "reasonPlaceholder": "e.g. Staff called in sick",
     "logButton": "Log Override"
@@ -127,7 +135,7 @@
   },
   "publish": {
     "dialogTitle": "Publish Week Schedule",
-    "description": "Publishing will notify all employees of their shifts for the",
+    "description": "You are about to publish the schedule for the",
     "weekOf": "week of",
     "warnings": "Warnings",
     "totalShifts": "Total shifts",
@@ -158,7 +166,8 @@
     "presetFullReset": "Full reset",
     "presetFullResetTooltip": "Regenerates all weeks: 52 weeks back + 52 weeks forward from today",
     "range": "Range:",
-    "weeks": "weeks",
+    "weeks": "{n} week | {n} weeks",
+    "showPanel": "Show panel",
     "generate": "Generate",
     "aiAssistant": "AI Assistant",
     "operateMode": "Operate",

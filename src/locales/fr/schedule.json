@@ -6,6 +6,14 @@
   "week": "Semaine",
   "previousWeek": "Semaine précédente",
   "nextWeek": "Semaine suivante",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "status": {
+    "DRAFT": "Brouillon",
+    "PUBLISHED": "Publié",
+    "LIVE": "En direct",
+    "ARCHIVED": "Archivé"
+  },
   "schemeA": "Planning A",
   "schemeB": "Planning B",
   "noShifts": "Aucun quart de travail cette semaine",
@@ -99,7 +107,7 @@
   },
   "override": {
     "editMode": "Mode édition post-publication",
-    "editModeDescription": "Les modifications seront enregistrées comme overrides. Les employés seront notifiés.",
+    "editModeDescription": "Les modifications seront enregistrées comme overrides.",
     "reasonLabel": "Motif de la modification :",
     "reasonPlaceholder": "ex. Employé absent pour maladie",
     "logButton": "Enregistrer l'override"
@@ -127,7 +135,7 @@
   },
   "publish": {
     "dialogTitle": "Publier le planning de la semaine",
-    "description": "La publication notifiera tous les employés de leurs quarts pour la",
+    "description": "Vous allez publier le planning de la",
     "weekOf": "semaine du",
     "warnings": "Avertissements",
     "totalShifts": "Total des quarts",
@@ -158,7 +166,8 @@
     "presetFullReset": "Réinitialisation complète",
     "presetFullResetTooltip": "Regénère toutes les semaines : 52 semaines en arrière + 52 semaines en avant depuis aujourd'hui",
     "range": "Plage :",
-    "weeks": "semaines",
+    "weeks": "{n} semaine | {n} semaines",
+    "showPanel": "Afficher le panneau",
     "generate": "Générer",
     "aiAssistant": "Assistant IA",
     "operateMode": "Opérer",

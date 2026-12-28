@@ -66,7 +66,7 @@
               <p class="font-semibold text-gray-900">{{ shift.start_time }} – {{ shift.end_time }}</p>
               <p class="text-sm text-gray-500 mt-0.5">{{ jobRoleLabel(shift.role) }}</p>
             </div>
-            <Tag :severity="shift.status === 'PUBLISHED' ? 'success' : 'warning'" :value="shift.status" />
+            <Tag :severity="shift.status === 'PUBLISHED' ? 'success' : 'warning'" :value="t(`schedule.status.${shift.status}`)" />
           </div>
 
           <div class="mt-3 space-y-2">
@@ -178,8 +178,8 @@
           </div>
           <Tag
             :severity="leaveStatusSeverity(leave.status)"
-            :value="leave.status"
-            class="flex-shrink-0 text-xs capitalize"
+            :value="t(`leave.${leave.status}`)"
+            class="flex-shrink-0 text-xs"
           />
         </div>
       </div>

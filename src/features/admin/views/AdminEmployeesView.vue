@@ -88,8 +88,8 @@
           <Column v-if="!isMobile" :header="t('admin.employees.positionJobRole')" style="width: 210px">
             <template #body="{ data }">
               <div class="flex items-center gap-1.5">
-                <Tag :value="data.position || '—'" :severity="positionSeverity(data.position)" />
-                <span class="text-xs text-gray-500 capitalize">{{ data.job_role || '—' }}</span>
+                <Tag :value="data.position ? t(`employee.position.${data.position}`, data.position) : '—'" :severity="positionSeverity(data.position)" />
+                <span class="text-xs text-gray-500">{{ jobRoleLabel(data.job_role) || '—' }}</span>
               </div>
             </template>
           </Column>
@@ -142,6 +142,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import { useRoute } from 'vue-router'
 import Button    from 'primevue/button'
 import Card      from 'primevue/card'
@@ -155,6 +156,7 @@ import { useBreakpoint } from '@/composables/useBreakpoint'
 
 const { isMobile, isDesktop } = useBreakpoint()
 const { t } = useI18n()
+const { jobRoleLabel } = useJobRole()
 
 interface Employee {
   id: string

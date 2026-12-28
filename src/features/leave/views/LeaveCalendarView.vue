@@ -28,7 +28,7 @@
           <p class="text-xs text-gray-500 mt-0.5">{{ leave.start_date }} – {{ leave.end_date }}</p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
-          <Tag :value="leave.status" :severity="statusSeverity(leave.status)" class="capitalize" />
+          <Tag :value="t(`leave.${leave.status}`)" :severity="statusSeverity(leave.status)" />
           <Button
             v-if="leave.status === 'pending'"
             icon="pi pi-times"

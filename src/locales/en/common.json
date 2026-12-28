@@ -12,6 +12,7 @@
   "actions": "Actions",
   "search": "Search",
   "back": "Back",
+  "example": "e.g. {value}",
   "publish": "Publish",
   "retry": "Retry",
   "saved": "Saved",

@@ -13,6 +13,7 @@
  */
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { i18n } from '@/plugins/i18n'
 import api from '@/composables/useApi'
 import { createDevlog, extractApiError } from '@/utils/logger'
 
@@ -87,8 +88,13 @@ export const useOptionsStore = defineStore('options', () => {
   // Each accessor returns an empty array while loading so <Select> components
   // render immediately without null-checks in every template.
 
-  const employeePositions  = computed<SelectOptionWithDesc[]>(() => data.value?.employee_positions  ?? [])
-  const jobRoles           = computed<SelectOptionWithDesc[]>(() => data.value?.job_roles           ?? [])
+  // The API's labels are English only: a value without a translation keeps the API's.
+  // The router creates this store outside a component, where useI18n() throws.
+  const translated = (key: string, options: SelectOptionWithDesc[] = []) =>
+    options.map((o) => ({ ...o, label: i18n.global.t(`${key}.${o.value}`, o.label) }))
+
+  const employeePositions  = computed(() => translated('employee.position', data.value?.employee_positions))
+  const jobRoles           = computed(() => translated('employee.jobRole', data.value?.job_roles))
   const leaveTypes         = computed<SelectOption[]>        (() => data.value?.leave_types         ?? [])
   const ruleTypes          = computed<SelectOptionWithDesc[]>(() => data.value?.rule_types          ?? [])
   const ruleSeverities     = computed<SelectOptionWithDesc[]>(() => data.value?.rule_severities     ?? [])

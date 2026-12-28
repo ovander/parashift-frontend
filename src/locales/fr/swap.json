@@ -2,6 +2,14 @@
   "title": "Échanges de quarts",
   "request": "Demander un échange",
   "requestWith": "Demander un échange avec {name}",
+  "wantsToSwap": "{name} souhaite échanger son quart",
+  "status": {
+    "pending": "En attente",
+    "accepted": "Accepté",
+    "rejected": "Refusé",
+    "cancelled": "Annulé"
+  },
+  "selectEmployee": "Sélectionner un employé…",
   "incoming": "Demandes reçues",
   "accept": "Accepter",
   "decline": "Refuser",
