@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The format follows
   phone menu.
 - The days of "My week" can be picked from the keyboard and are announced by screen readers, as are
   the previous and next week arrows.
+- On a phone or tablet, "My week" shows the seven days in one row, so the first shift is in view without
+  scrolling, and the buttons on the employee pages are at least 44 px high.
+- Job titles on the employee pages, the quick-assign sheet and the monthly schedule are in the user's
+  language.
 
 ## [3.0.3] - 2026-12-28
 

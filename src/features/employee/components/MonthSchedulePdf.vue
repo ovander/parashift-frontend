@@ -58,7 +58,7 @@
         <div class="hidden print:flex items-center justify-between border-b-2 border-gray-800 pb-2 mb-4">
           <div>
             <div class="text-lg font-bold text-gray-900">{{ auth.user?.name }}</div>
-            <div class="text-sm text-gray-500 capitalize">{{ auth.user?.job_role ?? auth.user?.position }}</div>
+            <div class="text-sm text-gray-500">{{ jobRoleLabel(auth.user?.job_role ?? auth.user?.position) }}</div>
           </div>
           <div class="text-right">
             <div class="text-base font-semibold text-gray-800 capitalize">{{ monthTitle }}</div>
@@ -161,6 +161,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
 import Skeleton from 'primevue/skeleton'
@@ -171,6 +172,7 @@ import type { ShiftInstance, Assignment } from '@/types'
 import { icsDateTime, icsEscape, icsFold, duration } from '../utils/icsUtils'
 
 const { t, locale } = useI18n()
+const { jobRoleLabel } = useJobRole()
 const auth = useAuthStore()
 const ctx  = useStoreContext()
 const api  = useApi()
@@ -391,7 +393,7 @@ const totalShiftsLabel = computed(() => {
 
 function exportIcs() {
   const name  = auth.user?.name ?? t('schedule.icsEmployee')
-  const role  = auth.user?.job_role ?? auth.user?.position ?? ''
+  const role  = jobRoleLabel(auth.user?.job_role ?? auth.user?.position)
   const title = monthTitle.value
 
   // Collect events — one VEVENT per assigned shift
@@ -489,7 +491,7 @@ function exportIcs() {
 
 function printSchedule() {
   const name    = auth.user?.name ?? ''
-  const role    = auth.user?.job_role ?? auth.user?.position ?? ''
+  const role    = jobRoleLabel(auth.user?.job_role ?? auth.user?.position)
   const title   = monthTitle.value
   const genDate = todayLabel.value
 

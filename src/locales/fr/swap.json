@@ -1,6 +1,7 @@
 {
   "title": "Échanges de quarts",
   "request": "Demander un échange",
+  "requestWith": "Demander un échange avec {name}",
   "incoming": "Demandes reçues",
   "accept": "Accepter",
   "decline": "Refuser",

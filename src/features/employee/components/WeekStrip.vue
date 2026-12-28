@@ -2,10 +2,10 @@
   <div>
     <!-- ── Day card row ─────────────────────────────────────────────────── -->
     <!--
-      Mobile  (< md): 2-column grid — all 7 cards visible at once, Sunday spans full width.
-      Desktop (md+):  horizontal flex strip with overflow-x-auto (original behaviour).
+      One row of 7 at every width. Below lg a card is too narrow for sentences: it shows the
+      day, its start and end times or an icon, and keeps the wording for screen readers.
     -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2">
+    <div class="grid grid-cols-7 gap-1 sm:gap-2">
         <!-- Loading skeleton cards -->
         <template v-if="schedStore.loading">
           <Skeleton
@@ -13,22 +13,20 @@
             :key="i"
             height="90px"
             border-radius="12px"
-            :class="[i === 7 ? 'col-span-2 sm:col-span-3 md:col-span-1 lg:col-span-1' : '']"
           />
         </template>
 
         <!-- Real day cards -->
         <template v-else>
           <div
-            v-for="(day, i) in days"
+            v-for="day in days"
             :key="day.iso"
             :data-day="day.iso"
             role="button"
             tabindex="0"
             :aria-current="day.iso === selectedDay ? 'true' : undefined"
             :class="[
-              'rounded-xl border-2 p-3 cursor-pointer transition-all',
-              i === 6 ? 'col-span-2 sm:col-span-3 md:col-span-1 lg:col-span-1' : '',
+              'relative min-w-0 rounded-xl border-2 px-0.5 py-2 lg:p-3 cursor-pointer transition-all max-lg:text-center',
               day.iso === selectedDay
                 ? 'border-brand-500 bg-brand-50'
                 : 'border-gray-200 bg-white hover:border-gray-300',
@@ -37,28 +35,28 @@
             @keydown.enter="selectedDay = day.iso"
             @keydown.space.prevent="selectedDay = day.iso"
           >
-            <div class="text-xs font-semibold text-gray-500 uppercase">{{ day.label }}</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase">{{ day.label }}</div>
             <div class="text-lg font-bold text-gray-900">{{ day.dayNum }}</div>
 
             <!-- Public holiday badge (shown above shift or off indicator) -->
-            <div v-if="day.holiday" class="mt-1.5 flex items-center gap-1">
+            <div v-if="day.holiday" class="mt-1.5 flex items-center gap-1 max-lg:justify-center">
               <span class="text-[10px] font-semibold text-amber-700 bg-amber-100 border border-amber-300 rounded-full px-1.5 py-0.5 leading-tight truncate max-w-full">
-                🎉 {{ day.holiday }}
+                🎉 <span class="max-lg:sr-only">{{ day.holiday }}</span>
               </span>
             </div>
 
             <!-- Approved leave badge -->
-            <div v-if="day.leave" class="mt-1.5 flex items-center gap-1">
+            <div v-if="day.leave" class="mt-1.5 flex items-center gap-1 max-lg:justify-center">
               <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 border border-emerald-300 rounded-full px-1.5 py-0.5 leading-tight capitalize truncate max-w-full">
-                🌴 {{ t(`leave.type.${day.leave}`, day.leave) }}
+                🌴 <span class="max-lg:sr-only">{{ t(`leave.type.${day.leave}`, day.leave) }}</span>
               </span>
             </div>
 
             <!-- Shift time: hidden when on approved leave (leave takes priority) -->
             <div v-if="day.shift && !day.leave" class="mt-2">
-              <div class="flex items-center gap-1">
-                <div class="text-xs font-medium text-brand-700">
-                  {{ day.shift.start_time }} – {{ day.shift.end_time }}
+              <div class="flex max-lg:flex-col items-center gap-1">
+                <div class="text-[11px] leading-tight sm:text-xs font-medium text-brand-700">
+                  <span class="max-lg:block">{{ day.shift.start_time }}</span><span class="max-lg:sr-only"> – </span><span class="max-lg:block">{{ day.shift.end_time }}</span>
                 </div>
                 <!-- Split-shift badge: "+1 more" when 2 shifts on same day -->
                 <span
@@ -68,15 +66,15 @@
               </div>
             </div>
             <!-- Shift/leave conflict indicator: leave approved but shifts still assigned -->
-            <div v-else-if="day.shift && day.leave" class="mt-1.5 flex items-center gap-1">
+            <div v-else-if="day.shift && day.leave" class="mt-1.5 flex items-center gap-1 max-lg:justify-center">
               <span class="text-[10px] font-semibold text-orange-700 bg-orange-100 border border-orange-300 rounded-full px-1.5 py-0.5 leading-tight">
-                ⚠ {{ t('schedule.conflict') }}
+                ⚠ <span class="max-lg:sr-only">{{ t('schedule.conflict') }}</span>
               </span>
             </div>
-            <div v-else-if="day.holiday" class="mt-1 text-xs text-amber-600 font-medium">{{ t('schedule.publicHoliday') }}</div>
-            <div v-else-if="!day.leave" class="mt-2 flex items-center gap-1 text-xs text-gray-400">
+            <div v-else-if="day.holiday" class="max-lg:sr-only mt-1 text-xs text-amber-600 font-medium">{{ t('schedule.publicHoliday') }}</div>
+            <div v-else-if="!day.leave" class="mt-2 flex items-center max-lg:justify-center gap-1 text-xs text-gray-400">
               <i class="pi pi-moon text-[10px]" />
-              <span>{{ t('schedule.dayOff') }}</span>
+              <span class="max-lg:sr-only">{{ t('schedule.dayOff') }}</span>
             </div>
           </div>
         </template>

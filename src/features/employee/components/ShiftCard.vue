@@ -1,9 +1,9 @@
 <template>
   <Card class="border border-gray-200">
     <template #header>
-      <div class="flex items-center justify-between p-4 pb-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 p-4 pb-0">
         <!-- Sprint 1.4: fixed type — uses canonical Assignment from @/types -->
-        <span class="font-semibold text-gray-800 capitalize">{{ shift?.role ? shift.role.replace(/_/g, ' ') : '—' }}</span>
+        <span class="font-semibold text-gray-800 text-left">{{ jobRoleLabel(shift?.role) || '—' }}</span>
         <div class="flex items-center gap-2">
           <!-- Sprint 5.2: acknowledgement badge (green once confirmed) -->
           <Tag
@@ -38,8 +38,8 @@
             <button
               v-for="col in colleagues"
               :key="col.id"
-              class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700 hover:bg-brand-100 hover:text-brand-700 transition-colors"
-              :title="`Request swap with ${col.name}`"
+              class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 max-lg:min-h-11 max-lg:px-3 text-xs text-gray-700 hover:bg-brand-100 hover:text-brand-700 transition-colors"
+              :title="t('swap.requestWith', { name: col.name })"
               @click="openSwapWith(col.id)"
             >
               {{ col.name }}
@@ -59,6 +59,7 @@
           icon="pi pi-check"
           size="small"
           severity="success"
+          class="max-lg:min-h-11"
           :loading="acknowledging"
           @click="acknowledge"
         />
@@ -69,6 +70,7 @@
           icon="pi pi-arrows-h"
           size="small"
           outlined
+          class="max-lg:min-h-11"
           @click="openSwapWith(null)"
         />
       </div>
@@ -93,12 +95,14 @@ import Tag from 'primevue/tag'
 import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
 import { useEmployeeStore } from '@/features/employees/stores/employeeStore'
 import { useAuthStore } from '@/stores/auth'
+import { useJobRole } from '@/composables/useJobRole'
 import SwapRequestDialog from '@/features/swap/components/SwapRequestDialog.vue'
 import type { Assignment } from '@/types'
 
 // Sprint 1.4: prop type corrected from non-existent ShiftAssignment → Assignment
 const props  = defineProps<{ assignment: Assignment; storeId: string }>()
 const { t }  = useI18n()
+const { jobRoleLabel } = useJobRole()
 const sched  = useScheduleStore()
 const emps   = useEmployeeStore()
 const auth   = useAuthStore()
