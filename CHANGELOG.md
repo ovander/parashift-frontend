@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The app uses the full width of the screen: it stopped at 1126 px, with larger text on computers and a dark
+  background around it when the computer was in dark mode. The starter template's leftover styles are gone.
+
 ## [3.0.4] - 2026-12-28
 
 Fix release: phones and tablets. **Upgrading from v3.0.3:** no API release and no build setting to change.
