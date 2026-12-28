@@ -48,3 +48,27 @@ test('the calendar\'s own arrows and "today" move the week to publish too', asyn
   await page.getByRole('button', { name: 'Next week' }).first().click()
   await expect(title).toContainText('W15')
 })
+
+for (const path of ['schedule', 'planner']) {
+  test(`in day view, the ${path} page stays on the day chosen in another week`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-04-01T12:00:00')) // a Wednesday
+    await signInAs(page, MOCK_MANAGER)
+    await mockApiCalls(page, { '/employees': { data: MOCK_EMPLOYEES_FULL }, '/plans': MOCK_PLAN_DRAFT })
+    await page.goto(`/stores/${STORE_ID}/${path}`)
+    const title = page.locator('.fc-toolbar-title')
+    const week = (monday: string) => page.waitForResponse((r) => r.url().includes(monday))
+    await expect(title).toContainText('Mon, 30 Mar')
+
+    let loaded = week('2026-03-23')
+    await page.locator('.fc-prev-button').click()
+    await loaded
+    await expect(page.locator('.fc-day-sun').first()).toBeVisible()
+    await expect(title).toContainText('Sun, 29 Mar')
+
+    loaded = week('2026-03-30')
+    await page.locator('.fc-today-button').click()
+    await loaded
+    await expect(page.locator('.fc-day-wed').first()).toBeVisible()
+    await expect(title).toContainText('Wed, 1 Apr')
+  })
+}
