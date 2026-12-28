@@ -1,6 +1,7 @@
 {
   "title": "Shift Swaps",
   "request": "Request Swap",
+  "requestWith": "Request a swap with {name}",
   "incoming": "Incoming Requests",
   "accept": "Accept",
   "decline": "Decline",

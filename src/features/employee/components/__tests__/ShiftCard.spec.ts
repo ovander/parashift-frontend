@@ -79,7 +79,7 @@ describe('ShiftCard', () => {
   // Sprint 1.4 ────────────────────────────────────────────────────────────────
   it('renders shift role from ShiftInstance.role', () => {
     const wrapper = mountCard({}, { role: 'pharmacist' })
-    expect(wrapper.text()).toContain('pharmacist')
+    expect(wrapper.text()).toContain('Pharmacist')
   })
 
   it('renders shift time range', () => {

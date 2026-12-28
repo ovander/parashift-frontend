@@ -86,7 +86,7 @@ describe('QuickAssignSheet', () => {
       makeEmployee('e1', 'Alice', 'logistics_agent'),
     ])
     expect(wrapper.text()).toMatch(/no employees with role/i)
-    expect(wrapper.text()).toContain('pharmacist')
+    expect(wrapper.text()).toContain('Pharmacist')
   })
 
   it('shows search-specific message when search yields no match', async () => {

@@ -3,7 +3,7 @@
     <!-- Shift summary -->
     <div class="bg-gray-50 rounded-xl p-3 text-sm">
       <p class="font-medium">{{ shift.start_time }} – {{ shift.end_time }}</p>
-      <p class="text-gray-500 capitalize">{{ shift.role }} · {{ shift.date }}</p>
+      <p class="text-gray-500">{{ jobRoleLabel(shift.role) }} · {{ shift.date }}</p>
     </div>
 
     <!-- Search -->
@@ -30,7 +30,7 @@
         </div>
         <div class="min-w-0">
           <p class="font-medium text-gray-900 truncate">{{ emp.name }}</p>
-          <p class="text-sm text-gray-500 capitalize">{{ emp.job_role }}</p>
+          <p class="text-sm text-gray-500">{{ jobRoleLabel(emp.job_role) }}</p>
         </div>
         <i v-if="assigning && assigningId === emp.id" class="pi pi-spin pi-spinner ml-auto text-brand-500" />
       </button>
@@ -42,10 +42,10 @@
       >
         <i class="pi pi-users text-2xl block mb-2" />
         <!-- Distinguish "search found nothing" from "no one has this role" -->
-        <p v-if="search" class="text-sm">{{ t('schedule.quickAssign.noMatchSearch', { search, role: shift.role }) }}</p>
+        <p v-if="search" class="text-sm">{{ t('schedule.quickAssign.noMatchSearch', { search, role: jobRoleLabel(shift.role) }) }}</p>
         <p v-else class="text-sm">
           <i18n-t keypath="schedule.quickAssign.noMatchRole" tag="span">
-            <template #role><strong>{{ shift.role }}</strong></template>
+            <template #role><strong>{{ jobRoleLabel(shift.role) }}</strong></template>
           </i18n-t>
           <br />
           <span class="text-xs text-gray-300">{{ t('schedule.quickAssign.checkSettings') }}</span>
@@ -68,6 +68,7 @@ import Skeleton from 'primevue/skeleton'
 import { useEmployeeStore } from '@/features/employees/stores/employeeStore'
 import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
 import { useStoreContext } from '@/stores/storeContext'
+import { useJobRole } from '@/composables/useJobRole'
 import { useToast } from 'primevue/usetoast'
 import type { ShiftInstance } from '@/types'
 
@@ -75,6 +76,7 @@ const props = defineProps<{ shift: ShiftInstance }>()
 const emit  = defineEmits<{ assigned: [] }>()
 
 const { t }         = useI18n()
+const { jobRoleLabel } = useJobRole()
 const employeeStore = useEmployeeStore()
 const scheduleStore = useScheduleStore()
 const ctx           = useStoreContext()

@@ -1,11 +1,11 @@
 <template>
-  <div class="w-full max-w-md sm:max-w-2xl lg:max-w-5xl xl:max-w-none mx-auto px-4 py-6 space-y-4 overflow-y-auto h-full">
+  <div class="w-full max-w-md sm:max-w-2xl lg:max-w-5xl xl:max-w-none mx-auto px-3 sm:px-4 py-6 space-y-4 overflow-y-auto h-full">
     <!-- Swap inbox -->
     <SwapInboxCard />
 
     <!-- Week header -->
     <div class="flex items-center justify-between">
-      <Button icon="pi pi-chevron-left" text rounded :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" />
+      <Button icon="pi pi-chevron-left" text rounded :aria-label="t('schedule.previousWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.prevWeek()" />
       <span class="font-semibold text-gray-800">
         {{ weekLabel }}
         <!-- [DEV] audit-trail toggle badge -->
@@ -18,7 +18,7 @@
           @click="devAuditOpen = !devAuditOpen"
         >[audit]</button>
       </span>
-      <Button icon="pi pi-chevron-right" text rounded :aria-label="t('schedule.nextWeek')" @click="ctx.nextWeek()" />
+      <Button icon="pi pi-chevron-right" text rounded :aria-label="t('schedule.nextWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.nextWeek()" />
     </div>
 
     <!-- [DEV] Audit trail panel ──────────────────────────────────────────── -->
@@ -38,13 +38,8 @@
       <pre class="text-[11px] font-mono text-gray-700 whitespace-pre overflow-x-auto leading-relaxed p-3 max-h-80 overflow-y-auto">{{ devAuditText }}</pre>
     </div>
 
-    <!-- Loading -->
-    <div v-if="scheduleStore.loading" class="space-y-2">
-      <Skeleton v-for="i in 7" :key="i" height="72px" border-radius="12px" />
-    </div>
-
-    <!-- Week strip + shift detail -->
-    <WeekStrip v-else :store-id="ctx.storeId" />
+    <!-- Week strip + shift detail (has its own loading state, of the same height) -->
+    <WeekStrip :store-id="ctx.storeId" />
 
     <!-- Action buttons -->
     <div class="pt-4 space-y-2">
@@ -66,7 +61,6 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Button from 'primevue/button'
-import Skeleton from 'primevue/skeleton'
 import { useStoreContext } from '@/stores/storeContext'
 import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
 import { useEmployeeStore } from '@/features/employees/stores/employeeStore'

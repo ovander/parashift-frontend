@@ -415,7 +415,7 @@ test.describe('QuickAssignSheet', () => {
     const sheet = newPage.locator('[data-testid="quick-assign-sheet"]')
     await expect(sheet.getByText(/no employees with role/i)).toBeVisible()
     // Use exact:true to target only the <strong> in the empty-state msg, not the summary line
-    await expect(sheet.getByText('pharmacist', { exact: true })).toBeVisible()
+    await expect(sheet.getByText('Pharmacist', { exact: true })).toBeVisible()
   })
 })
 

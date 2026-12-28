@@ -17,8 +17,8 @@
         <span v-if="swap.note" class="italic text-gray-500"> — "{{ swap.note }}"</span>
       </p>
       <div class="flex gap-2">
-        <Button size="small" :label="t('swap.accept')" icon="pi pi-check" severity="success" :loading="responding === swap.id + 'accept'" @click="respond(swap.id, 'accept')" />
-        <Button size="small" :label="t('swap.decline')" icon="pi pi-times" severity="danger" outlined :loading="responding === swap.id + 'decline'" @click="respond(swap.id, 'decline')" />
+        <Button size="small" class="max-lg:min-h-11" :label="t('swap.accept')" icon="pi pi-check" severity="success" :loading="responding === swap.id + 'accept'" @click="respond(swap.id, 'accept')" />
+        <Button size="small" class="max-lg:min-h-11" :label="t('swap.decline')" icon="pi pi-times" severity="danger" outlined :loading="responding === swap.id + 'decline'" @click="respond(swap.id, 'decline')" />
       </div>
     </div>
   </div>

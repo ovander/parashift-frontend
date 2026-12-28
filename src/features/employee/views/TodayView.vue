@@ -14,7 +14,7 @@
         <span class="text-orange-800">
           {{ t('swap.pendingCount', swapStore.pendingIncoming.length, { named: { n: swapStore.pendingIncoming.length } }) }}
         </span>
-        <button class="ml-auto text-orange-600 font-medium text-xs" @click="mobileTab = 'requests'">
+        <button class="ml-auto max-lg:min-h-11 max-lg:px-2 text-orange-600 font-medium text-xs" @click="mobileTab = 'requests'">
           {{ t('swap.review') }}
         </button>
       </div>
@@ -64,7 +64,7 @@
           <div class="flex items-start justify-between">
             <div>
               <p class="font-semibold text-gray-900">{{ shift.start_time }} – {{ shift.end_time }}</p>
-              <p class="text-sm text-gray-500 capitalize mt-0.5">{{ shift.role }}</p>
+              <p class="text-sm text-gray-500 mt-0.5">{{ jobRoleLabel(shift.role) }}</p>
             </div>
             <Tag :severity="shift.status === 'PUBLISHED' ? 'success' : 'warning'" :value="shift.status" />
           </div>
@@ -84,7 +84,7 @@
               <!-- Sprint 1.1: Replace only for managers -->
               <button
                 v-if="isManager"
-                class="text-xs text-red-500 font-medium px-2 py-1 rounded hover:bg-red-50"
+                class="max-lg:min-h-11 text-xs text-red-500 font-medium px-2 py-1 rounded hover:bg-red-50"
                 @click="showEmergencyReplace(shift, a)"
               >
                 {{ t('schedule.todayView.replace') }}
@@ -94,7 +94,7 @@
             <!-- Sprint 1.1: Quick assign only for managers -->
             <button
               v-if="isManager && getAssignments(shift.id).length < shift.required_count"
-              class="w-full text-sm text-brand-600 font-medium border-2 border-dashed border-brand-200 rounded-lg py-2 hover:bg-brand-50 transition-colors"
+              class="w-full max-lg:min-h-11 text-sm text-brand-600 font-medium border-2 border-dashed border-brand-200 rounded-lg py-2 hover:bg-brand-50 transition-colors"
               @click="showQuickAssign(shift)"
             >
               <i class="pi pi-plus mr-1" /> {{ t('schedule.todayView.assignEmployee') }}
@@ -105,15 +105,15 @@
     </div>
 
     <!-- WEEK ──────────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-4">
+    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-3 sm:p-4">
       <!-- Mini week nav header -->
       <div class="flex items-center justify-between mb-4">
-        <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" />
+        <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="t('schedule.previousWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.prevWeek()" />
         <span class="text-sm font-semibold text-gray-800">
           {{ weekLabel }}
           <span v-if="devWeekType" class="ml-1.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">[{{ devWeekType }}]</span>
         </span>
-        <Button icon="pi pi-chevron-right" text rounded size="small" :aria-label="t('schedule.nextWeek')" @click="ctx.nextWeek()" />
+        <Button icon="pi pi-chevron-right" text rounded size="small" :aria-label="t('schedule.nextWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.nextWeek()" />
       </div>
       <WeekStrip :store-id="ctx.storeId" />
     </div>
@@ -135,7 +135,7 @@
         >
           <p class="text-xs font-semibold text-gray-500 uppercase mb-2">
             {{ entry.shift.start_time }} – {{ entry.shift.end_time }}
-            <span class="capitalize font-normal text-gray-400 ml-1">· {{ entry.shift.role }}</span>
+            <span class="normal-case font-normal text-gray-400 ml-1">· {{ jobRoleLabel(entry.shift.role) }}</span>
           </p>
           <div class="space-y-1.5">
             <div v-for="emp in entry.employees" :key="emp.id" class="flex items-center gap-2">
@@ -143,7 +143,7 @@
                 {{ initials(emp.name) }}
               </div>
               <span class="text-sm text-gray-800">{{ emp.name }}</span>
-              <span class="text-xs text-gray-400 capitalize ml-auto">{{ emp.job_role }}</span>
+              <span class="text-xs text-gray-400 ml-auto">{{ jobRoleLabel(emp.job_role) }}</span>
             </div>
           </div>
         </div>
@@ -227,6 +227,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
+import { useJobRole } from '@/composables/useJobRole'
 import { fmtLocal } from '@/utils/dateUtils'
 import Button from 'primevue/button'
 import Drawer from 'primevue/drawer'
@@ -247,6 +248,7 @@ import type { ShiftInstance, Assignment, LeaveStatus } from '@/types'
 
 const { t }         = useI18n()
 const { locale }    = useLocale()
+const { jobRoleLabel } = useJobRole()
 const scheduleStore = useScheduleStore()
 const employeeStore = useEmployeeStore()
 const swapStore     = useSwapStore()

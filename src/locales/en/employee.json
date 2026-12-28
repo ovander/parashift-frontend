@@ -1,3 +1,11 @@
 {
-  "team": "Team"
+  "team": "Team",
+  "jobRole": {
+    "pharmacist": "Pharmacist",
+    "pharmacist_assistant": "Pharmacist assistant",
+    "animator": "Animator",
+    "logistics_agent": "Logistics agent",
+    "cashier": "Cashier",
+    "technician": "Technician"
+  }
 }
