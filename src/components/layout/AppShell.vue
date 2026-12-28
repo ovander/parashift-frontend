@@ -32,6 +32,7 @@
           <NavSection v-if="!collapsed" :label="t('nav.schedule')" />
           <div v-else class="border-b border-gray-100 mb-1.5 pb-1.5" />
           <NavItem :to="`/stores/${ctx.storeId}/planner`"       icon="pi-calendar"       :label="t('nav.planner')"  :collapsed="collapsed" />
+          <NavItem :to="`/stores/${ctx.storeId}/schedule`"      icon="pi-send"           :label="t('nav.publishing')" :collapsed="collapsed" />
           <NavItem :to="`/stores/${ctx.storeId}/coverage`"      icon="pi-chart-bar"      :label="t('nav.coverage')" :collapsed="collapsed" />
           <NavItem :to="`/stores/${ctx.storeId}/leave/approve`" icon="pi-calendar-minus" :label="t('nav.leave')"    :collapsed="collapsed" />
           <NavItem :to="`/stores/${ctx.storeId}/swaps/approve`" icon="pi-arrows-h"       :label="t('nav.swaps')"   :collapsed="collapsed" />
@@ -219,6 +220,7 @@
         <template v-if="authStore.user?.position === 'manager' && ctx.storeId">
           <p class="px-3 mb-1 mt-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">{{ t('nav.schedule') }}</p>
           <NavItem :to="`/stores/${ctx.storeId}/planner`"       icon="pi-calendar"       :label="t('nav.planner')"  :collapsed="false" />
+          <NavItem :to="`/stores/${ctx.storeId}/schedule`"      icon="pi-send"           :label="t('nav.publishing')" :collapsed="false" />
           <NavItem :to="`/stores/${ctx.storeId}/coverage`"      icon="pi-chart-bar"      :label="t('nav.coverage')" :collapsed="false" />
           <NavItem :to="`/stores/${ctx.storeId}/leave/approve`" icon="pi-calendar-minus" :label="t('nav.leave')"    :collapsed="false" />
           <NavItem :to="`/stores/${ctx.storeId}/swaps/approve`" icon="pi-arrows-h"       :label="t('nav.swaps')"    :collapsed="false" />

@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- "Publishing" in the manager's menu: the page that generates and publishes a week had no link.
+
 ## [3.0.4] - 2026-12-28
 
 Fix release: phones and tablets. **Upgrading from v3.0.3:** no API release and no build setting to change.
