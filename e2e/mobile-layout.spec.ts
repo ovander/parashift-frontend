@@ -8,7 +8,7 @@ const assignment = (id: string, shift_id: string, employee_id: string, shift_dat
   id, store_id: STORE_ID, shift_id, employee_id, shift_date, violations: [],
 })
 
-for (const width of [320, 390, 768]) {
+for (const width of [320, 360, 390, 768]) {
   test.describe(`My week at ${width} px`, () => {
     test.beforeEach(async ({ page }) => {
       await page.clock.setFixedTime(new Date('2026-03-30T12:00:00')) // a Monday
@@ -31,12 +31,14 @@ for (const width of [320, 390, 768]) {
       await expect(days).toHaveCount(7)
       const boxes = await days.evaluateAll((els) => els.map((e) => {
         const r = e.getBoundingClientRect()
-        return { top: r.top, height: r.height, overflow: e.scrollWidth - e.clientWidth }
+        return { top: r.top, width: r.width, height: r.height, overflow: e.scrollWidth - e.clientWidth }
       }))
       expect(new Set(boxes.map((b) => b.top)).size).toBe(1)
       for (const b of boxes) {
         expect(b.height).toBeLessThan(130)
         expect(b.height).toBeGreaterThanOrEqual(44)
+        // Seven 44 px targets do not fit in 320 px; WCAG 2.2 AA asks for 24.
+        expect(b.width).toBeGreaterThanOrEqual(width >= 360 ? 44 : 24)
         expect(b.overflow).toBeLessThanOrEqual(0)
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)

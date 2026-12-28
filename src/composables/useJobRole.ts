@@ -1,6 +1,6 @@
 import { useI18n } from 'vue-i18n'
 
-/** Names a job role in the user's language; a role without a translation is shown as the API sends it. */
+/** Names a job role in the user's language; an unknown one keeps its code, with spaces for underscores. */
 export function useJobRole() {
   const { t, te } = useI18n()
 

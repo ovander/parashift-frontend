@@ -105,7 +105,7 @@
     </div>
 
     <!-- WEEK ──────────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-4">
+    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-3 sm:p-4">
       <!-- Mini week nav header -->
       <div class="flex items-center justify-between mb-4">
         <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="t('schedule.previousWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.prevWeek()" />
