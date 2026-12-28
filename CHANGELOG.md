@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
   menu buttons, the buttons above the manager's schedule and the examples in form fields are in the user's
   language.
 - The generate dialog counted one week too many.
+- Every button of the planning toolbar is on screen, from phone to computer: up to 870 px of it was cut off. On
+  a phone or tablet, the display layers are in the side panel.
 - Publishing or editing a published week no longer promises a notification: none is sent.
 - The previous and next arrows of the coverage page have a name for screen readers.
 - The version at the bottom of the menu no longer starts with "vv".
