@@ -95,7 +95,7 @@ The interface is in English and French; the language follows the user's profile.
 | UI | PrimeVue 4 (Aura preset, `ParaShiftPreset`), Tailwind CSS 3, primeicons |
 | Calendar | FullCalendar 6 (`resourceTimeGrid`, interaction) |
 | HTTP | Axios, through `src/composables/useApi.ts` only |
-| i18n | vue-i18n 10 (composition mode), messages in `src/locales/{en,fr}/*.json` |
+| i18n | vue-i18n 11 (composition mode), messages in `src/locales/{en,fr}/*.json` |
 | Monitoring | Sentry (`@sentry/vue`), enabled only when `VITE_SENTRY_DSN` is set |
 | Tests | Vitest 3 + Vue Test Utils (jsdom), Playwright (Chromium) |
 | Lint | `vue-tsc`, ESLint 10 with a local `no-hardcoded-ui-strings` rule |
