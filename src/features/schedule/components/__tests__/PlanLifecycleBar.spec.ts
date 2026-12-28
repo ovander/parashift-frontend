@@ -72,7 +72,7 @@ describe('PlanLifecycleBar.vue', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('DRAFT')
+    expect(wrapper.text()).toContain('Draft')
   })
 
   it('shows Publish Week button when canPublish is true', () => {

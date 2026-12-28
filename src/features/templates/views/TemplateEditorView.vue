@@ -68,7 +68,7 @@
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('manager.template.requiredRole') }}</label>
-          <InputText v-model="newSlot.required_role" placeholder="e.g. NURSE" fluid />
+          <InputText v-model="newSlot.required_role" :placeholder="t('common.example', { value: 'NURSE' })" fluid />
         </div>
       </div>
       <template #footer>

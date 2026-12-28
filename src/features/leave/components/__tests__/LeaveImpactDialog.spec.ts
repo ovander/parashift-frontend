@@ -235,7 +235,7 @@ describe('LeaveImpactDialog.vue', () => {
       // Dates are rendered via formatDate() → locale-formatted (e.g. "Tue, Apr 14").
       // Assert on stable fields: role and time range which are always rendered verbatim.
       const text = wrapper.text()
-      expect(text.match(/pharmacist/g)?.length).toBeGreaterThanOrEqual(2)
+      expect(text.match(/Pharmacist/g)?.length).toBeGreaterThanOrEqual(2)
       expect(text).toContain('09:00')
     })
 

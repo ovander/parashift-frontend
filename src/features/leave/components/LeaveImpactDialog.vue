@@ -107,7 +107,7 @@
 
               <!-- Role -->
               <div class="flex-1 min-w-0">
-                <span class="text-xs text-gray-600 capitalize">{{ shift.role }}</span>
+                <span class="text-xs text-gray-600">{{ jobRoleLabel(shift.role) }}</span>
               </div>
 
               <!-- Coverage badge -->
@@ -151,12 +151,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import ResponsiveDialog from '@/components/common/ResponsiveDialog.vue'
 import Button   from 'primevue/button'
 import Skeleton from 'primevue/skeleton'
 import type { LeaveRequest, LeaveImpact } from '@/types'
 
 const { t } = useI18n()
+const { jobRoleLabel } = useJobRole()
 
 const props = defineProps<{
   visible:      boolean

@@ -152,7 +152,7 @@ test.describe('Manager Shell (ManagerShellView)', () => {
     await page.getByRole('button', { name: 'Publish Week' }).click()
     // Dialog should open
     await expect(page.getByText('Publish Week Schedule')).toBeVisible()
-    await expect(page.getByText('Publishing will notify all employees')).toBeVisible()
+    await expect(page.getByText('You are about to publish the schedule')).toBeVisible()
   })
 
   test('publish dialog shows shift count information', async ({ page }) => {

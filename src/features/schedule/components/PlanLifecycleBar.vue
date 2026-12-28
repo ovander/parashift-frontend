@@ -4,7 +4,7 @@
     :class="stateClass"
   >
     <div class="flex items-center gap-3">
-      <Tag :severity="tagSeverity" :value="plan?.state ?? 'DRAFT'" />
+      <Tag :severity="tagSeverity" :value="t(`schedule.status.${plan?.state ?? 'DRAFT'}`)" />
       <span class="text-gray-500 text-xs">
         {{ t('schedule.lifecycle.weekOf') }} {{ weekStart }}
       </span>

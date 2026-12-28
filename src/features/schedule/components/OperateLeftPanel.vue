@@ -27,7 +27,7 @@
         <div class="flex items-center justify-between">
           <div class="min-w-0">
             <p class="text-sm font-medium text-gray-800 truncate">{{ emp.name }}</p>
-            <p class="text-xs text-gray-500 capitalize">{{ emp.job_role }}</p>
+            <p class="text-xs text-gray-500">{{ jobRoleLabel(emp.job_role) }}</p>
           </div>
           <div class="flex items-center gap-1 flex-shrink-0 ml-2">
             <Badge
@@ -56,6 +56,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import Badge from 'primevue/badge'
 import InputText from 'primevue/inputtext'
 import { useEmployeeStore } from '@/features/employees/stores/employeeStore'
@@ -63,6 +64,7 @@ import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
 import { useQualificationStore } from '@/features/qualifications/stores/qualificationStore'
 
 const { t } = useI18n()
+const { jobRoleLabel } = useJobRole()
 const emit = defineEmits<{ 'drag-employee': [employeeId: string] }>()
 
 const employeeStore = useEmployeeStore()
@@ -74,7 +76,7 @@ const search = ref('')
 const filteredEmployees = computed(() => {
   const q = search.value.toLowerCase()
   return (employeeStore.employees ?? []).filter(
-    (e) => !q || e.name.toLowerCase().includes(q) || e.job_role.toLowerCase().includes(q)
+    (e) => !q || e.name.toLowerCase().includes(q) || jobRoleLabel(e.job_role).toLowerCase().includes(q)
   )
 })
 
