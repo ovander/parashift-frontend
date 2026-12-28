@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-28
+
+Fix release. **Upgrading from v3.0.1:** deploy API v4.0.3 first; no build setting to change.
+
 ### Changed
 
 - Docs: `CLAUDE.md` describes a change from start to merge, how Graphify and the plugins are used, and
@@ -14,7 +18,7 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - The planner offers "Publish week" again when a published week holds draft shifts, as after a
-  regeneration. Needs the API release that accepts it.
+  regeneration. Needs API v4.0.3.
 
 ## [3.0.1] - 2026-12-28
 
