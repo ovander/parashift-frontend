@@ -4,6 +4,8 @@
   "unassigned": "Unassigned",
   "today": "Today",
   "week": "Week",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
   "schemeA": "Schedule A",
   "schemeB": "Schedule B",
   "noShifts": "No shifts this week",

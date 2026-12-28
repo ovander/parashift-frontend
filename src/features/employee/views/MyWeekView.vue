@@ -5,7 +5,7 @@
 
     <!-- Week header -->
     <div class="flex items-center justify-between">
-      <Button icon="pi pi-chevron-left" text rounded @click="ctx.prevWeek()" />
+      <Button icon="pi pi-chevron-left" text rounded :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" />
       <span class="font-semibold text-gray-800">
         {{ weekLabel }}
         <!-- [DEV] audit-trail toggle badge -->
@@ -18,7 +18,7 @@
           @click="devAuditOpen = !devAuditOpen"
         >[audit]</button>
       </span>
-      <Button icon="pi pi-chevron-right" text rounded @click="ctx.nextWeek()" />
+      <Button icon="pi pi-chevron-right" text rounded :aria-label="t('schedule.nextWeek')" @click="ctx.nextWeek()" />
     </div>
 
     <!-- [DEV] Audit trail panel ──────────────────────────────────────────── -->

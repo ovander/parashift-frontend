@@ -1,9 +1,9 @@
 <template>
   <div class="flex items-center gap-2 px-4 py-2 bg-white border-b border-gray-200 min-w-0">
     <!-- Week navigation -->
-    <Button icon="pi pi-chevron-left" text rounded :aria-label="t('common.back')" @click="ctx.prevWeek()" class="flex-shrink-0 w-9 h-9" />
+    <Button icon="pi pi-chevron-left" text rounded :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" class="flex-shrink-0 w-9 h-9" />
     <span class="text-sm font-semibold text-gray-800 min-w-0 shrink truncate text-center">{{ weekLabel }}</span>
-    <Button icon="pi pi-chevron-right" text rounded @click="ctx.nextWeek()" class="flex-shrink-0 w-9 h-9" />
+    <Button icon="pi pi-chevron-right" text rounded :aria-label="t('schedule.nextWeek')" @click="ctx.nextWeek()" class="flex-shrink-0 w-9 h-9" />
 
     <div class="flex-1" />
 

@@ -9,6 +9,7 @@
           text
           rounded
           size="small"
+          :aria-label="t('schedule.previousWeek')"
           @click="ctx.prevWeek()"
         />
         <div class="flex flex-col items-center min-w-28">
@@ -26,6 +27,7 @@
           text
           rounded
           size="small"
+          :aria-label="t('schedule.nextWeek')"
           @click="ctx.nextWeek()"
         />
         <Button
