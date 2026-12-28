@@ -2,15 +2,12 @@
   <div class="flex h-dvh bg-gray-50 overflow-hidden">
     <!-- Sidebar -->
     <!--
-      Managers/admins: sidebar from md+ (768px).
-      Employees: sidebar only from lg+ (1024px) — below that they use the bottom nav.
+      Sidebar from lg+ (1024px). Below that, managers/admins open the menu drawer
+      from the top bar, and employees use the bottom nav.
     -->
     <nav
-      class="flex-shrink-0 bg-white border-r border-gray-200 flex-col transition-all duration-200"
-      :class="[
-        authStore.user?.position === 'employee' ? 'hidden lg:flex' : 'hidden md:flex',
-        collapsed ? 'w-14' : 'w-56',
-      ]"
+      class="hidden lg:flex flex-shrink-0 bg-white border-r border-gray-200 flex-col transition-all duration-200"
+      :class="collapsed ? 'w-14' : 'w-56'"
     >
       <!-- Logo + collapse toggle -->
       <div class="flex items-center border-b border-gray-200" :class="collapsed ? 'justify-center p-2' : 'px-4 py-3 gap-2'">
@@ -176,10 +173,10 @@
       class="flex-1 flex flex-col overflow-hidden min-w-0"
       :class="authStore.user?.position === 'employee' ? 'pb-16 lg:pb-0' : ''"
     >
-      <!-- ── Mobile top bar — managers/admins only, hidden on md+ ──────────── -->
+      <!-- ── Top bar — managers/admins on phone + tablet (< lg) ───────────── -->
       <header
         v-if="authStore.user?.position !== 'employee'"
-        class="md:hidden flex-shrink-0 flex items-center gap-3 px-4 h-12 bg-white border-b border-gray-200 z-40"
+        class="lg:hidden flex-shrink-0 flex items-center gap-3 px-4 h-12 bg-white border-b border-gray-200 z-40"
       >
         <button
           class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 text-gray-500 transition-colors"
@@ -204,14 +201,13 @@
       </ErrorBoundary>
     </main>
 
-    <!-- ── Mobile nav drawer — managers/admins on < md ───────────────────── -->
+    <!-- ── Nav drawer — managers/admins on phone + tablet (< lg) ────────── -->
     <Drawer
       v-if="authStore.user?.position !== 'employee'"
       v-model:visible="mobileMenuOpen"
       position="left"
       :style="{ width: '14rem' }"
       :pt="{ header: { style: 'padding: 0.75rem 1rem' }, content: { style: 'padding: 0.75rem 0.5rem' } }"
-      class="md:!hidden"
     >
       <template #header>
         <img src="/logo.png" alt="ParaShift" class="h-6 w-auto" />
@@ -306,6 +302,7 @@ import Drawer from 'primevue/drawer'
 import ResponsiveDialog from '@/components/common/ResponsiveDialog.vue'
 import LanguageChoice from './LanguageChoice.vue'
 import { useAuth } from '@/composables/useAuth'
+import { useBreakpoint } from '@/composables/useBreakpoint'
 import { useAuthStore } from '@/stores/auth'
 import { useStoreContext } from '@/stores/storeContext'
 import { useAppVersion } from '@/composables/useAppVersion'
@@ -321,6 +318,9 @@ const router     = useRouter()
 const appVersion    = useAppVersion()
 const aboutOpen     = ref(false)
 const mobileMenuOpen = ref(false)
+const { isDesktop } = useBreakpoint()
+// A tablet turned to landscape shows the sidebar: an open drawer would block the page.
+watch(isDesktop, () => { mobileMenuOpen.value = false })
 const accountOpen   = ref(false)
 
 // Set <html lang> on mount for accessibility / SEO

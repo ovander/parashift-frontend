@@ -7,7 +7,7 @@ import frLocale from '@fullcalendar/core/locales/fr'
 import type { Employee, ShiftInstance, Assignment, StoreException, LeaveRequest } from '@/types'
 import type { PublicHoliday } from './usePublicHolidays'
 import { useRuleViolations } from './useRuleViolations'
-import { toISOMonday } from '@/utils/dateUtils'
+import { fmtLocal, toISOMonday } from '@/utils/dateUtils'
 import { useI18n } from 'vue-i18n'
 
 interface UsePlannerCalendarOptions {
@@ -38,6 +38,8 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
 
   // Persist the active view (day / week) across remounts caused by navigation.
   const activeView = ref<string>('resourceTimeGridDay')
+  // The first day shown: loading a week remounts the calendar, which must come back to the same day.
+  const shownDay = ref<Date | null>(null)
 
   // Track the visible date range so leave badges stay accurate when navigating.
   const currentViewStart = ref(opts.weekStart.value)
@@ -357,6 +359,7 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
   function handleDatesSet(info: DatesSetArg) {
     // Persist the current view so it survives remounts.
     activeView.value = info.view.type
+    shownDay.value = info.start
 
     // Keep the visible range in sync so leave badges are accurate.
     currentViewStart.value = info.start.toISOString().slice(0, 10)
@@ -375,7 +378,9 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
     plugins:          [resourceTimeGridPlugin, interactionPlugin],
     locale:           locale.value === 'fr' ? frLocale : undefined,
     initialView:      activeView.value,
-    initialDate:      opts.weekStart.value,
+    initialDate:      shownDay.value && toISOMonday(shownDay.value) === opts.weekStart.value
+      ? fmtLocal(shownDay.value)
+      : opts.weekStart.value,
     firstDay:         1,
     resources:        resources.value,
     events:           events.value,

@@ -16,7 +16,14 @@ All notable changes to this project are documented here. The format follows
   menu buttons, the buttons above the manager's schedule and the examples in form fields are in the user's
   language.
 - The generate dialog counted one week too many.
+- On the publishing page, the calendar's own arrows and "today" button change the whole page's week. They only
+  moved the calendar, so "Publish Week" could publish another week than the one shown.
+- In day view, moving to a day of another week no longer jumps back to that week's Monday.
+- Every button of the planning toolbar is on screen, from phone to computer: up to 870 px of it was cut off. On
+  a phone or tablet, the display layers are in the side panel.
 - Publishing or editing a published week no longer promises a notification: none is sent.
+- On a tablet held upright, managers and admins have the full width of the screen: the side menu opens from
+  the top bar, as on a phone.
 - The previous and next arrows of the coverage page have a name for screen readers.
 - The version at the bottom of the menu no longer starts with "vv".
 - Text can be read on every page of the app: grey, blue, orange, green and red text and the coloured buttons are
