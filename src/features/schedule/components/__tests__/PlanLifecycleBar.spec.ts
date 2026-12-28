@@ -2,13 +2,15 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { setActivePinia, createPinia } from 'pinia'
 import PlanLifecycleBar from '../PlanLifecycleBar.vue'
-import type { SchedulePlan } from '@/types'
+import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
+import type { SchedulePlan, ShiftInstance } from '@/types'
 
 // Mock the stores
 const mockPlanStore = {
   plan: null as SchedulePlan | null,
   canPublish: false,
   canRollback: false,
+  isPublished: false,
   isLive: false,
   publishing: false,
 }
@@ -52,6 +54,7 @@ describe('PlanLifecycleBar.vue', () => {
     mockPlanStore.plan = null
     mockPlanStore.canPublish = false
     mockPlanStore.canRollback = false
+    mockPlanStore.isPublished = false
     mockPlanStore.isLive = false
     mockPlanStore.publishing = false
   })
@@ -105,6 +108,26 @@ describe('PlanLifecycleBar.vue', () => {
     })
 
     expect(wrapper.text()).not.toContain('Publish Week')
+  })
+
+  it.each([
+    ['PUBLISHED', 'DRAFT', true],
+    ['LIVE', 'DRAFT', true],
+    ['PUBLISHED', 'PUBLISHED', false],
+    ['ARCHIVED', 'DRAFT', false],
+  ] as const)('%s week with a %s shift: Publish button shown = %s', (state, status, shown) => {
+    mockPlanStore.plan = makePlan({ state })
+    mockPlanStore.isPublished = state === 'PUBLISHED'
+    mockPlanStore.isLive = state === 'LIVE'
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    useScheduleStore().shifts = [{ id: 's1', status } as ShiftInstance]
+
+    const wrapper = mount(PlanLifecycleBar, {
+      global: { plugins: [pinia], stubs: { Tag: true, Button: true } },
+    })
+
+    expect(wrapper.html().includes('Publish Week')).toBe(shown)
   })
 
   it('shows History button when canRollback is true', () => {

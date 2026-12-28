@@ -82,6 +82,8 @@ async function doPublish() {
     await planStore.publish(ctx.storeId)
     toast.add({ severity: 'success', summary: 'Published', detail: 'Schedule published to all employees', life: 3000 })
     visible.value = false
+    // The shifts' own status changed too; the week is published even if this reload fails.
+    await scheduleStore.fetchWeek(ctx.storeId, ctx.weekStart, true).catch(() => {})
   } catch (err) {
     toast.add({ severity: 'error', summary: 'Publish failed', detail: 'Could not publish schedule', life: 4000 })
   }
