@@ -96,7 +96,7 @@
         <i class="pi pi-exclamation-triangle text-orange-500 flex-shrink-0" />
         {{ t('schedule.leaveConflictWarning') }}
       </div>
-      <div class="mt-2 space-y-3 opacity-60">
+      <div class="mt-2 space-y-3 grayscale">
         <ShiftCard
           v-for="assn in selectedDayAssignments"
           :key="assn.id"

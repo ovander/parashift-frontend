@@ -110,14 +110,14 @@
           class="mt-2 w-full flex items-center gap-1.5 px-2 py-1 rounded hover:bg-gray-50 transition-colors group"
           @click="aboutOpen = true"
         >
-          <i class="pi pi-info-circle text-[11px] text-gray-300 group-hover:text-gray-400" />
-          <span class="text-[10px] text-gray-300 group-hover:text-gray-400 font-mono truncate">
+          <i class="pi pi-info-circle text-[11px] text-gray-400" />
+          <span class="text-[10px] text-gray-400 font-mono truncate">
             {{ appVersion.frontend.version }} · {{ appVersion.frontend.commit }}
           </span>
         </button>
         <div v-else class="flex justify-center mt-1.5">
           <button
-            class="text-gray-300 hover:text-gray-400 transition-colors"
+            class="text-gray-400 hover:text-gray-600 transition-colors"
             :title="t('common.about.title')"
             @click="aboutOpen = true"
           >

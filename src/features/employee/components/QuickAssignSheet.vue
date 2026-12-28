@@ -48,7 +48,7 @@
             <template #role><strong>{{ jobRoleLabel(shift.role) }}</strong></template>
           </i18n-t>
           <br />
-          <span class="text-xs text-gray-300">{{ t('schedule.quickAssign.checkSettings') }}</span>
+          <span class="text-xs text-gray-400">{{ t('schedule.quickAssign.checkSettings') }}</span>
         </p>
       </div>
 

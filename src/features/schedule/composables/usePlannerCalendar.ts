@@ -123,7 +123,7 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
         start:           `${ex.date}T00:00:00`,
         end:             `${nextDayStr(ex.date)}T00:00:00`,
         display:         'background',
-        backgroundColor: isClosed ? '#fee2e2' : '#ffedd5', // red-100 / orange-100
+        backgroundColor: isClosed ? '#fee2e299' : '#ffedd599', // red-100 / orange-100
         extendedProps:   { exceptionType: ex.type, exceptionNote: ex.note ?? '' },
         classNames:      [isClosed ? 'fc-exception-closed' : 'fc-exception-open'],
       } satisfies EventInput
@@ -153,7 +153,7 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
           start:           `${iso}T00:00:00`,
           end:             `${nextDayStr(iso)}T00:00:00`,
           display:         'background',
-          backgroundColor: '#d1fae5', // emerald-100
+          backgroundColor: '#d1fae5bf', // emerald-100
           extendedProps:   { leaveType: leave.type, leaveId: leave.id },
           classNames:      ['fc-leave'],
         } satisfies EventInput)
@@ -192,10 +192,10 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
 
   function severityColor(severity: 'BLOCKING' | 'WARNING' | 'INFO' | null): string {
     switch (severity) {
-      case 'BLOCKING': return '#ef4444'
-      case 'WARNING':  return '#f59e0b'
-      case 'INFO':     return '#3b82f6'
-      default:         return '#0ea5e9'
+      case 'BLOCKING': return '#b91c1c'
+      case 'WARNING':  return '#b45309'
+      case 'INFO':     return '#1d4ed8'
+      default:         return '#0369a1'
     }
   }
 
@@ -207,7 +207,8 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
    * We set styles directly on info.el (React/Preact only reconciles the
    * `backgroundColor` property it owns, so `backgroundImage` and `opacity`
    * survive re-renders). We also override opacity: FC defaults to 0.3 which
-   * makes even dark stripe colours nearly invisible.
+   * makes even dark stripe colours nearly invisible. The see-through part is in the
+   * background's colour: an opacity would fade the label too.
    */
   function handleEventDidMount(info: EventMountArg) {
     if (info.event.display !== 'background') return
@@ -237,21 +238,21 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
     } else if (ep.exceptionType === 'FORCED_CLOSED') {
       labelText  = ep.exceptionNote ? `🔒 ${ep.exceptionNote as string}` : '🔒 Fermeture exceptionnelle'
       labelColor = '#991b1b' // red-800
-      info.el.style.opacity         = '0.6'
-      info.el.style.backgroundColor = '#fee2e2' // red-100
+      info.el.style.opacity         = '1'
+      info.el.style.backgroundColor = '#fee2e299' // red-100
 
     } else if (ep.exceptionType === 'EXTRA_OPEN') {
       labelText  = ep.exceptionNote ? `📅 ${ep.exceptionNote as string}` : '📅 Ouverture exceptionnelle'
       labelColor = '#9a3412' // orange-800
-      info.el.style.opacity         = '0.6'
-      info.el.style.backgroundColor = '#ffedd5' // orange-100
+      info.el.style.opacity         = '1'
+      info.el.style.backgroundColor = '#ffedd599' // orange-100
 
     } else if (ep.leaveType) {
       const leaveLabel = String(ep.leaveType).charAt(0).toUpperCase() + String(ep.leaveType).slice(1)
       labelText  = `🌴 ${leaveLabel}`
       labelColor = '#065f46' // emerald-800
-      info.el.style.opacity         = '0.75'
-      info.el.style.backgroundColor = '#d1fae5' // emerald-100
+      info.el.style.opacity         = '1'
+      info.el.style.backgroundColor = '#d1fae5bf' // emerald-100
     }
 
     if (!labelText) return

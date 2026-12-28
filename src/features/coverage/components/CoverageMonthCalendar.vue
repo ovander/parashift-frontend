@@ -23,7 +23,7 @@
         <!-- Day number -->
         <span
           class="text-sm font-medium leading-none"
-          :class="cell.inMonth ? 'text-gray-800' : 'text-gray-300'"
+          :class="cell.inMonth ? 'text-gray-800' : 'text-gray-400'"
         >{{ cell.day }}</span>
 
         <!-- Status dot -->

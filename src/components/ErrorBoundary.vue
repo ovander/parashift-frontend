@@ -4,7 +4,7 @@
     <h2 class="text-lg font-semibold text-gray-800 mb-2">Something went wrong</h2>
     <p class="text-sm text-gray-500 mb-4">{{ errorMessage }}</p>
     <button
-      class="px-4 py-2 bg-brand-600 text-white text-sm rounded-lg hover:bg-brand-700 transition-colors"
+      class="px-4 py-2 bg-brand-700 text-white text-sm rounded-lg hover:bg-brand-800 transition-colors"
       @click="reset"
     >
       Try again

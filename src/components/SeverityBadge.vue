@@ -23,7 +23,7 @@ const extraClass = computed(() => {
   switch (props.severity) {
     case 'BLOCKING': return 'font-semibold'
     case 'WARNING':  return ''
-    case 'INFO':     return 'opacity-80'
+    case 'INFO':     return ''
   }
 })
 </script>

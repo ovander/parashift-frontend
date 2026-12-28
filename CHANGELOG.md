@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows
 - Publishing or editing a published week no longer promises a notification: none is sent.
 - The previous and next arrows of the coverage page have a name for screen readers.
 - The version at the bottom of the menu no longer starts with "vv".
+- Text can be read on every page of the app: grey, blue, orange, green and red text and the coloured buttons are
+  darker, for a contrast of at least 4.5:1.
 - The app uses the full width of the screen: it stopped at 1126 px, with larger text on computers and a dark
   background around it when the computer was in dark mode. The starter template's leftover styles are gone.
 

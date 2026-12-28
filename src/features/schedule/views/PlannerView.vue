@@ -176,7 +176,7 @@ watch(() => ctx.weekStart, loadWeek)
  * with a label injected by handleEventDidMount ("🌴 Vacation" etc.).
  */
 .fc .fc-leave.fc-bg-event {
-  opacity:          0.75 !important;
-  background-color: #d1fae5 !important; /* emerald-100 */
+  opacity:          1 !important;
+  background-color: #d1fae5bf !important; /* emerald-100, see-through */
 }
 </style>

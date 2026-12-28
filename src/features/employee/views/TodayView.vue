@@ -59,7 +59,7 @@
         <div
           v-for="shift in todayShifts"
           :key="shift.id"
-          :class="['bg-white rounded-xl shadow-sm border p-4', todayLeave ? 'opacity-60' : '']"
+          :class="['bg-white rounded-xl shadow-sm border p-4', todayLeave ? 'grayscale' : '']"
         >
           <div class="flex items-start justify-between">
             <div>
