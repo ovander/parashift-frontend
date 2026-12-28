@@ -25,6 +25,8 @@ for (const [device, viewport] of Object.entries({
       expect((await saved).postDataJSON()).toEqual({ locale: 'fr' })
       await expect(page.getByRole('link', { name: 'Ma semaine' })).toBeVisible()
 
+      await expect(page.getByRole('dialog').getByRole('button', { name: 'Français' })).toHaveAttribute('aria-current', 'true')
+
       const signedOut = page.waitForRequest('**/bff/logout')
       await page.getByRole('dialog').getByRole('button', { name: 'Déconnexion' }).click()
       await signedOut
@@ -34,16 +36,16 @@ for (const [device, viewport] of Object.entries({
     test('picks a day from the keyboard', async ({ page }) => {
       const monday  = page.locator('[data-day="2026-03-30"]')
       const tuesday = page.locator('[data-day="2026-03-31"]')
-      await expect(monday).toHaveAttribute('aria-pressed', 'true')
+      await expect(monday).toHaveAttribute('aria-current', 'true')
       await monday.focus()
       await page.keyboard.press('Tab')
       await expect(tuesday).toBeFocused()
       await page.keyboard.press('Enter')
-      await expect(tuesday).toHaveAttribute('aria-pressed', 'true')
-      await expect(monday).toHaveAttribute('aria-pressed', 'false')
+      await expect(tuesday).toHaveAttribute('aria-current', 'true')
+      await expect(monday).not.toHaveAttribute('aria-current')
       await page.keyboard.press('Tab')
       await page.keyboard.press('Space')
-      await expect(page.locator('[data-day="2026-04-01"]')).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('[data-day="2026-04-01"]')).toHaveAttribute('aria-current', 'true')
     })
 
     test('week arrows say what they do', async ({ page }) => {

@@ -25,7 +25,7 @@
             :data-day="day.iso"
             role="button"
             tabindex="0"
-            :aria-pressed="day.iso === selectedDay"
+            :aria-current="day.iso === selectedDay ? 'true' : undefined"
             :class="[
               'rounded-xl border-2 p-3 cursor-pointer transition-all',
               i === 6 ? 'col-span-2 sm:col-span-3 md:col-span-1 lg:col-span-1' : '',

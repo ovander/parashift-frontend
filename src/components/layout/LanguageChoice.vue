@@ -6,7 +6,7 @@
       :key="lang"
       type="button"
       :lang="lang"
-      :aria-pressed="locale === lang"
+      :aria-current="locale === lang ? 'true' : undefined"
       class="flex-1 min-h-11 rounded-lg border px-2 text-sm transition-colors"
       :class="locale === lang
         ? 'border-brand-500 bg-brand-50 text-brand-700 font-semibold'
