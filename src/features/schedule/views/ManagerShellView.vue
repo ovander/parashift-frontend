@@ -70,16 +70,18 @@
           text
           rounded
           size="small"
-          v-tooltip="'Show panel'"
+          v-tooltip="t('schedule.shell.showPanel')"
+          :aria-label="t('schedule.shell.showPanel')"
           @click="panelDrawerOpen = true"
         />
         <!-- Generate from A/B templates -->
         <Button
-          :label="isDesktop ? 'Generate' : undefined"
+          :label="isDesktop ? t('schedule.shell.generate') : undefined"
+          :aria-label="t('schedule.shell.generate')"
           icon="pi pi-calendar-plus"
           size="small"
           outlined
-          v-tooltip="!isDesktop ? 'Generate shifts from A/B employee templates' : undefined"
+          v-tooltip="!isDesktop ? t('schedule.shell.generateDialogTitle') : undefined"
           @click="generateDialogOpen = true"
         />
         <div class="h-5 w-px bg-gray-200" />
@@ -97,7 +99,8 @@
           text
           rounded
           size="small"
-          v-tooltip="'AI Assistant'"
+          v-tooltip="t('schedule.shell.aiAssistant')"
+          :aria-label="t('schedule.shell.aiAssistant')"
           @click="aiPanelOpen = true"
         />
       </div>
@@ -200,7 +203,7 @@
         </div>
         <p v-if="generateFrom && generateTo" class="text-xs text-gray-400">
           {{ t('schedule.shell.range') }} {{ fmtDate(generateFrom) }} → {{ fmtDate(generateTo) }}
-          ({{ weeksBetween(generateFrom, generateTo) }} {{ t('schedule.shell.weeks') }})
+          ({{ t('schedule.shell.weeks', weeksBetween(generateFrom, generateTo)) }})
         </p>
       </div>
       <template #footer>
@@ -364,7 +367,8 @@ function applyPreset(preset: GeneratePreset) {
 
 const fmtDate = (d: Date) => fmtLocal(d)
 function weeksBetween(from: Date, to: Date): number {
-  return Math.round((to.getTime() - from.getTime()) / (7 * 86_400_000)) + 1
+  const days = Math.round((to.getTime() - from.getTime()) / 86_400_000) + 1 // both ends included
+  return Math.ceil(days / 7)
 }
 
 async function runGenerate() {

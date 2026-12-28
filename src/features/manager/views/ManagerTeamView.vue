@@ -59,8 +59,8 @@
           <Column v-if="!isMobile" :header="t('manager.team.positionJobRole')" style="width: 200px">
             <template #body="{ data }">
               <div class="flex items-center gap-1.5">
-                <Tag :value="data.position" :severity="positionSeverity(data.position)" />
-                <span class="text-xs text-gray-500 capitalize">{{ data.job_role }}</span>
+                <Tag :value="t(`employee.position.${data.position}`, data.position)" :severity="positionSeverity(data.position)" />
+                <span class="text-xs text-gray-500">{{ jobRoleLabel(data.job_role) }}</span>
               </div>
             </template>
           </Column>
@@ -314,7 +314,7 @@
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" placeholder="e.g. Jean Dupont" autofocus />
+          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Jean Dupont' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('common.position') }} <span class="text-red-500">*</span></label>
@@ -363,6 +363,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import Button    from 'primevue/button'
 import Card      from 'primevue/card'
 import DataTable from 'primevue/datatable'
@@ -394,6 +395,7 @@ interface Employee {
 }
 
 const { t }             = useI18n()
+const { jobRoleLabel } = useJobRole()
 const { isMobile, isDesktop } = useBreakpoint()
 const ui                = useUiStore()
 const ctx               = useStoreContext()

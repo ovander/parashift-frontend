@@ -2,6 +2,14 @@
   "title": "Shift Swaps",
   "request": "Request Swap",
   "requestWith": "Request a swap with {name}",
+  "wantsToSwap": "{name} wants to swap their shift",
+  "status": {
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "selectEmployee": "Select an employee…",
   "incoming": "Incoming Requests",
   "accept": "Accept",
   "decline": "Decline",

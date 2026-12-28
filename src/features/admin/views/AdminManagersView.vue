@@ -95,7 +95,7 @@
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" placeholder="e.g. Sophie Martin" autofocus />
+          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Sophie Martin' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('common.store') }} <span class="text-red-500">*</span></label>
@@ -110,7 +110,7 @@
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('common.startDate') }} <span class="text-red-500">*</span></label>
-          <DatePicker v-model="form.start_date" date-format="yy-mm-dd" placeholder="YYYY-MM-DD" show-icon />
+          <DatePicker v-model="form.start_date" date-format="yy-mm-dd" :placeholder="t('common.dateFormatPlaceholder')" show-icon />
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('admin.managers.emailSendsInvite') }}</label>

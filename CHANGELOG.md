@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Statuses (shift, week, leave, swap), positions, job titles in the lists and forms, the swap request, the
+  menu buttons, the buttons above the manager's schedule and the examples in form fields are in the user's
+  language.
+- The generate dialog counted one week too many.
+- Publishing or editing a published week no longer promises a notification: none is sent.
+- The previous and next arrows of the coverage page have a name for screen readers.
+- The version at the bottom of the menu no longer starts with "vv".
 - The app uses the full width of the screen: it stopped at 1126 px, with larger text on computers and a dark
   background around it when the computer was in dark mode. The starter template's leftover styles are gone.
 

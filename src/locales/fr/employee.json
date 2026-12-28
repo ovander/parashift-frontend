@@ -1,5 +1,10 @@
 {
   "team": "Équipe",
+  "position": {
+    "admin": "Admin",
+    "manager": "Manager",
+    "employee": "Employé"
+  },
   "jobRole": {
     "pharmacist": "Pharmacien(ne)",
     "pharmacist_assistant": "Assistant(e) en pharmacie",

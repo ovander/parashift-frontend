@@ -19,7 +19,8 @@
         </RouterLink>
         <button
           class="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
-          :title="collapsed ? 'Expand navigation' : 'Collapse navigation'"
+          :title="collapsed ? t('nav.expand') : t('nav.collapse')"
+          :aria-label="collapsed ? t('nav.expand') : t('nav.collapse')"
           @click="collapsed = !collapsed"
         >
           <i class="pi text-sm" :class="collapsed ? 'pi-chevron-right' : 'pi-chevron-left'" />
@@ -74,7 +75,7 @@
           </div>
           <div class="flex-1 min-w-0">
             <div class="text-xs font-medium text-gray-800 truncate">{{ authStore.user?.name }}</div>
-            <div class="text-xs text-gray-400 capitalize">{{ authStore.user?.position }}</div>
+            <div class="text-xs text-gray-400 truncate">{{ authStore.user && t(`employee.position.${authStore.user.position}`) }}</div>
           </div>
           <!-- Sprint 1 T1.3: Language switcher -->
           <div class="flex items-center gap-0.5 mr-0.5">
@@ -110,7 +111,7 @@
         >
           <i class="pi pi-info-circle text-[11px] text-gray-300 group-hover:text-gray-400" />
           <span class="text-[10px] text-gray-300 group-hover:text-gray-400 font-mono truncate">
-            v{{ appVersion.frontend.version }} · {{ appVersion.frontend.commit }}
+            {{ appVersion.frontend.version }} · {{ appVersion.frontend.commit }}
           </span>
         </button>
         <div v-else class="flex justify-center mt-1.5">
@@ -181,7 +182,7 @@
       >
         <button
           class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 text-gray-500 transition-colors"
-          aria-label="Open menu"
+          :aria-label="t('nav.openMenu')"
           @click="mobileMenuOpen = true"
         >
           <i class="pi pi-bars text-lg" />
@@ -247,7 +248,7 @@
           </div>
           <div class="flex-1 min-w-0">
             <div class="text-xs font-medium text-gray-800 truncate">{{ authStore.user?.name }}</div>
-            <div class="text-xs text-gray-400 capitalize">{{ authStore.user?.position }}</div>
+            <div class="text-xs text-gray-400 truncate">{{ authStore.user && t(`employee.position.${authStore.user.position}`) }}</div>
           </div>
           <Button icon="pi pi-sign-out" text rounded size="small" data-test="logout" :aria-label="t('auth.logout')" @click="logout" v-tooltip="t('auth.logout')" />
         </div>
