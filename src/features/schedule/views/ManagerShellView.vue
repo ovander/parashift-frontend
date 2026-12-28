@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col h-full bg-gray-50 overflow-hidden">
     <!-- Top bar -->
-    <header class="flex items-center gap-4 px-4 py-2 bg-white border-b shadow-sm z-10">
+    <header data-testid="planning-toolbar" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 md:px-4 py-2 bg-white border-b shadow-sm z-10">
       <!-- Week navigator -->
       <div class="flex items-center gap-1">
         <Button
@@ -30,7 +30,9 @@
           :aria-label="t('schedule.nextWeek')"
           @click="ctx.nextWeek()"
         />
+        <!-- Phones: the calendar just below has its own "today" button -->
         <Button
+          v-if="!isMobile"
           :label="t('schedule.today')"
           text
           size="small"
@@ -39,10 +41,8 @@
         />
       </div>
 
-      <div class="h-5 w-px bg-gray-200" />
-
-      <!-- Mode switcher -->
-      <div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+      <!-- Mode switcher — on its own row below lg -->
+      <div class="order-last lg:order-none flex items-center gap-1 bg-gray-100 rounded-lg p-1">
         <button
           v-for="m in modes"
           :key="m.id"
@@ -57,16 +57,13 @@
         </button>
       </div>
 
-      <div class="h-5 w-px bg-gray-200" />
-
-      <!-- Layer toggles (only in Operate + Optimize) -->
-      <LayerToggles v-if="mode !== 'monitor'" />
-
-      <div class="ml-auto flex items-center gap-2">
+      <div class="grow flex items-center justify-end gap-2">
+        <!-- Layer toggles (only in Operate + Optimize); below lg they are in the panel drawer -->
+        <LayerToggles v-if="isDesktop && mode !== 'monitor'" class="mr-auto" />
         <!-- Panel toggle — drawer on mobile/tablet, sidebar on desktop -->
         <Button
           v-if="!isDesktop"
-          icon="pi pi-layout"
+          icon="pi pi-objects-column"
           text
           rounded
           size="small"
@@ -90,6 +87,7 @@
           text
           rounded
           size="small"
+          :aria-label="t('schedule.shell.refresh')"
           :loading="scheduleStore.loading"
           @click="refresh"
         />
@@ -231,9 +229,10 @@
     <!-- Left panel as drawer — mobile/tablet only -->
     <AppDrawer v-if="!isDesktop" v-model:visible="panelDrawerOpen" position="left" size="md">
       <template #header>
-        <span class="font-semibold capitalize">{{ mode }}</span>
+        <span class="font-semibold">{{ modes.find((m) => m.id === mode)?.label }}</span>
       </template>
       <div class="h-full overflow-y-auto">
+        <LayerToggles v-if="mode !== 'monitor'" class="mb-3 flex-wrap" />
         <OperateLeftPanel  v-if="mode === 'operate'"  />
         <OptimizeLeftPanel v-else-if="mode === 'optimize'" />
         <MonitorLeftPanel  v-else-if="mode === 'monitor'"  />
@@ -289,7 +288,7 @@ const scheduleStore = useScheduleStore()
 const employeeStore = useEmployeeStore()
 const { layers } = usePlannerLayers()
 
-const { isDesktop } = useBreakpoint()
+const { isMobile, isDesktop } = useBreakpoint()
 
 const mode = ref<ManagerMode>('operate')
 const aiPanelOpen = ref(false)
@@ -432,6 +431,8 @@ const { calendarOptions } = usePlannerCalendar({
     await scheduleStore.unassign(ctx.storeId, assignmentId)
     log.info('onUnassign ← ok', { assignmentId })
   },
+  // The calendar's own arrows and "today" change the week of the whole page, the one that gets published.
+  onWeekChange: (monday) => ctx.setWeek(monday),
 })
 
 function goToCurrentWeek() {
