@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-28
+
+Fix release. **Upgrading from v3.0.2:** no API release and no build setting to change.
+
 ### Fixed
 
 - A platform admin who signs in lands in the admin area. They were left on the public home page, as if
