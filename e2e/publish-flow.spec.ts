@@ -156,11 +156,36 @@ test.describe('Publish Flow', () => {
       return route.continue()
     })
 
+    await page.route(`**/api/v1/stores/${STORE_ID}/shifts**`, (route) =>
+      route.fulfill({ status: 200, json: MOCK_SHIFTS_FULL.map((s) => ({ ...s, status: 'PUBLISHED' })) })
+    )
+
     await page.goto(`/stores/${STORE_ID}/schedule`)
     // Should show PUBLISHED tag instead of DRAFT
     await expect(page.getByText('PUBLISHED')).toBeVisible()
-    // Publish Week button should not be visible (canPublish = false for PUBLISHED state)
+    // Publish Week button should not be visible (every shift of the week is published)
     await expect(page.getByRole('button', { name: 'Publish Week' })).not.toBeVisible()
+  })
+
+  test('a published week regenerated in draft can be published again', async ({ page }) => {
+    let republished = false
+    await page.route(`**/api/v1/stores/${STORE_ID}/plans**`, (route) => {
+      if (route.request().method() === 'POST') republished = true
+      return route.fulfill({ status: 200, json: MOCK_PLAN_PUBLISHED })
+    })
+    await page.route(`**/api/v1/stores/${STORE_ID}/shifts**`, (route) =>
+      route.fulfill({
+        status: 200,
+        json: MOCK_SHIFTS_FULL.map((s) => ({ ...s, status: republished ? 'PUBLISHED' : 'DRAFT' })),
+      })
+    )
+
+    await page.goto(`/stores/${STORE_ID}/schedule`)
+    await page.getByRole('button', { name: 'Publish Week' }).click()
+    await page.locator('.p-dialog').getByRole('button', { name: 'Publish' }).click()
+
+    await expect(page.getByRole('button', { name: 'Publish Week' })).not.toBeVisible()
+    expect(republished).toBe(true)
   })
 
   test('override banner appears after publishing when making edits', async ({ page }) => {

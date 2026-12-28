@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows
 - Docs: `CLAUDE.md` describes a change from start to merge, how Graphify and the plugins are used, and
   the date and scheduling pitfalls.
 
+### Fixed
+
+- The planner offers "Publish week" again when a published week holds draft shifts, as after a
+  regeneration. Needs the API release that accepts it.
+
 ## [3.0.1] - 2026-12-28
 
 Security release. **Upgrading from v3.0.0:** no API release and no build setting to change.

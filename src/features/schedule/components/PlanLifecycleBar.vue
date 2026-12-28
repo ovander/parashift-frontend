@@ -48,6 +48,7 @@ import { useI18n } from 'vue-i18n'
 import Tag from 'primevue/tag'
 import Button from 'primevue/button'
 import { usePlanStore } from '@/stores/planStore'
+import { useScheduleStore } from '@/features/schedule/stores/scheduleStore'
 import { useStoreContext } from '@/stores/storeContext'
 
 const { t } = useI18n()
@@ -58,10 +59,15 @@ defineEmits<{
 }>()
 
 const planStore = usePlanStore()
+const scheduleStore = useScheduleStore()
 const ctx = useStoreContext()
 
 const plan = computed(() => planStore.plan)
-const canPublish = computed(() => planStore.canPublish)
+// Regenerating a published week leaves its new shifts in draft: it can be published again.
+const canPublish = computed(() =>
+  planStore.canPublish ||
+  ((planStore.isPublished || planStore.isLive) && scheduleStore.shifts.some((s) => s.status === 'DRAFT')),
+)
 const canRollback = computed(() => planStore.canRollback)
 const isLive = computed(() => planStore.isLive)
 const publishing = computed(() => planStore.publishing)
