@@ -159,12 +159,14 @@ router.beforeEach(async (to) => {
   const auth = useAuthStore()
   await auth.ensureSession()
 
-  // Landing page: send signed-in users straight to the app, role-aware
-  if (to.name === 'landing' && auth.isAuthenticated && auth.user?.store_id) {
-    const pos = auth.user.position
-    if (pos === 'employee') return { name: 'today', params: { storeId: auth.user.store_id } }
-    if (pos === 'admin') return { name: 'admin' }
-    return { name: 'planner', params: { storeId: auth.user.store_id } }
+  // Landing page: send signed-in users straight to the app, role-aware.
+  // A platform admin has no store, so their role is checked before store_id.
+  if (to.name === 'landing' && auth.isAuthenticated) {
+    if (auth.user?.position === 'admin') return { name: 'admin' }
+    if (auth.user?.store_id) {
+      const name = auth.user.position === 'employee' ? 'today' : 'planner'
+      return { name, params: { storeId: auth.user.store_id } }
+    }
   }
 
   if (to.meta.public) return true

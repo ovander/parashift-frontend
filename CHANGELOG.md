@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A platform admin who signs in lands in the admin area. They were left on the public home page, as if
+  signed out.
+
 ## [3.0.2] - 2026-12-28
 
 Fix release. **Upgrading from v3.0.1:** deploy API v4.0.3 first; no build setting to change.
