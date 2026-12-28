@@ -80,6 +80,7 @@ test('publishing does not promise a notification', async ({ page }) => {
   await expect(page.getByText('Brouillon', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Publier la semaine' }).click()
   await expect(page.getByRole('dialog')).toContainText('Vous allez publier le planning de la semaine du 2026-03-30')
+  await expect(page.getByRole('dialog')).not.toContainText(/notif/i)
 })
 
 test('the planning finds an employee by the job title it shows', async ({ page }) => {
