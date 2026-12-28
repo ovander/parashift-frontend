@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- "Publishing" in the manager's menu: the page that generates and publishes a week had no link.
+
 ### Fixed
 
 - Statuses (shift, week, leave, swap), positions, job titles in the lists and forms, the swap request, the
