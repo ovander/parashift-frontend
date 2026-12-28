@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.4] - 2026-12-28
+
+Fix release: phones and tablets. **Upgrading from v3.0.3:** no API release and no build setting to change.
+
 ### Fixed
 
 - Employees on a phone or tablet can sign out and change language, from a new "Account" button in the
