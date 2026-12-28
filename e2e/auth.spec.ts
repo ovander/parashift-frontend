@@ -164,6 +164,8 @@ test.describe('Sign-in through the BFF', () => {
     const bff = await fakeBff(page, { signedIn: true })
     await page.goto(PLANNER)
     await expect(logoutButton(page)).toBeVisible()
+    // A planner request still in flight would get the 401 first, and rightly come back to the planner.
+    await page.waitForLoadState('networkidle')
 
     // The session ends on the server (idle timeout, refresh rejected).
     bff.signedIn = false

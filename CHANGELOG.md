@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows
 - Docs: `CLAUDE.md` describes a change from start to merge, how Graphify and the plugins are used, and
   the date and scheduling pitfalls.
 
+### Security
+
+- `vue-i18n` 11, `axios` and `follow-redirects` updated: fixes the high-severity advisories `npm audit`
+  reports in the production dependencies.
+
 ## [3.0.0] - 2026-10-01
 
 Sign-in through the API's Backend-for-Frontend: needs API v3.0.0, deployed first, and Caddy
