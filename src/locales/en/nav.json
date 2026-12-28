@@ -19,5 +19,6 @@
   "auditLogs": "Audit Logs",
   "stores": "Stores",
   "managers": "Managers",
-  "employees": "Employees"
+  "employees": "Employees",
+  "account": "Account"
 }

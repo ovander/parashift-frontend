@@ -23,6 +23,9 @@
             v-for="(day, i) in days"
             :key="day.iso"
             :data-day="day.iso"
+            role="button"
+            tabindex="0"
+            :aria-current="day.iso === selectedDay ? 'true' : undefined"
             :class="[
               'rounded-xl border-2 p-3 cursor-pointer transition-all',
               i === 6 ? 'col-span-2 sm:col-span-3 md:col-span-1 lg:col-span-1' : '',
@@ -31,6 +34,8 @@
                 : 'border-gray-200 bg-white hover:border-gray-300',
             ]"
             @click="selectedDay = day.iso"
+            @keydown.enter="selectedDay = day.iso"
+            @keydown.space.prevent="selectedDay = day.iso"
           >
             <div class="text-xs font-semibold text-gray-500 uppercase">{{ day.label }}</div>
             <div class="text-lg font-bold text-gray-900">{{ day.dayNum }}</div>

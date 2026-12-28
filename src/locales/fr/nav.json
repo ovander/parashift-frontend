@@ -19,5 +19,6 @@
   "auditLogs": "Journaux d'audit",
   "stores": "Établissements",
   "managers": "Managers",
-  "employees": "Employés"
+  "employees": "Employés",
+  "account": "Compte"
 }

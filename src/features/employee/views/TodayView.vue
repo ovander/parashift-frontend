@@ -108,12 +108,12 @@
     <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-4">
       <!-- Mini week nav header -->
       <div class="flex items-center justify-between mb-4">
-        <Button icon="pi pi-chevron-left" text rounded size="small" @click="ctx.prevWeek()" />
+        <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" />
         <span class="text-sm font-semibold text-gray-800">
           {{ weekLabel }}
           <span v-if="devWeekType" class="ml-1.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">[{{ devWeekType }}]</span>
         </span>
-        <Button icon="pi pi-chevron-right" text rounded size="small" @click="ctx.nextWeek()" />
+        <Button icon="pi pi-chevron-right" text rounded size="small" :aria-label="t('schedule.nextWeek')" @click="ctx.nextWeek()" />
       </div>
       <WeekStrip :store-id="ctx.storeId" />
     </div>

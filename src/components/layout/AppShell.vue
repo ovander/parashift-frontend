@@ -159,6 +159,15 @@
       </div>
     </ResponsiveDialog>
 
+    <!-- ── Account — employees below lg, where the sidebar is hidden ──────── -->
+    <ResponsiveDialog v-model:visible="accountOpen" :header="t('nav.account')" size="sm" :draggable="false">
+      <div class="space-y-4">
+        <p class="text-sm font-medium text-gray-800">{{ authStore.user?.name }}</p>
+        <LanguageChoice />
+        <Button :label="t('auth.logout')" icon="pi pi-sign-out" severity="secondary" outlined fluid class="min-h-11" @click="logout" />
+      </div>
+    </ResponsiveDialog>
+
     <!-- Main content — flex-col + h-full lets child views fill exactly the available space -->
     <!-- pb-16 lg:pb-0 (employees): leave room for the bottom nav on phone + tablet -->
     <main
@@ -231,6 +240,7 @@
       </div>
 
       <template #footer>
+        <LanguageChoice class="mb-3" />
         <div class="flex items-center gap-2 px-1">
           <div class="w-7 h-7 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 text-xs font-bold flex-shrink-0">
             {{ initials }}
@@ -271,6 +281,15 @@
       <i class="pi pi-calendar-minus text-xl" />
       <span>{{ t('nav.leave') }}</span>
     </RouterLink>
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      class="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium text-gray-400 transition-colors"
+      @click="accountOpen = true"
+    >
+      <i class="pi pi-user text-xl" />
+      <span>{{ t('nav.account') }}</span>
+    </button>
   </nav>
 </template>
 
@@ -282,6 +301,7 @@ import { useLocale } from '@/composables/useLocale'
 import Button from 'primevue/button'
 import Drawer from 'primevue/drawer'
 import ResponsiveDialog from '@/components/common/ResponsiveDialog.vue'
+import LanguageChoice from './LanguageChoice.vue'
 import { useAuth } from '@/composables/useAuth'
 import { useAuthStore } from '@/stores/auth'
 import { useStoreContext } from '@/stores/storeContext'
@@ -298,6 +318,7 @@ const router     = useRouter()
 const appVersion    = useAppVersion()
 const aboutOpen     = ref(false)
 const mobileMenuOpen = ref(false)
+const accountOpen   = ref(false)
 
 // Set <html lang> on mount for accessibility / SEO
 onMounted(() => document.documentElement.setAttribute('lang', locale.value))

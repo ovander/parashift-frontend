@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Employees on a phone or tablet can sign out and change language, from a new "Account" button in the
+  bottom bar; neither was possible below 1024 px. Managers and admins can change language from the
+  phone menu.
+- The days of "My week" can be picked from the keyboard and are announced by screen readers, as are
+  the previous and next week arrows.
+
 ## [3.0.3] - 2026-12-28
 
 Fix release. **Upgrading from v3.0.2:** no API release and no build setting to change.
