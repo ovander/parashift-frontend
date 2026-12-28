@@ -431,6 +431,8 @@ const { calendarOptions } = usePlannerCalendar({
     await scheduleStore.unassign(ctx.storeId, assignmentId)
     log.info('onUnassign ← ok', { assignmentId })
   },
+  // The calendar's own arrows and "today" change the week of the whole page, the one that gets published.
+  onWeekChange: (monday) => ctx.setWeek(monday),
 })
 
 function goToCurrentWeek() {

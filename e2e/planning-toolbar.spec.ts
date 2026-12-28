@@ -24,3 +24,27 @@ test('on a phone, the display layers are in the side panel', async ({ page }) =>
   await panel.click()
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Violations' })).toBeInViewport({ ratio: 1 })
 })
+
+test('the calendar\'s own arrows and "today" move the week to publish too', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.clock.setFixedTime(new Date('2026-03-30T12:00:00')) // a Monday
+  await signInAs(page, MOCK_MANAGER)
+  await mockApiCalls(page, { '/employees': { data: MOCK_EMPLOYEES_FULL }, '/plans': MOCK_PLAN_DRAFT })
+  await page.goto(`/stores/${STORE_ID}/schedule`)
+  const toolbar = page.getByTestId('planning-toolbar')
+  const title = page.locator('.fc-toolbar-title')
+  await expect(toolbar.getByText('30 Mar 2026')).toBeVisible()
+
+  await page.locator('.fc-resourceTimeGridWeek-button').click()
+  await page.locator('.fc-next-button').click()
+  await expect(toolbar.getByText('6 Apr 2026')).toBeVisible()
+  await expect(page.getByText('Week of 2026-04-06')).toBeVisible()
+
+  await page.locator('.fc-today-button').click()
+  await expect(toolbar.getByText('30 Mar 2026')).toBeVisible()
+  await expect(title).toContainText('W14')
+
+  // and the toolbar's arrows still move the calendar, also to a week already loaded
+  await page.getByRole('button', { name: 'Next week' }).first().click()
+  await expect(title).toContainText('W15')
+})
