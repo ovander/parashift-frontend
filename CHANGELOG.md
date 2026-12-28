@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: `CLAUDE.md` describes a change from start to merge, how Graphify and the plugins are used, and
+  the date and scheduling pitfalls.
+
 ## [3.0.0] - 2026-10-01
 
 Sign-in through the API's Backend-for-Frontend: needs API v3.0.0, deployed first, and Caddy
