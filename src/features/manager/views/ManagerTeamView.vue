@@ -594,7 +594,7 @@ async function save() {
         name:     form.value.name,
         position: form.value.position,
         job_role: form.value.job_role,
-        ...(form.value.start_date ? { start_date: (form.value.start_date as Date).toISOString() } : {}),
+        ...(form.value.start_date ? { start_date: `${fmtLocal(form.value.start_date as Date)}T00:00:00Z` } : {}),
       })
       ui.showToast('success', t('manager.team.updated'))
     } else {
@@ -607,7 +607,7 @@ async function save() {
         name:     form.value.name,
         position: form.value.position,
         job_role: form.value.job_role,
-        start_date: (form.value.start_date as Date).toISOString(),
+        start_date: `${fmtLocal(form.value.start_date as Date)}T00:00:00Z`,
         email: form.value.email,
       })
       if (form.value.email) {
