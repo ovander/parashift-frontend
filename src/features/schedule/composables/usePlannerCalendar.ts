@@ -7,7 +7,7 @@ import frLocale from '@fullcalendar/core/locales/fr'
 import type { Employee, ShiftInstance, Assignment, StoreException, LeaveRequest } from '@/types'
 import type { PublicHoliday } from './usePublicHolidays'
 import { useRuleViolations } from './useRuleViolations'
-import { fmtLocal, toISOMonday } from '@/utils/dateUtils'
+import { addDays, fmtLocal, toISOMonday } from '@/utils/dateUtils'
 import { useI18n } from 'vue-i18n'
 
 interface UsePlannerCalendarOptions {
@@ -89,24 +89,17 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
     })),
   )
 
-  /** Returns the YYYY-MM-DD string for the day after `dateStr`. */
-  function nextDayStr(dateStr: string): string {
-    const d = new Date(`${dateStr}T00:00:00`)
-    d.setDate(d.getDate() + 1)
-    return d.toISOString().slice(0, 10)
-  }
-
   // Background events for public holidays — one per holiday day, spanning all resources.
   // We use explicit datetime strings (T00:00:00 / next-day T00:00:00) instead of date-only
   // strings so FC treats them as timed events and renders full-column backgrounds in
   // resourceTimeGrid rather than placing them in the all-day header row.
-  // NOTE: T24:00:00 is NOT valid JS ISO-8601 (produces Invalid Date) — always use nextDayStr.
+  // NOTE: T24:00:00 is NOT valid JS ISO-8601 (produces Invalid Date) — always use the next day.
   const holidayEvents = computed((): EventInput[] => {
     if (!opts.holidays?.value?.length) return []
     return opts.holidays.value.map((h) => ({
       id:              `holiday-${h.date}`,
       start:           `${h.date}T00:00:00`,
-      end:             `${nextDayStr(h.date)}T00:00:00`,
+      end:             `${addDays(h.date, 1)}T00:00:00`,
       display:         'background',
       backgroundColor: 'transparent',
       extendedProps:   { holidayName: h.name },
@@ -123,7 +116,7 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
       return {
         id:              `exception-${ex.id}`,
         start:           `${ex.date}T00:00:00`,
-        end:             `${nextDayStr(ex.date)}T00:00:00`,
+        end:             `${addDays(ex.date, 1)}T00:00:00`,
         display:         'background',
         backgroundColor: isClosed ? '#fee2e2' : '#ffedd5', // red-100 / orange-100
         extendedProps:   { exceptionType: ex.type, exceptionNote: ex.note ?? '' },
@@ -153,7 +146,7 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
           id:              `leave-${leave.id}-${iso}`,
           resourceId:      leave.employee_id,
           start:           `${iso}T00:00:00`,
-          end:             `${nextDayStr(iso)}T00:00:00`,
+          end:             `${addDays(iso, 1)}T00:00:00`,
           display:         'background',
           backgroundColor: '#d1fae5', // emerald-100
           extendedProps:   { leaveType: leave.type, leaveId: leave.id },
@@ -361,8 +354,8 @@ export function usePlannerCalendar(opts: UsePlannerCalendarOptions) {
     shownDay.value = info.start
 
     // Keep the visible range in sync so leave badges are accurate.
-    currentViewStart.value = info.start.toISOString().slice(0, 10)
-    currentViewEnd.value   = info.end.toISOString().slice(0, 10) // exclusive
+    currentViewStart.value = fmtLocal(info.start)
+    currentViewEnd.value   = fmtLocal(info.end) // exclusive
 
     if (opts.onWeekChange) {
       const monday = toISOMonday(info.start)

@@ -15,6 +15,8 @@ All notable changes to this project are documented here. The format follows
 - Statuses (shift, week, leave, swap), positions, job titles in the lists and forms, the swap request, the
   menu buttons, the buttons above the manager's schedule and the examples in form fields are in the user's
   language.
+- The planner shows approved leave, public holidays and exceptional closures again: in Belgian time their bands
+  were missing, and the marks beside the employees' names were those of the day before.
 - The generate dialog counted one week too many.
 - On the publishing page, the calendar's own arrows and "today" button change the whole page's week. They only
   moved the calendar, so "Publish Week" could publish another week than the one shown.
