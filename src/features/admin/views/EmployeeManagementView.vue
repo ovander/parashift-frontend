@@ -50,8 +50,8 @@
           <Column v-if="!isMobile" :header="t('admin.employees.positionJobRole')" style="width: 200px">
             <template #body="{ data }">
               <div class="flex items-center gap-1.5">
-                <Tag :value="data.position" :severity="positionSeverity(data.position)" />
-                <span class="text-xs text-gray-500 capitalize">{{ data.job_role }}</span>
+                <Tag :value="t(`employee.position.${data.position}`, data.position)" :severity="positionSeverity(data.position)" />
+                <span class="text-xs text-gray-500">{{ jobRoleLabel(data.job_role) }}</span>
               </div>
             </template>
           </Column>
@@ -108,7 +108,7 @@
             v-model="form.name"
             fluid
             autofocus
-            placeholder="e.g. Marie Dupont"
+            :placeholder="t('common.example', { value: 'Marie Dupont' })"
             :invalid="errors.name"
             @input="errors.name = false"
           />
@@ -141,7 +141,7 @@
             option-value="value"
             :loading="optionsStore.loading"
             fluid
-            placeholder="Select a job role…"
+            :placeholder="t('manager.team.selectJobRole')"
             :invalid="errors.job_role"
             @change="errors.job_role = false"
           />
@@ -175,7 +175,7 @@
           <InputText
             v-model="form.startDate"
             fluid
-            placeholder="YYYY-MM-DD"
+            :placeholder="t('common.dateFormatPlaceholder')"
             :invalid="errors.startDate"
             @input="errors.startDate = false"
           />
@@ -199,6 +199,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useJobRole } from '@/composables/useJobRole'
 import Button    from 'primevue/button'
 import Card      from 'primevue/card'
 import DataTable from 'primevue/datatable'
@@ -220,6 +221,7 @@ interface Employee { id: string; name: string; position: string; job_role: strin
 
 // ── State ──────────────────────────────────────────────────────────────────────
 const { t }        = useI18n()
+const { jobRoleLabel } = useJobRole()
 const ui           = useUiStore()
 const optionsStore = useOptionsStore()
 

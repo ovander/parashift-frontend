@@ -28,7 +28,7 @@
     <template v-else-if="type === 'ROLE'">
       <div class="flex flex-col gap-1">
         <label class="text-sm font-medium text-gray-700">Required qualification</label>
-        <InputText v-model="config.required_qualification" placeholder="e.g. NURSE_LEVEL_2" fluid />
+        <InputText v-model="config.required_qualification" :placeholder="t('common.example', { value: 'NURSE_LEVEL_2' })" fluid />
       </div>
     </template>
 
@@ -40,10 +40,12 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import InputNumber from 'primevue/inputnumber'
 import InputText from 'primevue/inputtext'
 import type { RuleType } from '@/types'
 
 defineProps<{ type: RuleType }>()
+const { t } = useI18n()
 const config = defineModel<Record<string, any>>('config', { default: () => ({}) })
 </script>

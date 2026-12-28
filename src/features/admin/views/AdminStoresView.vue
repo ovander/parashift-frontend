@@ -62,7 +62,7 @@
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('admin.stores.storeName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" placeholder="e.g. Brussels Central" autofocus />
+          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Brussels Central' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
           <label class="text-sm font-medium text-gray-700">{{ t('admin.stores.colTimezone') }}</label>

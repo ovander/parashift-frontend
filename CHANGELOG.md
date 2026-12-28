@@ -10,6 +10,16 @@ All notable changes to this project are documented here. The format follows
 
 - "Publishing" in the manager's menu: the page that generates and publishes a week had no link.
 
+### Fixed
+
+- Statuses (shift, week, leave, swap), positions, job titles in the lists and forms, the swap request, the
+  menu buttons, the buttons above the manager's schedule and the examples in form fields are in the user's
+  language.
+- The generate dialog counted one week too many.
+- Publishing or editing a published week no longer promises a notification: none is sent.
+- The previous and next arrows of the coverage page have a name for screen readers.
+- The version at the bottom of the menu no longer starts with "vv".
+
 ## [3.0.4] - 2026-12-28
 
 Fix release: phones and tablets. **Upgrading from v3.0.3:** no API release and no build setting to change.

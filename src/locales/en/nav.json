@@ -21,5 +21,8 @@
   "stores": "Stores",
   "managers": "Managers",
   "employees": "Employees",
+  "expand": "Expand navigation",
+  "collapse": "Collapse navigation",
+  "openMenu": "Open menu",
   "account": "Account"
 }

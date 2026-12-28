@@ -21,5 +21,8 @@
   "stores": "Établissements",
   "managers": "Managers",
   "employees": "Employés",
+  "expand": "Déplier la navigation",
+  "collapse": "Réduire la navigation",
+  "openMenu": "Ouvrir le menu",
   "account": "Compte"
 }

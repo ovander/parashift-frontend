@@ -34,9 +34,9 @@
 
     <!-- Navigation bar (week or month) -->
     <div class="flex items-center gap-3">
-      <Button icon="pi pi-chevron-left" text rounded size="small" @click="navPrev" />
+      <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="viewMode === 'week' ? t('schedule.previousWeek') : t('schedule.previousMonth')" @click="navPrev" />
       <span class="text-sm font-semibold text-gray-700 w-56 text-center">{{ navLabel }}</span>
-      <Button icon="pi pi-chevron-right" text rounded size="small" @click="navNext" />
+      <Button icon="pi pi-chevron-right" text rounded size="small" :aria-label="viewMode === 'week' ? t('schedule.nextWeek') : t('schedule.nextMonth')" @click="navNext" />
     </div>
 
     <!-- Role-mismatch explanation banner (week view only) -->

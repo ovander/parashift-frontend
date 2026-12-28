@@ -14,7 +14,7 @@
           <Column v-if="isDesktop" field="note" :header="t('swap.colNote')" />
           <Column :header="t('swap.colStatus')" style="width:100px">
             <template #body="{ data }">
-              <Tag :value="data.status" :severity="data.status === 'accepted' ? 'success' : data.status === 'rejected' ? 'danger' : 'warn'" />
+              <Tag :value="t(`swap.status.${data.status}`)" :severity="data.status === 'accepted' ? 'success' : data.status === 'rejected' ? 'danger' : 'warn'" />
             </template>
           </Column>
           <template #empty><div class="text-center py-8 text-gray-400">{{ t('swap.noSwaps') }}</div></template>

@@ -8,7 +8,7 @@
           :options="eligibleEmployees"
           option-label="name"
           option-value="id"
-          placeholder="Select an employee…"
+          :placeholder="t('swap.selectEmployee')"
           fluid
         />
       </div>
