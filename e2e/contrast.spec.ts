@@ -80,3 +80,10 @@ test('the icons on a shift are as readable as its text', async ({ page }) => {
   await expect(icons).not.toHaveCount(0)
   for (const icon of await icons.all()) await expect(icon).toHaveCSS('color', 'rgb(255, 255, 255)')
 })
+
+test('the palest grey text can be read on our darkest light grey', async ({ page }) => {
+  await page.goto('/login')
+  await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', '<p id="grey" class="text-gray-400 bg-gray-100">Text</p>'))
+  const { violations } = await new AxeBuilder({ page }).include('#grey').withRules('color-contrast').analyze()
+  expect(violations).toEqual([])
+})

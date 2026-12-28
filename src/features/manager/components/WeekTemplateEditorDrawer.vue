@@ -61,7 +61,7 @@
               </div>
               <button
                 class="flex-1 flex items-center justify-center py-1.5 transition-colors"
-                :class="cellsFor('A', day.value).length === 0 ? 'text-gray-400 hover:text-gray-600 hover:bg-gray-50' : 'text-gray-200 hover:text-green-500 hover:bg-green-50'"
+                :class="cellsFor('A', day.value).length === 0 ? 'text-gray-400 hover:text-gray-600 hover:bg-gray-50' : 'text-gray-400 hover:text-green-500 hover:bg-green-50'"
                 :title="cellsFor('A', day.value).length === 0 ? t('manager.weekTemplate.addShift') : t('manager.weekTemplate.addAnotherShift')"
                 @click="addShift('A', day.value)">
                 <i class="pi pi-plus text-[10px]" />
@@ -119,7 +119,7 @@
               </div>
               <button
                 class="flex-1 flex items-center justify-center py-1.5 transition-colors"
-                :class="cellsFor('B', day.value).length === 0 ? 'text-gray-400 hover:text-gray-600 hover:bg-gray-50' : 'text-gray-200 hover:text-green-500 hover:bg-green-50'"
+                :class="cellsFor('B', day.value).length === 0 ? 'text-gray-400 hover:text-gray-600 hover:bg-gray-50' : 'text-gray-400 hover:text-green-500 hover:bg-green-50'"
                 :title="cellsFor('B', day.value).length === 0 ? t('manager.weekTemplate.addShift') : t('manager.weekTemplate.addAnotherShift')"
                 @click="addShift('B', day.value)">
                 <i class="pi pi-plus text-[10px]" />

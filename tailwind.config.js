@@ -13,7 +13,7 @@ export default {
   theme: {
     extend: {
       textColor: {
-        gray:  { 400: colors.gray[500], 500: colors.gray[600] },
+        gray:  { 400: '#686f7d', 500: colors.gray[600] },
         brand: dark('#0369a1'),
         ...Object.fromEntries(
           ['red', 'orange', 'amber', 'green', 'emerald', 'blue', 'indigo', 'violet', 'purple', 'rose']
