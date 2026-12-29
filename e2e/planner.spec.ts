@@ -165,8 +165,8 @@ test.describe('Rules view', () => {
         ]) })
     )
     await page.goto(`/stores/${STORE_ID}/rules`)
-    // RuleList renders a human-readable label via ruleTypeLabel() — 'MAX_HOURS' → 'Max Hours'
-    await expect(page.getByText('Max Hours')).toBeVisible()
+    // RuleList renders a human-readable label — 'MAX_HOURS' → 'Max hours'
+    await expect(page.getByText('Max hours')).toBeVisible()
     await expect(page.getByText('Max 40h/week')).toBeVisible()
     await expect(page.getByText('BLOCKING')).toBeVisible()
   })
@@ -431,7 +431,7 @@ test.describe('Leave Management', () => {
     await page.locator('button:has(span.pi-check)').first().click()
     // Impact dialog opens — wait for it and confirm
     await expect(page.getByText('Review leave request')).toBeVisible({ timeout: 3_000 })
-    await page.getByRole('button', { name: 'Approve' }).click()
+    await page.getByRole('button', { name: 'Approve', exact: true }).click()
     await page.waitForTimeout(500)
     // leaveStore.approveLeave sends PUT .../leave-requests/:id/review with status=approved
     expect(requests.some((r) => r.includes('PUT') && r.includes('review'))).toBe(true)

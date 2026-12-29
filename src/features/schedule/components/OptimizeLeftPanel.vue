@@ -70,17 +70,19 @@
               <Button
                 size="small"
                 icon="pi pi-check"
+                :aria-label="t('common.apply')"
                 text
                 severity="success"
-                :v-tooltip="t('common.apply')"
+                v-tooltip="t('common.apply')"
                 @click="applySuggestion(s.id)"
               />
               <Button
                 size="small"
                 icon="pi pi-times"
+                :aria-label="t('schedule.optimize.dismiss')"
                 text
                 severity="secondary"
-                :v-tooltip="t('schedule.optimize.dismiss')"
+                v-tooltip="t('schedule.optimize.dismiss')"
                 @click="dismissSuggestion(s.id)"
               />
             </div>

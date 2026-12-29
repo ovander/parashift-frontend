@@ -1,14 +1,15 @@
 <template>
   <AppDrawer v-model:visible="visible" position="right" size="md">
     <template #header>
-      <span class="font-semibold">{{ isEdit ? 'Edit Rule' : t('rules.new') }}</span>
+      <span class="font-semibold">{{ isEdit ? t('rules.edit') : t('rules.new') }}</span>
     </template>
 
     <form class="flex flex-col gap-4 p-2" @submit.prevent="submit">
       <!-- Type -->
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('rules.type') }}</label>
+        <label id="rule-type" class="text-sm font-medium text-gray-700">{{ t('rules.type') }}</label>
         <Select
+          aria-labelledby="rule-type"
           v-model="form.type"
           :options="optionsStore.ruleTypes"
           option-label="label"
@@ -22,8 +23,9 @@
 
       <!-- Severity -->
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('rules.severity') }}</label>
+        <label id="rule-severity" class="text-sm font-medium text-gray-700">{{ t('rules.severity') }}</label>
         <Select
+          aria-labelledby="rule-severity"
           v-model="form.severity"
           :options="optionsStore.ruleSeverities"
           option-label="label"
@@ -36,8 +38,8 @@
 
       <!-- Description -->
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('rules.description') }}</label>
-        <InputText v-model="form.description" :placeholder="'Describe this rule…'" fluid />
+        <label for="rule-description" class="text-sm font-medium text-gray-700">{{ t('rules.description') }}</label>
+        <InputText id="rule-description" v-model="form.description" :placeholder="t('rules.descriptionPlaceholder')" fluid />
         <small v-if="errors.description" class="text-red-500">{{ errors.description }}</small>
       </div>
 
@@ -46,8 +48,8 @@
 
       <!-- Enabled -->
       <div class="flex items-center gap-3">
-        <ToggleSwitch v-model="form.is_enabled" />
-        <label class="text-sm text-gray-700">{{ t('rules.enabled') }}</label>
+        <ToggleSwitch input-id="rule-enabled" v-model="form.is_enabled" />
+        <label for="rule-enabled" class="text-sm text-gray-700">{{ t('rules.enabled') }}</label>
       </div>
 
       <!-- Actions -->
@@ -136,13 +138,13 @@ watch(() => props.rule, (rule) => {
 }, { immediate: true })
 
 // An error left by an earlier attempt is not this one's.
-watch(visible, (open) => { if (open) rulesStore.dirty.reset() })
+watch(visible, (open) => { if (open && rulesStore.dirty.hasError) rulesStore.dirty.reset() })
 
 function validate(): boolean {
   Object.keys(errors).forEach((k) => delete errors[k])
-  if (!form.type)        errors.type = 'Type is required'
-  if (!form.severity)    errors.severity = 'Severity is required'
-  if (!form.description) errors.description = 'Description is required'
+  if (!form.type)        errors.type = t('rules.typeRequired')
+  if (!form.severity)    errors.severity = t('rules.severityRequired')
+  if (!form.description) errors.description = t('rules.descriptionRequired')
   return Object.keys(errors).length === 0
 }
 

@@ -59,6 +59,14 @@ describe('KSaveBanner', () => {
     expect(wrapper.text()).toContain('Saved')
   })
 
+  it('does not show "Saved" when an old error is cleared', async () => {
+    const dirty = makeDirty('error')
+    const wrapper = mount(KSaveBanner, { props: { dirty } })
+    dirty.reset()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('div').exists()).toBe(false)
+  })
+
   it('auto-fades after 3s when clean', async () => {
     const dirty = makeDirty('dirty')
     const wrapper = mount(KSaveBanner, { props: { dirty } })

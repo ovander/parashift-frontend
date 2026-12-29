@@ -41,8 +41,8 @@
           <Column header="" style="width: 100px">
             <template #body="{ data }">
               <div class="flex gap-1">
-                <Button icon="pi pi-pencil" text rounded size="small" @click="openEdit(data)" />
-                <Button icon="pi pi-trash" text rounded size="small" severity="danger" @click="confirmDelete(data)" />
+                <Button icon="pi pi-pencil" :aria-label="t('common.edit')" text rounded size="small" @click="openEdit(data)" />
+                <Button icon="pi pi-trash" :aria-label="t('common.delete')" text rounded size="small" severity="danger" @click="confirmDelete(data)" />
               </div>
             </template>
           </Column>
@@ -61,12 +61,13 @@
     >
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('admin.stores.storeName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Brussels Central' })" autofocus />
+          <label for="store-name" class="text-sm font-medium text-gray-700">{{ t('admin.stores.storeName') }} <span class="text-red-500">*</span></label>
+          <InputText id="store-name" v-model="form.name" :placeholder="t('common.example', { value: 'Brussels Central' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('admin.stores.colTimezone') }}</label>
+          <label id="store-timezone" class="text-sm font-medium text-gray-700">{{ t('admin.stores.colTimezone') }}</label>
           <Select
+            aria-labelledby="store-timezone"
             v-model="form.timezone"
             :options="timezones"
             option-label="label"

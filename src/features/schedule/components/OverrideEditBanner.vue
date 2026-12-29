@@ -10,6 +10,7 @@
       <span class="text-xs text-orange-600">{{ t('schedule.override.reasonLabel') }}</span>
       <InputText
         v-model="reason"
+        :aria-label="t('schedule.override.reasonLabel')"
         size="small"
         :placeholder="t('schedule.override.reasonPlaceholder')"
         class="text-xs w-48"

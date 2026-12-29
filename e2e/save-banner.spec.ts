@@ -12,6 +12,15 @@ const OPTIONS = {
 const refuse = (page: Page, method: string, url: string) => page.route(url, (route) =>
   route.request().method() === method ? route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }) : route.fallback())
 
+async function pickDates(page: Page) {
+  const form = page.getByRole('dialog', { name: 'Request Leave' })
+  for (const i of [0, 1]) {
+    await form.locator('.p-datepicker input').nth(i).click()
+    await page.locator('.p-datepicker-panel').getByText('28', { exact: true }).last().click()
+    await expect(page.locator('.p-datepicker-panel')).toHaveCount(0)
+  }
+}
+
 test('a rule the server refuses is not shown as saved', async ({ page }) => {
   await signInAs(page, MOCK_MANAGER)
   await mockApiCalls(page, {
@@ -35,6 +44,7 @@ test('a rule the server refuses is not shown as saved', async ({ page }) => {
   await edit.click()
   await expect(form.getByText('Edit Rule')).toBeVisible()
   await expect(form.locator('.bg-red-50')).toHaveCount(0)
+  await expect(form.getByText('Saved')).toHaveCount(0)
 })
 
 test('a leave request the server refuses is not shown as saved', async ({ page }) => {
@@ -47,11 +57,7 @@ test('a leave request the server refuses is not shown as saved', async ({ page }
   await open.click()
   await expect(form).toBeVisible()
   await expect(form.getByText('Saved')).toHaveCount(0)
-  for (const i of [0, 1]) {
-    await form.locator('.p-datepicker input').nth(i).click()
-    await page.locator('.p-datepicker-panel').getByText('28', { exact: true }).last().click()
-    await expect(page.locator('.p-datepicker-panel')).toHaveCount(0)
-  }
+  await pickDates(page)
   await form.getByRole('button', { name: 'Request Leave' }).click()
   await expect(form.locator('.bg-red-50')).toBeVisible()
   await expect(form.getByText('Saved')).toHaveCount(0)
@@ -61,4 +67,22 @@ test('a leave request the server refuses is not shown as saved', async ({ page }
   await open.click()
   await expect(form).toBeVisible()
   await expect(form.locator('.bg-red-50')).toHaveCount(0)
+  await expect(form.getByText('Saved')).toHaveCount(0)
+})
+
+test('a leave request on its way cannot be sent twice by reopening the form', async ({ page }) => {
+  await signInAs(page, MOCK_EMPLOYEE)
+  await mockApiCalls(page, { '/options': OPTIONS, '/leave-requests': { data: [] } })
+  await page.route('**/leave-requests', (route) => route.request().method() === 'POST' ? undefined : route.fallback()) // never answers
+  await page.goto(`/stores/${STORE_ID}/leave`)
+  const open = page.locator('main button:has(.pi-plus)').first()
+  const form = page.getByRole('dialog', { name: 'Request Leave' })
+  await open.click()
+  await pickDates(page)
+  await form.getByRole('button', { name: 'Request Leave' }).click()
+  await expect(form.getByRole('button', { name: 'Request Leave' })).toBeDisabled()
+  await form.getByRole('button', { name: 'Cancel' }).click()
+  await expect(form).toHaveCount(0)
+  await open.click()
+  await expect(form.getByRole('button', { name: 'Request Leave' })).toBeDisabled()
 })

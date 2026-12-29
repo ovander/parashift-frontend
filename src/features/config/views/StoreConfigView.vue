@@ -40,17 +40,18 @@
           class="flex items-center gap-4 px-5 py-3 border-b border-gray-100 last:border-b-0"
         >
           <!-- Day name -->
-          <span class="w-24 text-sm font-medium text-gray-700">{{ row.label }}</span>
+          <span :id="`hours-day-${row.day}`" class="w-24 text-sm font-medium text-gray-700">{{ row.label }}</span>
 
           <!-- Open / Closed toggle -->
           <label class="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
               v-model="row.open"
+              :aria-labelledby="`hours-day-${row.day} hours-state-${row.day}`"
               class="w-4 h-4 rounded accent-brand-600"
               @change="markHoursDirty"
             />
-            <span class="text-sm" :class="row.open ? 'text-gray-700' : 'text-gray-400'">
+            <span :id="`hours-state-${row.day}`" class="text-sm" :class="row.open ? 'text-gray-700' : 'text-gray-400'">
               {{ row.open ? t('config.openingHours.open') : t('config.openingHours.closed') }}
             </span>
           </label>
@@ -60,6 +61,7 @@
             <input
               type="time"
               v-model="row.open_time"
+              :aria-label="t('config.openingHours.opensAt', { day: row.label })"
               class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               @change="markHoursDirty"
             />
@@ -67,6 +69,7 @@
             <input
               type="time"
               v-model="row.close_time"
+              :aria-label="t('config.openingHours.closesAt', { day: row.label })"
               class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               @change="markHoursDirty"
             />
@@ -132,8 +135,8 @@
               <span v-else class="text-gray-400 italic text-xs">{{ t('config.coverage.anyRole') }}</span>
             </span>
             <div class="flex gap-1">
-              <Button icon="pi pi-pencil" text rounded size="small" @click="openEditDialog(req)" />
-              <Button icon="pi pi-trash" text rounded size="small" severity="danger"
+              <Button icon="pi pi-pencil" :aria-label="t('common.edit')" text rounded size="small" @click="openEditDialog(req)" />
+              <Button icon="pi pi-trash" :aria-label="t('common.delete')" text rounded size="small" severity="danger"
                 @click="deleteReq(req.id)" />
             </div>
           </div>
@@ -182,6 +185,7 @@
             <span class="text-gray-500 truncate">{{ ex.note || '–' }}</span>
             <Button
               icon="pi pi-trash"
+              :aria-label="t('common.delete')"
               text
               rounded
               size="small"
@@ -197,8 +201,9 @@
         <p class="text-sm font-semibold text-gray-700">{{ t('config.exceptions.addTitle') }}</p>
         <div class="flex flex-wrap gap-4 items-end">
           <div class="flex flex-col gap-1">
-            <label class="text-xs text-gray-500">{{ t('config.exceptions.colDate') }}</label>
+            <label for="config-exception-date" class="text-xs text-gray-500">{{ t('config.exceptions.colDate') }}</label>
             <DatePicker
+              input-id="config-exception-date"
               v-model="newExDate"
               date-format="yy-mm-dd"
               show-icon
@@ -208,8 +213,9 @@
             />
           </div>
           <div class="flex flex-col gap-1 flex-1 min-w-32">
-            <label class="text-xs text-gray-500">{{ t('config.exceptions.addNote') }}</label>
+            <label for="config-exception-note" class="text-xs text-gray-500">{{ t('config.exceptions.addNote') }}</label>
             <InputText
+              id="config-exception-note"
               v-model="newExNote"
               class="text-sm"
               :placeholder="t('config.exceptions.addNotePlaceholder')"
@@ -302,8 +308,9 @@
     >
       <div class="space-y-4 pt-1">
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldDay') }}</label>
+          <label id="config-day" class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldDay') }}</label>
           <Select
+            aria-labelledby="config-day"
             v-model="form.day_of_week"
             :options="dayOptions"
             option-label="label"
@@ -314,16 +321,18 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldFrom') }}</label>
+            <label for="config-from" class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldFrom') }}</label>
             <input
+              id="config-from"
               type="time"
               v-model="form.start_time"
               class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldTo') }}</label>
+            <label for="config-to" class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldTo') }}</label>
             <input
+              id="config-to"
               type="time"
               v-model="form.end_time"
               class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -331,12 +340,13 @@
           </div>
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldMinStaff') }}</label>
-          <InputNumber v-model="form.min_staff" :min="1" :max="20" showButtons fluid />
+          <label for="config-staff" class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldMinStaff') }}</label>
+          <InputNumber input-id="config-staff" v-model="form.min_staff" :min="1" :max="20" showButtons fluid />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldRole') }} <span class="text-gray-400 font-normal">{{ t('config.coverage.fieldRoleOptional') }}</span></label>
+          <label id="config-role" class="text-sm font-medium text-gray-700">{{ t('config.coverage.fieldRole') }} <span class="text-gray-400 font-normal">{{ t('config.coverage.fieldRoleOptional') }}</span></label>
           <Select
+            aria-labelledby="config-role"
             v-model="form.required_role"
             :options="[{ value: '', label: t('config.coverage.anyRoleOption') }, ...optionsStore.jobRoles]"
             option-label="label"

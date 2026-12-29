@@ -5,13 +5,33 @@
   "severity": "Severity",
   "description": "Description",
   "enabled": "Enabled",
-  "blocking": "Blocking",
-  "warning": "Warning",
-  "info": "Info",
-  "maxHours": "Max hours",
-  "minRest": "Min rest",
-  "coverage": "Coverage",
-  "roleMatch": "Role match",
+  "edit": "Edit rule",
+  "descriptionPlaceholder": "Describe this rule…",
+  "typeRequired": "Type is required",
+  "severityRequired": "Severity is required",
+  "descriptionRequired": "Description is required",
+  "none": "No rules configured. Create your first rule to enforce scheduling policies.",
+  "deleteTitle": "Delete rule",
+  "deleteConfirm": "Delete the rule \"{name}\"? This cannot be undone.",
+  "typeName": {
+    "MAX_HOURS": "Max hours",
+    "MIN_REST": "Min rest",
+    "NO_OVERLAP": "No overlap",
+    "COVERAGE": "Coverage",
+    "ROLE": "Role"
+  },
+  "severityName": {
+    "BLOCKING": "Blocking",
+    "WARNING": "Warning",
+    "INFO": "Info"
+  },
+  "config": {
+    "maxWeeklyHours": "Max weekly hours",
+    "minRestHours": "Minimum rest between shifts (hours)",
+    "minEmployees": "Minimum employees per shift",
+    "requiredQualification": "Required qualification",
+    "noOverlap": "Prevents assigning the same employee to overlapping shifts. No additional configuration required."
+  },
   "violation": {
     "generic": "Rule violation",
     "roleMatch": "{name} has role \"{role}\" but shift requires \"{required}\"",

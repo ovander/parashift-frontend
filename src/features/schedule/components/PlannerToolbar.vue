@@ -27,6 +27,7 @@
     <!-- Regenerate — icon-only: destructive, needs confirmation, tooltip explains -->
     <Button
       icon="pi pi-refresh"
+      :aria-label="t('schedule.toolbar.regenerateTooltip')"
       size="small"
       severity="warning"
       text
@@ -38,6 +39,7 @@
     <!-- Reset week — icon-only: destructive, needs confirmation, tooltip explains -->
     <Button
       icon="pi pi-trash"
+      :aria-label="t('schedule.toolbar.resetTooltip')"
       size="small"
       severity="danger"
       text

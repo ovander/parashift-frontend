@@ -25,5 +25,8 @@
   "colStatus": "Statut",
   "noSwaps": "Aucune demande d'échange.",
   "pendingCount": "aucune demande d'échange en attente | {n} demande d'échange en attente | {n} demandes d'échange en attente",
-  "review": "Consulter"
+  "review": "Consulter",
+  "with": "Échanger avec",
+  "noteOptional": "Note (facultatif)",
+  "notePlaceholder": "Ajoutez une note à votre demande…"
 }

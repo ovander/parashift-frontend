@@ -100,12 +100,14 @@
               <div class="flex gap-1">
                 <Button
                   icon="pi pi-pencil"
+                  :aria-label="t('common.edit')"
                   text rounded size="small"
                   v-tooltip.top="t('common.edit')"
                   @click="openEdit(data)"
                 />
                 <Button
                   icon="pi pi-calendar"
+                  :aria-label="t('manager.team.abRule')"
                   text rounded size="small"
                   severity="info"
                   v-tooltip.top="t('manager.team.abRule')"
@@ -313,12 +315,13 @@
     >
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Jean Dupont' })" autofocus />
+          <label for="employee-name" class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
+          <InputText id="employee-name" v-model="form.name" :placeholder="t('common.example', { value: 'Jean Dupont' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.position') }} <span class="text-red-500">*</span></label>
+          <label id="employee-position" class="text-sm font-medium text-gray-700">{{ t('common.position') }} <span class="text-red-500">*</span></label>
           <Select
+            aria-labelledby="employee-position"
             v-model="form.position"
             :options="positionOptions"
             option-label="label"
@@ -328,8 +331,9 @@
           />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.jobRole') }} <span class="text-red-500">*</span></label>
+          <label id="employee-job-role" class="text-sm font-medium text-gray-700">{{ t('common.jobRole') }} <span class="text-red-500">*</span></label>
           <Select
+            aria-labelledby="employee-job-role"
             v-model="form.job_role"
             :options="jobRoleOptions"
             option-label="label"
@@ -339,12 +343,12 @@
           />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.startDate') }} <span class="text-red-500">*</span></label>
-          <DatePicker v-model="form.start_date" date-format="yy-mm-dd" :placeholder="t('common.dateFormatPlaceholder')" show-icon />
+          <label for="employee-start" class="text-sm font-medium text-gray-700">{{ t('common.startDate') }} <span class="text-red-500">*</span></label>
+          <DatePicker input-id="employee-start" v-model="form.start_date" date-format="yy-mm-dd" :placeholder="t('common.dateFormatPlaceholder')" show-icon />
         </div>
         <div v-if="!editingEmployee" class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('manager.team.emailInvite') }}</label>
-          <InputText v-model="form.email" type="email" placeholder="employee@pharmacy.be" />
+          <label for="employee-email" class="text-sm font-medium text-gray-700">{{ t('manager.team.emailInvite') }}</label>
+          <InputText id="employee-email" v-model="form.email" type="email" placeholder="employee@pharmacy.be" />
           <p class="text-xs text-gray-400">{{ t('manager.team.emailHint') }}</p>
         </div>
       </div>

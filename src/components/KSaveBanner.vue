@@ -21,7 +21,8 @@ let cleanTimer: ReturnType<typeof setTimeout> | null = null
 
 watch(
   () => props.dirty.state,
-  (state) => {
+  (state, before) => {
+    if (state === 'clean' && before === 'error') return // an old error was cleared, nothing was saved
     if (state === 'clean') {
       showClean.value = true
       cleanTimer = setTimeout(() => { showClean.value = false }, 3_000)

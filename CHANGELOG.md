@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Screen readers announce every form field by its label and every icon button by its action. A list was
+  announced by the value chosen in it, and a date by its example.
+- The scheduling rules (list, form, messages and deletion), the swap request form and the tooltip of the button
+  that hides the publishing page's panel are in the user's language.
+- The "Optimize" panel's accept and dismiss buttons show their tooltips.
 - A rule, a leave request or a template that the server refuses is shown as not saved: the form said "Saved".
   The planner no longer says "Saved" all the time.
 

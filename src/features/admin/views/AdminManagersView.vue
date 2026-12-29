@@ -68,6 +68,7 @@
                 <Button
                   v-if="data.email && !data.auth_id"
                   icon="pi pi-send"
+                  :aria-label="t('admin.managers.resendInviteTooltip')"
                   text
                   rounded
                   size="small"
@@ -75,7 +76,7 @@
                   v-tooltip.top="t('admin.managers.resendInviteTooltip')"
                   @click="resendInvite(data)"
                 />
-                <Button icon="pi pi-trash" text rounded size="small" severity="danger" @click="confirmDelete(data)" />
+                <Button icon="pi pi-trash" :aria-label="t('common.delete')" text rounded size="small" severity="danger" @click="confirmDelete(data)" />
               </div>
             </template>
           </Column>
@@ -94,12 +95,13 @@
     >
       <div class="space-y-4 pt-2">
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
-          <InputText v-model="form.name" :placeholder="t('common.example', { value: 'Sophie Martin' })" autofocus />
+          <label for="manager-name" class="text-sm font-medium text-gray-700">{{ t('common.fullName') }} <span class="text-red-500">*</span></label>
+          <InputText id="manager-name" v-model="form.name" :placeholder="t('common.example', { value: 'Sophie Martin' })" autofocus />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.store') }} <span class="text-red-500">*</span></label>
+          <label id="manager-store" class="text-sm font-medium text-gray-700">{{ t('common.store') }} <span class="text-red-500">*</span></label>
           <Select
+            aria-labelledby="manager-store"
             v-model="form.store_id"
             :options="storeOptions"
             option-label="label"
@@ -109,12 +111,12 @@
           />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('common.startDate') }} <span class="text-red-500">*</span></label>
-          <DatePicker v-model="form.start_date" date-format="yy-mm-dd" :placeholder="t('common.dateFormatPlaceholder')" show-icon />
+          <label for="manager-start" class="text-sm font-medium text-gray-700">{{ t('common.startDate') }} <span class="text-red-500">*</span></label>
+          <DatePicker input-id="manager-start" v-model="form.start_date" date-format="yy-mm-dd" :placeholder="t('common.dateFormatPlaceholder')" show-icon />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('admin.managers.emailSendsInvite') }}</label>
-          <InputText v-model="form.email" type="email" placeholder="manager@pharmacy.be" />
+          <label for="manager-email" class="text-sm font-medium text-gray-700">{{ t('admin.managers.emailSendsInvite') }}</label>
+          <InputText id="manager-email" v-model="form.email" type="email" placeholder="manager@pharmacy.be" />
           <p class="text-xs text-gray-400">{{ t('admin.managers.emailHint') }}</p>
         </div>
       </div>

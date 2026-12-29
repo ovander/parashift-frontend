@@ -6,7 +6,9 @@
     "saveBtn": "Save hours",
     "open": "Open",
     "closed": "Closed",
-    "saved": "Opening hours updated"
+    "saved": "Opening hours updated",
+    "opensAt": "{day}: opens at",
+    "closesAt": "{day}: closes at"
   },
   "coverage": {
     "title": "Coverage requirements",

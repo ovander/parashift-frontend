@@ -10,6 +10,7 @@
     <div class="relative">
       <InputText
         v-model="search"
+        :aria-label="t('schedule.operate.searchPlaceholder')"
         :placeholder="t('schedule.operate.searchPlaceholder')"
         class="w-full"
         autofocus

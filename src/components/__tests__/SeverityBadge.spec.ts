@@ -15,7 +15,7 @@ describe('SeverityBadge', () => {
       props: { severity: 'BLOCKING' },
       global: { components: { Tag: TagStub } },
     })
-    expect(wrapper.text()).toContain('BLOCKING')
+    expect(wrapper.text()).toBe('Blocking')
   })
 
   it('renders WARNING label', () => {
@@ -23,7 +23,7 @@ describe('SeverityBadge', () => {
       props: { severity: 'WARNING' },
       global: { components: { Tag: TagStub } },
     })
-    expect(wrapper.text()).toContain('WARNING')
+    expect(wrapper.text()).toBe('Warning')
   })
 
   it('renders INFO label', () => {
@@ -31,7 +31,7 @@ describe('SeverityBadge', () => {
       props: { severity: 'INFO' },
       global: { components: { Tag: TagStub } },
     })
-    expect(wrapper.text()).toContain('INFO')
+    expect(wrapper.text()).toBe('Info')
   })
 
   it('maps BLOCKING → danger severity', () => {

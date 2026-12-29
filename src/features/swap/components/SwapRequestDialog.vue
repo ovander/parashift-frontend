@@ -2,8 +2,9 @@
   <ResponsiveDialog v-model:visible="visible" :header="t('swap.request')" size="sm">
     <div class="space-y-4">
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Swap with</label>
+        <label id="swap-with" class="text-sm font-medium text-gray-700">{{ t('swap.with') }}</label>
         <Select
+          aria-labelledby="swap-with"
           v-model="targetEmployeeId"
           :options="eligibleEmployees"
           option-label="name"
@@ -13,8 +14,8 @@
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">Note (optional)</label>
-        <Textarea v-model="note" rows="3" :placeholder="'Add a note to your request…'" fluid />
+        <label for="swap-note" class="text-sm font-medium text-gray-700">{{ t('swap.noteOptional') }}</label>
+        <Textarea id="swap-note" v-model="note" rows="3" :placeholder="t('swap.notePlaceholder')" fluid />
       </div>
     </div>
     <template #footer>
