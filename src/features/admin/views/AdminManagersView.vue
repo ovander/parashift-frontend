@@ -130,6 +130,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { fmtLocal } from '@/utils/dateUtils'
 import { useI18n } from 'vue-i18n'
 import { useConfirm } from 'primevue/useconfirm'
 import Button      from 'primevue/button'
@@ -224,7 +225,7 @@ async function save() {
     const { data } = await api.post<{ claim_token?: string; auth_id?: string }>('/api/v1/admin/managers', {
       name: form.value.name,
       store_id: form.value.store_id,
-      start_date: (form.value.start_date as Date).toISOString(),
+      start_date: `${fmtLocal(form.value.start_date as Date)}T00:00:00Z`,
       email: form.value.email,
     })
 
