@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* On phones and tablets, what is tapped is at least 44 px. Links inside a sentence keep the height of the text. */
+@media not all and (min-width: 1024px) {
+  button,
+  a.p-button,
+  select,
+  textarea,
+  .p-select,
+  .p-multiselect,
+  label:has(input[type='checkbox'], input[type='radio']),
+  input:not([type='checkbox'], [type='radio']) {
+    min-height: 2.75rem;
+  }
+
+  button,
+  .p-paginator button {
+    min-width: 2.75rem;
+  }
+
+  /* The two arrows of a number field share its height. */
+  .p-inputnumber-button {
+    min-height: 0;
+  }
+
+  .p-datatable-sortable-column {
+    height: 2.75rem; /* a table cell ignores min-height */
+  }
+
+  /* The switch keeps its look; what is tapped goes past its edges. */
+  .p-toggleswitch .p-toggleswitch-input {
+    top: -0.625rem;
+    inset-inline-start: -0.125rem;
+    width: calc(100% + 0.25rem);
+    height: 2.75rem;
+  }
+}

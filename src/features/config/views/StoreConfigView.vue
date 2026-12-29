@@ -37,7 +37,7 @@
         <div
           v-for="row in hourRows"
           :key="row.day"
-          class="flex items-center gap-4 px-5 py-3 border-b border-gray-100 last:border-b-0"
+          class="flex items-center gap-4 px-5 py-1 lg:py-3 border-b border-gray-100 last:border-b-0"
         >
           <!-- Day name -->
           <span :id="`hours-day-${row.day}`" class="w-24 text-sm font-medium text-gray-700">{{ row.label }}</span>
@@ -105,7 +105,7 @@
         </div>
         <div v-else>
           <!-- Header row -->
-          <div class="grid grid-cols-[120px_130px_80px_160px_40px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
+          <div class="grid grid-cols-[120px_130px_80px_160px_92px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
             <span>{{ t('config.coverage.colDay') }}</span>
             <span>{{ t('config.coverage.colTimeSlot') }}</span>
             <span>{{ t('config.coverage.colMinStaff') }}</span>
@@ -115,7 +115,7 @@
           <div
             v-for="req in sortedRequirements"
             :key="req.id"
-            class="grid grid-cols-[120px_130px_80px_160px_40px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
+            class="grid grid-cols-[120px_130px_80px_160px_92px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
           >
             <span class="font-medium text-gray-700">{{ dayLabel(req.day_of_week) }}</span>
             <span class="text-gray-600">{{ req.start_time }} – {{ req.end_time }}</span>
@@ -161,7 +161,7 @@
           {{ t('config.exceptions.none') }}
         </div>
         <div v-else>
-          <div class="grid grid-cols-[1fr_180px_36px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
+          <div class="grid grid-cols-[1fr_180px_44px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
             <span>{{ t('config.exceptions.colDate') }}</span>
             <span>{{ t('config.exceptions.colNote') }}</span>
             <span></span>
@@ -169,7 +169,7 @@
           <div
             v-for="ex in upcomingExceptions"
             :key="ex.id"
-            class="grid grid-cols-[1fr_180px_36px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
+            class="grid grid-cols-[1fr_180px_44px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
           >
             <div>
               <span class="font-medium text-gray-800 capitalize">

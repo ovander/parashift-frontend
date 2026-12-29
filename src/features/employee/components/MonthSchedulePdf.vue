@@ -18,7 +18,7 @@
     :pt="{ content: { style: 'padding: 0' } }"
   >
     <!-- Controls bar -->
-    <div class="flex items-center gap-3 px-5 py-3 border-b border-gray-100">
+    <div class="flex flex-wrap items-center gap-3 px-5 py-3 border-b border-gray-100">
       <label for="pdf-month" class="text-sm font-medium text-gray-600 whitespace-nowrap">{{ t('schedule.selectMonth') }}</label>
       <select
         id="pdf-month"

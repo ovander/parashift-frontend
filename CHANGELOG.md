@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- On phones and tablets, every button, field, list and switch is at least 44 px where it is tapped, for employees,
+  managers and admins; some were 22 px wide. The planning bars keep their height and show more of the week.
+
+### Fixed
+
+- On phones, the print button of "Download my schedule" is no longer half off the screen.
+
 ## [3.0.7] - 2026-12-29
 
 Fix release: refused saves, field names and the rules page in French. **Upgrading from v3.0.6:** no API release

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-2 px-4 py-2 bg-white border-b border-gray-200 min-w-0">
+  <div class="flex items-center gap-1 md:gap-2 px-2 md:px-4 py-1 lg:py-2 bg-white border-b border-gray-200 min-w-0">
     <!-- Week navigation -->
     <Button icon="pi pi-chevron-left" text rounded :aria-label="t('schedule.previousWeek')" @click="ctx.prevWeek()" class="flex-shrink-0 w-9 h-9" />
     <span class="text-sm font-semibold text-gray-800 min-w-0 shrink truncate text-center">{{ weekLabel }}</span>
@@ -7,7 +7,7 @@
 
     <div class="flex-1" />
 
-    <Divider layout="vertical" class="h-5" />
+    <Divider layout="vertical" class="h-5 max-md:!hidden" />
 
     <!-- AI panel toggle — icon+label on lg+, icon-only with tooltip on smaller screens -->
     <Button
@@ -22,7 +22,7 @@
     <!-- Save indicator -->
     <KSaveBanner :dirty="scheduleStore.dirty" />
 
-    <Divider layout="vertical" class="h-5" />
+    <Divider layout="vertical" class="h-5 max-md:!hidden" />
 
     <!-- Regenerate — icon-only: destructive, needs confirmation, tooltip explains -->
     <Button

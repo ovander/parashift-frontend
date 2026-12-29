@@ -101,6 +101,25 @@ for (const [who, paths] of Object.entries(pages)) {
   }
 }
 
+// What is too small to tap, or cut off by the box it is in. A list or a checkbox is tapped on its frame or its
+// label; a link inside a sentence has the height of the text; a number field's arrows only repeat its keyboard.
+const hardToTap = (page: Page) => page.evaluate(() => {
+  const MIN = 44
+  return [...document.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [role=combobox], [role=tab], .p-datatable-sortable-column')].flatMap((e) => {
+    const target = e.closest<HTMLElement>('.p-select, label') ?? e
+    const { width, height, right, bottom } = target.getBoundingClientRect()
+    if (!width || e.closest('[aria-hidden="true"], .p-hidden-accessible') || getComputedStyle(target).display === 'inline') return []
+    const arrow = target.matches('.p-inputnumber-button')
+    let box = target.parentElement
+    while (box && !arrow && getComputedStyle(box).overflowX === 'visible') box = box.parentElement
+    if (box && getComputedStyle(box).overflowX !== 'hidden') box = null // it can be slid into view
+    const edge = (arrow ? target.closest('.p-inputnumber') : box)?.getBoundingClientRect()
+    const small = !arrow && (Math.round(width) < MIN || Math.round(height) < MIN)
+    const cut = edge && (right > edge.right + 1 || (arrow && bottom > edge.bottom + 1))
+    return small || cut ? [`${cut ? 'cut off ' : ''}${Math.round(width)}x${Math.round(height)} ${target.outerHTML.slice(0, 160)}`] : []
+  })
+})
+
 const forms: [string, string, string][] = [
   ['manager',  `/stores/${STORE_ID}/rules`,     'button:has-text("New Rule")'],
   ['manager',  `/stores/${STORE_ID}/team`,      'button:has-text("Add employee")'],
@@ -120,6 +139,28 @@ for (const [who, path, button] of forms) {
     await page.locator(button).first().click()
     await expect(page.getByRole('dialog').or(page.locator('.p-drawer')).first()).toBeVisible()
     expect(await unnamed(page)).toEqual([])
+  })
+}
+
+for (const [who, paths] of Object.entries(pages)) {
+  for (const path of paths) {
+    test(`everything can be tapped on a phone and a tablet, on ${path.replace(STORE_ID, 'id')} (${who})`, async ({ page }) => {
+      for (const width of [390, 768]) {
+        await page.setViewportSize({ width, height: 844 })
+        await open(page, who, path)
+        expect(await hardToTap(page), `${width} px`).toEqual([])
+      }
+    })
+  }
+}
+for (const [who, path, button] of forms) {
+  test(`everything can be tapped on a phone in the form of ${path.replace(STORE_ID, 'id')} opened by ${button}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await open(page, who, path)
+    await page.locator(button.replace(':has-text("Generate")', '[aria-label="Generate"]')).first().click()
+    await expect(page.getByRole('dialog').or(page.locator('.p-drawer')).first()).toBeVisible()
+    await page.waitForTimeout(500) // it slides in
+    expect(await hardToTap(page)).toEqual([])
   })
 }
 
