@@ -112,3 +112,21 @@ describe('storeConfigStore — i18n compliance', () => {
     )
   })
 })
+
+describe('storeConfigStore — loading the opening hours', () => {
+  it('an older request that fails late does not hide the hours a newer one read', async () => {
+    let failFirst = () => {}
+    mockApiGet
+      .mockReturnValueOnce(new Promise((_, reject) => { failFirst = () => reject(new Error('timeout')) }))
+      .mockResolvedValueOnce({ data: { opening_hours: [{ day_of_week: 1, open_time: '08:30', close_time: '18:00' }] } })
+    const store = useStoreConfigStore()
+
+    const first = store.fetchOpeningHours()
+    await store.fetchOpeningHours()
+    failFirst()
+    await first
+
+    expect(store.hoursLoaded).toBe(true)
+    expect(store.hoursFailed).toBe(false)
+  })
+})

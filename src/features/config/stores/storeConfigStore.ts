@@ -50,7 +50,7 @@ export const useStoreConfigStore = defineStore('storeConfig', () => {
       hoursFailed.value = false
       log.info('fetchOpeningHours ←', { count: openingHours.value.length })
     } catch (err) {
-      hoursFailed.value = true
+      hoursFailed.value = !hoursLoaded.value // a newer request may have read them
       log.error('fetchOpeningHours failed', extractApiError(err))
     } finally {
       loadingHours.value = false
