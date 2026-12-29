@@ -114,6 +114,15 @@ describe('rulesStore', () => {
       )
     })
 
+    it('undoes the first click with a second one made before the answer', async () => {
+      const store = useRulesStore()
+      store.rules = [makeRule({ is_enabled: true })]
+      mockPut.mockImplementation(async (_url, body) => ({ data: makeRule(body) }))
+      await Promise.all([store.toggleEnabled('store1', 'r1'), store.toggleEnabled('store1', 'r1')])
+      expect(mockPut.mock.calls.map(([, body]) => body.is_enabled)).toEqual([false, true])
+      expect(store.rules[0].is_enabled).toBe(true)
+    })
+
     it('leaves the form\'s save state alone when it fails', async () => {
       const store = useRulesStore()
       store.rules = [makeRule({ is_enabled: true })]
