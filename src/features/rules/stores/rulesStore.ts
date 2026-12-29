@@ -65,12 +65,12 @@ export const useRulesStore = defineStore('rules', () => {
   async function toggleEnabled(storeId: string, ruleId: string) {
     const rule = rules.value.find((r) => r.id === ruleId)
     if (!rule) return
-    const before = rule.is_enabled
-    rule.is_enabled = !before // at once: the switch has moved, and a second click has to undo this one
+    const is_enabled = !rule.is_enabled
+    rule.is_enabled = is_enabled // at once: the switch has moved, and a second click has to undo this one
     try {
-      await putRule(storeId, ruleId, { is_enabled: !before })
+      await putRule(storeId, ruleId, { is_enabled })
     } catch (err) {
-      rule.is_enabled = before
+      rule.is_enabled = !rule.is_enabled // undoes this click only: another may be on its way
       useUiStore().showToast('error', i18n.global.t('common.error'), extractApiError(err))
     }
   }

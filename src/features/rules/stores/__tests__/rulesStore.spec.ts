@@ -123,6 +123,26 @@ describe('rulesStore', () => {
       expect(store.rules[0].is_enabled).toBe(true)
     })
 
+    // The answers come in either order; a refused click leaves what the server has.
+    it.each([
+      ['refused', 'refused', true],
+      ['saved', 'refused', false],
+      ['refused', 'saved', true],
+    ])('shows what the server has after two quick clicks: first %s, second %s', async (first, second, expected) => {
+      for (const order of [[0, 1], [1, 0]]) {
+        const store = useRulesStore()
+        store.rules = [makeRule({ is_enabled: true })]
+        const answers: (() => void)[] = []
+        mockPut.mockImplementation((_url, body) => new Promise((resolve, reject) => {
+          const saved = [first, second][answers.length] === 'saved'
+          answers.push(() => saved ? resolve({ data: makeRule(body) }) : reject(new Error('500')))
+        }))
+        const clicks = [store.toggleEnabled('store1', 'r1'), store.toggleEnabled('store1', 'r1')]
+        for (const i of order) { answers[i](); await clicks[i] }
+        expect(store.rules[0].is_enabled).toBe(expected)
+      }
+    })
+
     it('leaves the form\'s save state alone when it fails', async () => {
       const store = useRulesStore()
       store.rules = [makeRule({ is_enabled: true })]
