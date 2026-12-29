@@ -1,7 +1,7 @@
 <template>
-  <div class="p-6 max-w-4xl mx-auto space-y-10 overflow-y-auto h-full">
+  <div class="w-full p-6 max-w-4xl mx-auto space-y-10 overflow-y-auto h-full">
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('config.title') }}</h1>
       <!-- DEV ONLY: Audit trail -->
       <Button
@@ -18,7 +18,7 @@
 
     <!-- ── Opening hours ─────────────────────────────────────────────── -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div>
           <h2 class="text-base font-semibold text-gray-800">{{ t('config.openingHours.title') }}</h2>
           <p class="text-sm text-gray-400 mt-0.5">{{ t('config.openingHours.subtitle') }}</p>
@@ -37,7 +37,7 @@
         <div
           v-for="row in hourRows"
           :key="row.day"
-          class="flex items-center gap-4 px-5 py-3 border-b border-gray-100 last:border-b-0"
+          class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-1 lg:py-3 border-b border-gray-100 last:border-b-0"
         >
           <!-- Day name -->
           <span :id="`hours-day-${row.day}`" class="w-24 text-sm font-medium text-gray-700">{{ row.label }}</span>
@@ -57,7 +57,7 @@
           </label>
 
           <!-- Time pickers — only shown when open -->
-          <template v-if="row.open">
+          <div v-if="row.open" class="flex flex-wrap items-center gap-x-2 gap-y-1 md:gap-x-4">
             <input
               type="time"
               v-model="row.open_time"
@@ -73,7 +73,7 @@
               class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               @change="markHoursDirty"
             />
-          </template>
+          </div>
           <span v-else class="text-sm text-gray-400 italic">–</span>
         </div>
       </div>
@@ -81,7 +81,7 @@
 
     <!-- ── Coverage requirements ──────────────────────────────────────── -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div>
           <h2 class="text-base font-semibold text-gray-800">{{ t('config.coverage.title') }}</h2>
           <p class="text-sm text-gray-400 mt-0.5">{{ t('config.coverage.subtitle') }}</p>
@@ -103,9 +103,9 @@
           <i class="pi pi-users text-2xl mb-2 block text-gray-300" />
           {{ t('config.coverage.noRequirements') }}
         </div>
-        <div v-else>
+        <div v-else class="overflow-x-auto">
           <!-- Header row -->
-          <div class="grid grid-cols-[120px_130px_80px_160px_40px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
+          <div class="w-max min-w-full grid grid-cols-[120px_130px_80px_160px_92px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
             <span>{{ t('config.coverage.colDay') }}</span>
             <span>{{ t('config.coverage.colTimeSlot') }}</span>
             <span>{{ t('config.coverage.colMinStaff') }}</span>
@@ -115,7 +115,7 @@
           <div
             v-for="req in sortedRequirements"
             :key="req.id"
-            class="grid grid-cols-[120px_130px_80px_160px_40px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
+            class="w-max min-w-full grid grid-cols-[120px_130px_80px_160px_92px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
           >
             <span class="font-medium text-gray-700">{{ dayLabel(req.day_of_week) }}</span>
             <span class="text-gray-600">{{ req.start_time }} – {{ req.end_time }}</span>
@@ -161,7 +161,7 @@
           {{ t('config.exceptions.none') }}
         </div>
         <div v-else>
-          <div class="grid grid-cols-[1fr_180px_36px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
+          <div class="grid grid-cols-[1fr_1fr_44px] sm:grid-cols-[1fr_180px_44px] gap-4 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-100 bg-gray-50">
             <span>{{ t('config.exceptions.colDate') }}</span>
             <span>{{ t('config.exceptions.colNote') }}</span>
             <span></span>
@@ -169,7 +169,7 @@
           <div
             v-for="ex in upcomingExceptions"
             :key="ex.id"
-            class="grid grid-cols-[1fr_180px_36px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
+            class="grid grid-cols-[1fr_1fr_44px] sm:grid-cols-[1fr_180px_44px] gap-4 items-center px-5 py-3 border-b border-gray-100 last:border-b-0 text-sm"
           >
             <div>
               <span class="font-medium text-gray-800 capitalize">
