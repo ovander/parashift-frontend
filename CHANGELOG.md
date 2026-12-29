@@ -6,10 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [3.0.8] - 2026-12-29
+## [3.0.9] - 2026-12-29
 
-Fix release: opening hours that could be erased, and phones. **Upgrading from v3.0.7:** no API release and no
-build setting to change.
+Large screens. **Upgrading from v3.0.8:** no API release and no build setting to change.
 
 ### Changed
 
