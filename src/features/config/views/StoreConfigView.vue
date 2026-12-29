@@ -1,7 +1,7 @@
 <template>
   <div class="w-full p-6 max-w-4xl mx-auto space-y-10 overflow-y-auto h-full">
 
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('config.title') }}</h1>
       <!-- DEV ONLY: Audit trail -->
       <Button
@@ -18,7 +18,7 @@
 
     <!-- ── Opening hours ─────────────────────────────────────────────── -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div>
           <h2 class="text-base font-semibold text-gray-800">{{ t('config.openingHours.title') }}</h2>
           <p class="text-sm text-gray-400 mt-0.5">{{ t('config.openingHours.subtitle') }}</p>
@@ -37,7 +37,7 @@
         <div
           v-for="row in hourRows"
           :key="row.day"
-          class="flex flex-wrap items-center gap-x-4 px-5 py-1 lg:py-3 border-b border-gray-100 last:border-b-0"
+          class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-1 lg:py-3 border-b border-gray-100 last:border-b-0"
         >
           <!-- Day name -->
           <span :id="`hours-day-${row.day}`" class="w-24 text-sm font-medium text-gray-700">{{ row.label }}</span>
@@ -57,7 +57,7 @@
           </label>
 
           <!-- Time pickers — only shown when open -->
-          <template v-if="row.open">
+          <div v-if="row.open" class="flex flex-wrap items-center gap-x-2 gap-y-1 md:gap-x-4">
             <input
               type="time"
               v-model="row.open_time"
@@ -73,7 +73,7 @@
               class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               @change="markHoursDirty"
             />
-          </template>
+          </div>
           <span v-else class="text-sm text-gray-400 italic">–</span>
         </div>
       </div>
@@ -81,7 +81,7 @@
 
     <!-- ── Coverage requirements ──────────────────────────────────────── -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div>
           <h2 class="text-base font-semibold text-gray-800">{{ t('config.coverage.title') }}</h2>
           <p class="text-sm text-gray-400 mt-0.5">{{ t('config.coverage.subtitle') }}</p>

@@ -201,3 +201,12 @@ test('the palest grey text can be read on our darkest light grey', async ({ page
   const { violations } = await new AxeBuilder({ page }).include('#grey').withRules('color-contrast').analyze()
   expect(violations).toEqual([])
 })
+
+for (const width of [360, 390]) {
+  test(`the opening and closing times stay on one line on a ${width} px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await open(page, 'manager', `/stores/${STORE_ID}/config`)
+    const [opens, closes] = await page.locator('input[type=time]').evaluateAll((times) => times.map((e) => e.getBoundingClientRect().top))
+    expect(opens).toBe(closes)
+  })
+}
