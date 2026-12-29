@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6">
+  <div class="p-6 2xl:px-page">
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('rules.title') }}</h1>
       <Button :label="t('rules.new')" icon="pi pi-plus" @click="openNew" />

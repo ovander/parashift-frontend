@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full max-w-md sm:max-w-2xl lg:max-w-5xl xl:max-w-none mx-auto px-3 sm:px-4 py-6 space-y-4 overflow-y-auto h-full">
+  <div class="w-full max-w-md sm:max-w-2xl lg:max-w-5xl xl:max-w-none mx-auto px-3 sm:px-4 2xl:px-page py-6 space-y-4 overflow-y-auto h-full">
     <!-- Swap inbox -->
     <SwapInboxCard />
 

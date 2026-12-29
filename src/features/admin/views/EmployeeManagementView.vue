@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6 space-y-4">
+  <div class="p-6 2xl:px-page space-y-4">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('admin.empMgmt.title') }}</h1>
       <Button

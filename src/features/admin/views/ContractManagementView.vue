@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6 space-y-4">
+  <div class="p-6 2xl:px-page space-y-4">
     <h1 class="text-xl font-semibold text-gray-900">Contracts</h1>
     <Card>
       <template #content>

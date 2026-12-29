@@ -13,6 +13,16 @@ build setting to change.
 
 ### Changed
 
+- On large screens (from 1536 px), lists, forms and the employee's pages stay within 1280 px, in the centre: a row's
+  buttons were up to 2000 px from its name. The planning calendars still use the full width.
+
+## [3.0.8] - 2026-12-29
+
+Fix release: opening hours that could be erased, and phones. **Upgrading from v3.0.7:** no API release and no
+build setting to change.
+
+### Changed
+
 - On phones and tablets, every button, field, list and switch is at least 44 px where it is tapped, for employees,
   managers and admins; some were 22 px wide. The planning bars keep their height and show more of the week.
 

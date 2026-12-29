@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6 space-y-6 overflow-y-auto h-full">
+  <div class="p-6 2xl:px-page space-y-6 overflow-y-auto h-full">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('coverage.dashboard') }}</h1>
       <div class="flex items-center gap-2">
