@@ -101,6 +101,29 @@ for (const [who, paths] of Object.entries(pages)) {
   }
 }
 
+// What is too small to tap, or cut off by the box it is in. A list or a checkbox is tapped on its frame or its
+// label; a link inside a sentence has the height of the text; a number field's arrows only repeat its keyboard.
+const hardToTap = (page: Page) => page.evaluate(() => {
+  const MIN = 44
+  return [...document.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [role=combobox], [role=tab], .p-datatable-sortable-column')].flatMap((e) => {
+    const target = e.closest<HTMLElement>('.p-select, label') ?? e
+    const { width, height, right, bottom } = target.getBoundingClientRect()
+    if (!width || e.closest('[aria-hidden="true"], .p-hidden-accessible') || getComputedStyle(target).display === 'inline') return []
+    const arrow = target.matches('.p-inputnumber-button')
+    const small = !arrow && (Math.round(width) < MIN || Math.round(height) < MIN)
+    let cut = arrow && bottom > target.closest('.p-inputnumber')!.getBoundingClientRect().bottom + 1
+    // What a sliding box holds can be brought into view, if the box itself is not cut off. A hidden one only cuts.
+    for (let box = target.parentElement, edge = right; box; box = box.parentElement) {
+      const { overflowX } = getComputedStyle(box)
+      if (overflowX === 'visible') continue
+      const end = box.getBoundingClientRect().right
+      if (overflowX !== 'hidden') edge = end
+      else if (edge > end + 1) cut = true
+    }
+    return small || cut ? [`${cut ? 'cut off ' : ''}${Math.round(width)}x${Math.round(height)} ${target.outerHTML.slice(0, 160)}`] : []
+  })
+})
+
 const forms: [string, string, string][] = [
   ['manager',  `/stores/${STORE_ID}/rules`,     'button:has-text("New Rule")'],
   ['manager',  `/stores/${STORE_ID}/team`,      'button:has-text("Add employee")'],
@@ -120,6 +143,28 @@ for (const [who, path, button] of forms) {
     await page.locator(button).first().click()
     await expect(page.getByRole('dialog').or(page.locator('.p-drawer')).first()).toBeVisible()
     expect(await unnamed(page)).toEqual([])
+  })
+}
+
+for (const [who, paths] of Object.entries(pages)) {
+  for (const path of paths) {
+    test(`everything can be tapped on a phone and a tablet, on ${path.replace(STORE_ID, 'id')} (${who})`, async ({ page }) => {
+      for (const width of [390, 768]) {
+        await page.setViewportSize({ width, height: 844 })
+        await open(page, who, path)
+        expect(await hardToTap(page), `${width} px`).toEqual([])
+      }
+    })
+  }
+}
+for (const [who, path, button] of forms) {
+  test(`everything can be tapped on a phone in the form of ${path.replace(STORE_ID, 'id')} opened by ${button}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await open(page, who, path)
+    await page.locator(button.replace(':has-text("Generate")', '[aria-label="Generate"]')).first().click()
+    await expect(page.getByRole('dialog').or(page.locator('.p-drawer')).first()).toBeVisible()
+    await page.waitForTimeout(500) // it slides in
+    expect(await hardToTap(page)).toEqual([])
   })
 }
 
@@ -156,3 +201,12 @@ test('the palest grey text can be read on our darkest light grey', async ({ page
   const { violations } = await new AxeBuilder({ page }).include('#grey').withRules('color-contrast').analyze()
   expect(violations).toEqual([])
 })
+
+for (const width of [360, 390]) {
+  test(`the opening and closing times stay on one line on a ${width} px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await open(page, 'manager', `/stores/${STORE_ID}/config`)
+    const [opens, closes] = await page.locator('input[type=time]').evaluateAll((times) => times.map((e) => e.getBoundingClientRect().top))
+    expect(opens).toBe(closes)
+  })
+}

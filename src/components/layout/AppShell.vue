@@ -185,7 +185,7 @@
         >
           <i class="pi pi-bars text-lg" />
         </button>
-        <RouterLink to="/" class="flex-1 min-w-0">
+        <RouterLink to="/" class="flex flex-1 min-w-0 min-h-11 items-center">
           <img src="/logo.png" alt="ParaShift" class="h-6 w-auto" />
         </RouterLink>
         <div

@@ -1,9 +1,9 @@
 <template>
   <div class="flex flex-col h-full bg-gray-50 overflow-hidden">
     <!-- Top bar -->
-    <header data-testid="planning-toolbar" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 md:px-4 py-2 bg-white border-b shadow-sm z-10">
+    <header data-testid="planning-toolbar" class="flex flex-wrap items-center gap-x-1 md:gap-x-4 gap-y-1 px-2 md:px-4 py-1 lg:py-2 bg-white border-b shadow-sm z-10">
       <!-- Week navigator -->
-      <div class="flex items-center gap-1">
+      <div class="flex items-center md:gap-1">
         <Button
           icon="pi pi-chevron-left"
           text
@@ -12,7 +12,7 @@
           :aria-label="t('schedule.previousWeek')"
           @click="ctx.prevWeek()"
         />
-        <div class="flex flex-col items-center min-w-28">
+        <div class="flex flex-col items-center text-center w-24 md:w-auto md:min-w-28">
           <span class="text-sm font-medium text-gray-700">{{ weekLabel }}</span>
           <div v-if="weekHolidays.length" class="flex flex-wrap justify-center gap-1 mt-0.5">
             <span
@@ -57,7 +57,7 @@
         </button>
       </div>
 
-      <div class="grow flex items-center justify-end gap-2">
+      <div class="grow flex items-center justify-end md:gap-2">
         <!-- Layer toggles (only in Operate + Optimize); below lg they are in the panel drawer -->
         <LayerToggles v-if="isDesktop && mode !== 'monitor'" class="mr-auto" />
         <!-- Panel toggle — drawer on mobile/tablet, sidebar on desktop -->

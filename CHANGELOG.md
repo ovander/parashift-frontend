@@ -6,8 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- On phones and tablets, every button, field, list and switch is at least 44 px where it is tapped, for employees,
+  managers and admins; some were 22 px wide. The planning bars keep their height and show more of the week.
+
 ### Fixed
 
+- On phones, the store configuration page fits the screen: "Save hours", the closing times and the buttons to edit
+  and delete a coverage requirement were off the screen and could not be reached.
+- On phones, the print button of "Download my schedule" is no longer half off the screen.
 - "Opening hours" on the store configuration page no longer stays empty when the list of days arrives after the rest
   of the page.
 
