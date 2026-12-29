@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 space-y-4">
+  <div class="p-4 2xl:px-page space-y-4">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-semibold text-gray-900">{{ t('leave.title') }}</h1>
       <Button :label="t('leave.request')" icon="pi pi-plus" @click="formOpen = true" />

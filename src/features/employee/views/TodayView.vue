@@ -2,13 +2,13 @@
   <div class="flex flex-col h-full bg-gray-100">
 
     <!-- ── Header ─────────────────────────────────────────────────────── -->
-    <header class="bg-white border-b px-4 py-3 flex items-center justify-between">
+    <header class="bg-white border-b px-4 2xl:px-page py-3 flex items-center justify-between">
       <h1 class="font-semibold text-gray-900">{{ t('schedule.today') }}</h1>
       <span class="text-sm text-gray-500">{{ todayFormatted }}</span>
     </header>
 
     <!-- ── Swap alert (Sprint 1.3: real count from swapStore) ─────────── -->
-    <div v-if="swapStore.pendingIncoming.length > 0" class="mx-4 mt-3">
+    <div v-if="swapStore.pendingIncoming.length > 0" class="px-4 2xl:px-page mt-3">
       <div class="bg-orange-50 border border-orange-200 rounded-lg px-3 py-2 flex items-center gap-2 text-sm">
         <i class="pi pi-exclamation-circle text-orange-500" />
         <span class="text-orange-800">
@@ -23,7 +23,7 @@
     <!-- ══════════════ TAB PANELS ═══════════════════════════════════════ -->
 
     <!-- TODAY ─────────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'today'" class="flex-1 overflow-y-auto p-4 space-y-3" data-testid="today-panel">
+    <div v-show="mobileTab === 'today'" class="flex-1 overflow-y-auto p-4 2xl:px-page space-y-3" data-testid="today-panel">
       <!-- Sprint 2.1: skeleton loader -->
       <template v-if="scheduleStore.loading">
         <Skeleton v-for="i in 3" :key="i" height="100px" border-radius="12px" />
@@ -105,7 +105,7 @@
     </div>
 
     <!-- WEEK ──────────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-3 sm:p-4">
+    <div v-show="mobileTab === 'week'" class="flex-1 overflow-y-auto p-3 sm:p-4 2xl:px-page">
       <!-- Mini week nav header -->
       <div class="flex items-center justify-between mb-4">
         <Button icon="pi pi-chevron-left" text rounded size="small" :aria-label="t('schedule.previousWeek')" class="max-lg:min-h-11 max-lg:min-w-11" @click="ctx.prevWeek()" />
@@ -119,7 +119,7 @@
     </div>
 
     <!-- TEAM ──────────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'team'" class="flex-1 overflow-y-auto p-4 space-y-3" data-testid="team-panel">
+    <div v-show="mobileTab === 'team'" class="flex-1 overflow-y-auto p-4 2xl:px-page space-y-3" data-testid="team-panel">
       <template v-if="scheduleStore.loading">
         <Skeleton v-for="i in 3" :key="i" height="80px" border-radius="12px" />
       </template>
@@ -151,7 +151,7 @@
     </div>
 
     <!-- REQUESTS ──────────────────────────────────────────────────────── -->
-    <div v-show="mobileTab === 'requests'" class="flex-1 overflow-y-auto p-4 space-y-4" data-testid="requests-panel">
+    <div v-show="mobileTab === 'requests'" class="flex-1 overflow-y-auto p-4 2xl:px-page space-y-4" data-testid="requests-panel">
       <!-- Swap inbox (existing component — only renders when there are pending swaps) -->
       <SwapInboxCard />
 

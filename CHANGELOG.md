@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- On large screens (from 1536 px), lists, forms and the employee's pages stay within 1280 px, in the centre: a row's
+  buttons were up to 2000 px from its name. The planning calendars still use the full width.
+
 ## [3.0.8] - 2026-12-29
 
 Fix release: opening hours that could be erased, and phones. **Upgrading from v3.0.7:** no API release and no

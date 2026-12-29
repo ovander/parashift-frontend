@@ -12,6 +12,8 @@ export default {
   ],
   theme: {
     extend: {
+      // Side space of a page of lists or forms: its content stays within 80rem, centred, on a large screen.
+      padding: { page: 'max(1.5rem, calc((100% - 80rem) / 2))' },
       textColor: {
         gray:  { 400: '#686f7d', 500: colors.gray[600] },
         brand: dark('#0369a1'),

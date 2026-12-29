@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6 space-y-6">
+  <div class="p-6 2xl:px-page space-y-6">
     <h1 class="text-xl font-semibold text-gray-900">{{ t('admin.dashboard.title') }}</h1>
 
     <!-- Loading skeletons -->
