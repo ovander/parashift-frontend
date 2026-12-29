@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
 - A rule, a leave request or a template that the server refuses is shown as not saved: the form said "Saved".
   The planner no longer says "Saved" all the time.
 - A rule that could not be switched on or off in the list says so.
+- A rule opened again after its changes were cancelled or refused shows its saved values, not those changes.
 
 ## [3.0.6] - 2026-12-29
 

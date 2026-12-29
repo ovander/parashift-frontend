@@ -51,6 +51,20 @@ test('a rule the server refuses is not shown as saved', async ({ page }) => {
   await expect(form.getByText('Saved')).toHaveCount(0)
 })
 
+test('a change that was refused or cancelled is not in the form when the rule is opened again', async ({ page }) => {
+  await openRules(page)
+  const edit = page.locator('tbody button:has(.pi-pencil)')
+  const form = page.locator('.p-drawer')
+  await edit.click()
+  await form.getByLabel('Description').fill('Changed')
+  await form.getByRole('button', { name: 'Save' }).click()
+  await expect(form.locator('.bg-red-50')).toBeVisible()
+  await form.getByRole('button', { name: 'Cancel' }).click()
+  await expect(form).toHaveCount(0)
+  await edit.click()
+  await expect(form.getByLabel('Description')).toHaveValue('A rule')
+})
+
 test('a leave request the server refuses is not shown as saved', async ({ page }) => {
   await signInAs(page, MOCK_EMPLOYEE)
   await mockApiCalls(page, { '/options': OPTIONS, '/leave-requests': { data: [] } })

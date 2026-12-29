@@ -121,7 +121,9 @@ const form = reactive({
   is_enabled:  true,
 })
 
-watch(() => props.rule, (rule) => {
+// Filled at every opening: edits that were cancelled or refused are not the rule's.
+watch([() => props.rule, visible], ([rule, open]) => {
+  if (!open) return
   if (rule) {
     form.type        = rule.rule_type as string
     form.severity    = rule.severity as RuleSeverity

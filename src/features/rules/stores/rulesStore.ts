@@ -42,27 +42,31 @@ export const useRulesStore = defineStore('rules', () => {
     }
   }
 
+  async function putRule(storeId: string, ruleId: string, payload: Partial<Rule>) {
+    const res = await api.put<Rule>(`/api/v1/stores/${storeId}/rules/${ruleId}`, payload)
+    const idx = rules.value.findIndex((r) => r.id === ruleId)
+    if (idx !== -1) rules.value[idx] = res.data
+    useUiStore().showToast('success', 'Rule updated')
+  }
+
   async function updateRule(storeId: string, ruleId: string, payload: Partial<Rule>) {
     dirty.markSaving()
     try {
-      const res = await api.put<Rule>(`/api/v1/stores/${storeId}/rules/${ruleId}`, payload)
-      const idx = rules.value.findIndex((r) => r.id === ruleId)
-      if (idx !== -1) rules.value[idx] = res.data
+      await putRule(storeId, ruleId, payload)
       dirty.markClean()
-      useUiStore().showToast('success', 'Rule updated')
     } catch (err) {
       dirty.markError(extractApiError(err))
       throw err
     }
   }
 
+  // `dirty` is the form's save state: the switch in the list does not touch it.
   async function toggleEnabled(storeId: string, ruleId: string) {
     const rule = rules.value.find((r) => r.id === ruleId)
     if (!rule) return
     try {
-      await updateRule(storeId, ruleId, { is_enabled: !rule.is_enabled })
+      await putRule(storeId, ruleId, { is_enabled: !rule.is_enabled })
     } catch (err) {
-      dirty.reset() // the form's banner is not where this error belongs
       useUiStore().showToast('error', extractApiError(err))
     }
   }

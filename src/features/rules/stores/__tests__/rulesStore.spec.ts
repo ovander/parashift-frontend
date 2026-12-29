@@ -114,6 +114,17 @@ describe('rulesStore', () => {
       )
     })
 
+    it('leaves the form\'s save state alone when it fails', async () => {
+      const store = useRulesStore()
+      store.rules = [makeRule({ is_enabled: true })]
+      store.dirty.markError('The form was refused')
+      mockPut.mockRejectedValue(new Error('500'))
+      await store.toggleEnabled('store1', 'r1')
+      expect(store.dirty.state).toBe('error')
+      expect(store.dirty.errorMessage).toBe('The form was refused')
+      expect(store.rules[0].is_enabled).toBe(true)
+    })
+
     it('does nothing if rule not found', async () => {
       const store = useRulesStore()
       store.rules = []
