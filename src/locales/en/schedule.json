@@ -173,7 +173,8 @@
     "aiAssistant": "AI Assistant",
     "operateMode": "Operate",
     "optimizeMode": "Optimize",
-    "monitorMode": "Monitor"
+    "monitorMode": "Monitor",
+    "hidePanel": "Hide panel"
   },
   "planner": {
     "holidayLabel": "Public holiday —",

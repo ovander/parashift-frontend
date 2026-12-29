@@ -2,8 +2,9 @@
   <Dialog v-model:visible="visible" :header="t('leave.request')" modal :style="{ width: 'min(400px, calc(100vw - 2rem))' }">
     <div class="space-y-4">
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('leave.formType') }}</label>
+        <label id="leave-type" class="text-sm font-medium text-gray-700">{{ t('leave.formType') }}</label>
         <Select
+          aria-labelledby="leave-type"
           v-model="form.type"
           :options="translatedLeaveTypes"
           option-label="label"
@@ -13,16 +14,16 @@
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('leave.formStartDate') }}</label>
-        <DatePicker v-model="form.start_date" date-format="yy-mm-dd" fluid show-icon />
+        <label for="leave-start" class="text-sm font-medium text-gray-700">{{ t('leave.formStartDate') }}</label>
+        <DatePicker input-id="leave-start" v-model="form.start_date" date-format="yy-mm-dd" fluid show-icon />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('leave.formEndDate') }}</label>
-        <DatePicker v-model="form.end_date" date-format="yy-mm-dd" fluid show-icon :min-date="form.start_date" />
+        <label for="leave-end" class="text-sm font-medium text-gray-700">{{ t('leave.formEndDate') }}</label>
+        <DatePicker input-id="leave-end" v-model="form.end_date" date-format="yy-mm-dd" fluid show-icon :min-date="form.start_date" />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-gray-700">{{ t('leave.formReason') }}</label>
-        <Textarea v-model="form.reason" rows="3" fluid />
+        <label for="leave-reason" class="text-sm font-medium text-gray-700">{{ t('leave.formReason') }}</label>
+        <Textarea id="leave-reason" v-model="form.reason" rows="3" fluid />
       </div>
       <KSaveBanner :dirty="leaveStore.dirty as any" />
     </div>

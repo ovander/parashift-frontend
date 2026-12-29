@@ -3,6 +3,7 @@
     <div class="flex gap-2">
       <Select
         v-model="selectedShiftId"
+        :aria-label="t('ai.selectShift')"
         :options="shiftOptions"
         option-label="label"
         option-value="value"

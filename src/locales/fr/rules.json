@@ -5,13 +5,33 @@
   "severity": "Sévérité",
   "description": "Description",
   "enabled": "Activée",
-  "blocking": "Bloquante",
-  "warning": "Avertissement",
-  "info": "Information",
-  "maxHours": "Heures max",
-  "minRest": "Repos min",
-  "coverage": "Couverture",
-  "roleMatch": "Correspondance rôle",
+  "edit": "Modifier la règle",
+  "descriptionPlaceholder": "Décrivez cette règle…",
+  "typeRequired": "Le type est obligatoire",
+  "severityRequired": "La sévérité est obligatoire",
+  "descriptionRequired": "La description est obligatoire",
+  "none": "Aucune règle configurée. Créez une première règle pour encadrer la planification.",
+  "deleteTitle": "Supprimer la règle",
+  "deleteConfirm": "Supprimer la règle « {name} » ? Cette action est irréversible.",
+  "typeName": {
+    "MAX_HOURS": "Heures max",
+    "MIN_REST": "Repos min",
+    "NO_OVERLAP": "Pas de chevauchement",
+    "COVERAGE": "Couverture",
+    "ROLE": "Rôle"
+  },
+  "severityName": {
+    "BLOCKING": "Bloquante",
+    "WARNING": "Avertissement",
+    "INFO": "Information"
+  },
+  "config": {
+    "maxWeeklyHours": "Heures max par semaine",
+    "minRestHours": "Repos minimum entre deux quarts (heures)",
+    "minEmployees": "Nombre minimum d'employés par quart",
+    "requiredQualification": "Qualification requise",
+    "noOverlap": "Empêche d'affecter le même employé à des quarts qui se chevauchent. Aucune autre configuration nécessaire."
+  },
   "violation": {
     "generic": "Violation de règle",
     "roleMatch": "{name} a le rôle « {role} » mais le quart exige « {required} »",

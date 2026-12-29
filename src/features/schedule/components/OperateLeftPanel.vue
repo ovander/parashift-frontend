@@ -8,6 +8,7 @@
       </div>
       <InputText
         v-model="search"
+        :aria-label="t('schedule.operate.searchPlaceholder')"
         size="small"
         :placeholder="t('schedule.operate.searchPlaceholder')"
         class="w-full text-xs"

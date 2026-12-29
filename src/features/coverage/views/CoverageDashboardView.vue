@@ -28,7 +28,7 @@
           v-tooltip="'[DEV] Generate coverage audit trail'"
           @click="auditOpen = true"
         />
-        <Button icon="pi pi-refresh" text :loading="isLoading" @click="load" />
+        <Button icon="pi pi-refresh" :aria-label="t('schedule.shell.refresh')" text :loading="isLoading" @click="load" />
       </div>
     </div>
 

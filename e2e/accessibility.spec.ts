@@ -1,4 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
 import { test, expect, signInAs, mockApiCalls, MOCK_EMPLOYEE, MOCK_MANAGER, MOCK_EMPLOYEES_FULL, MOCK_PLAN_DRAFT, MOCK_SHIFTS_FULL, STORE_ID, SHIFT_ID, EMPLOYEE_ID } from './fixtures'
 
 const DAY = '2026-03-30' // a Monday
@@ -41,6 +42,16 @@ const DATA = {
   '/plans': MOCK_PLAN_DRAFT,
 }
 
+const OPTIONS = {
+  employee_positions: [{ value: 'employee', label: 'Employee' }],
+  job_roles:          [{ value: 'pharmacist', label: 'Pharmacist' }],
+  leave_types:        [{ value: 'vacation', label: 'Vacation' }],
+  rule_types:         ['MAX_HOURS', 'MIN_REST', 'NO_OVERLAP', 'COVERAGE', 'ROLE'].map((value) => ({ value, label: value })),
+  rule_severities:    ['BLOCKING', 'WARNING', 'INFO'].map((value) => ({ value, label: value })),
+  days_of_week:       [1, 2, 3, 4, 5, 6, 0].map((value) => ({ value, label: `day ${value}` })),
+  shift_statuses: [], assignment_statuses: [], plan_states: [],
+}
+
 const pages = {
   manager:  ['planner', 'schedule', 'coverage', 'leave/approve', 'swaps/approve', 'team', 'rules', 'config', 'templates'].map((p) => `/stores/${STORE_ID}/${p}`),
   employee: ['today', 'my-week', 'leave'].map((p) => `/stores/${STORE_ID}/${p}`),
@@ -48,27 +59,85 @@ const pages = {
   nobody:   ['/login', '/no-such-page'],
 }
 
+async function open(page: Page, who: string, path: string, locale = 'en') {
+  await page.clock.setFixedTime(new Date(`${DAY}T12:00:00`))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  if (who !== 'nobody') {
+    await signInAs(page, { ...(who === 'employee' ? MOCK_EMPLOYEE : MOCK_MANAGER), position: who, locale } as typeof MOCK_MANAGER)
+    await mockApiCalls(page, { '/options': OPTIONS, ...DATA })
+  }
+  await page.goto(path)
+  await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(500) // fades
+}
+
+// What a screen reader cannot name. axe accepts a placeholder as a name, and PrimeVue names a list after
+// the value chosen in it: neither says what the field is for.
+const unnamed = (page: Page) => page.evaluate(() => {
+  const text = (ids: string | null) => (ids ?? '').split(' ').map((id) => document.getElementById(id)?.textContent?.trim() ?? '').join('')
+  const visible = (e: Element) => e.getClientRects().length > 0 && !e.closest('[aria-hidden="true"]')
+  const fields = [...document.querySelectorAll<HTMLInputElement>('input:not([type=hidden]), textarea, select, [role=combobox]')].filter((e) => {
+    const chosen = [e.textContent?.trim(), e.getAttribute('placeholder')]
+    const label = e.getAttribute('aria-label')
+    return !text(e.getAttribute('aria-labelledby')) && ![...(e.labels ?? [])].some((l) => l.textContent?.trim()) && (!label || (e.getAttribute('role') === 'combobox' && chosen.includes(label)))
+  })
+  const buttons = [...document.querySelectorAll('button, a[href]')].filter((e) =>
+    !e.textContent?.trim() && !e.querySelector('img[alt]:not([alt=""])') && !e.getAttribute('aria-label') && !e.getAttribute('title') && !text(e.getAttribute('aria-labelledby')))
+  return [...fields, ...buttons].filter(visible).map((e) => e.outerHTML.slice(0, 200))
+})
+
 for (const [who, paths] of Object.entries(pages)) {
   for (const path of paths) {
-    test(`text can be read on ${path.replace(STORE_ID, 'id')} (${who})`, async ({ page }) => {
-      await page.clock.setFixedTime(new Date(`${DAY}T12:00:00`))
-      await page.emulateMedia({ reducedMotion: 'reduce' })
-      if (who !== 'nobody') {
-        await signInAs(page, { ...(who === 'employee' ? MOCK_EMPLOYEE : MOCK_MANAGER), position: who } as typeof MOCK_MANAGER)
-        await mockApiCalls(page, DATA)
-      }
-      await page.goto(path)
-      await page.waitForLoadState('networkidle')
-      await page.waitForTimeout(500) // fades
+    test(`text can be read, and fields and buttons have a name, on ${path.replace(STORE_ID, 'id')} (${who})`, async ({ page }) => {
+      await open(page, who, path)
       const { violations } = await new AxeBuilder({ page }).withRules('color-contrast').analyze()
       const unreadable = violations.flatMap((v) => v.nodes).map((n) => {
         const { fgColor, bgColor, contrastRatio } = n.any[0].data
         return `${contrastRatio} ${fgColor} on ${bgColor}: ${n.html.slice(0, 160)}`
       })
       expect(unreadable).toEqual([])
+      expect(await unnamed(page)).toEqual([])
     })
   }
 }
+
+const forms: [string, string, string][] = [
+  ['manager',  `/stores/${STORE_ID}/rules`,     'button:has-text("New Rule")'],
+  ['manager',  `/stores/${STORE_ID}/team`,      'button:has-text("Add employee")'],
+  ['manager',  `/stores/${STORE_ID}/team`,      'tr:has-text("Alice Smith") button:has(.pi-calendar)'],
+  ['manager',  `/stores/${STORE_ID}/config`,    'button:has-text("Add requirement")'],
+  ['manager',  `/stores/${STORE_ID}/templates`, 'button:has-text("Add")'],
+  ['manager',  `/stores/${STORE_ID}/schedule`,  'main button:has-text("Generate")'],
+  ['employee', `/stores/${STORE_ID}/leave`,     'main button:has(.pi-plus)'],
+  ['employee', `/stores/${STORE_ID}/my-week`,   'button:has(.pi-file-pdf)'],
+  ['employee', `/stores/${STORE_ID}/my-week`,   'button:has-text("Request Swap")'],
+  ['admin',    '/admin/stores',                 'main button:has(.pi-plus)'],
+  ['admin',    '/admin/managers',               'button:has-text("Invite manager")'],
+]
+for (const [who, path, button] of forms) {
+  test(`fields have a name in the form of ${path.replace(STORE_ID, 'id')} opened by ${button}`, async ({ page }) => {
+    await open(page, who, path)
+    await page.locator(button).first().click()
+    await expect(page.getByRole('dialog').or(page.locator('.p-drawer')).first()).toBeVisible()
+    expect(await unnamed(page)).toEqual([])
+  })
+}
+
+test('the rule form is in French, and each field is named by its label', async ({ page }) => {
+  await open(page, 'manager', `/stores/${STORE_ID}/rules`, 'fr')
+  await expect(page.locator('tbody').getByText('Bloquante')).toBeVisible()
+  await page.getByRole('button', { name: 'Nouvelle règle' }).click()
+  const form = page.locator('.p-drawer')
+  await form.getByRole('button', { name: 'Enregistrer' }).click()
+  await expect(form.getByText('Le type est obligatoire')).toBeVisible()
+  await expect(form.getByRole('combobox', { name: 'Sévérité' })).toHaveText('Avertissement')
+  for (const [type, field] of [['Heures max', 'Heures max par semaine'], ['Repos min', 'Repos minimum entre deux quarts (heures)'], ['Couverture', "Nombre minimum d'employés par quart"], ['Rôle', 'Qualification requise']]) {
+    await form.getByRole('combobox', { name: 'Type' }).click()
+    await page.getByRole('option', { name: type }).click()
+    await expect(form.getByLabel(field)).toBeVisible()
+  }
+  expect(await unnamed(page)).toEqual([])
+})
 
 // axe does not look at icons: these sit on a shift filled with the colour of its worst violation.
 test('the icons on a shift are as readable as its text', async ({ page }) => {

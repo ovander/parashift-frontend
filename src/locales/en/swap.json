@@ -25,5 +25,8 @@
   "colStatus": "Status",
   "noSwaps": "No swap requests.",
   "pendingCount": "no pending swap requests | {n} pending swap request | {n} pending swap requests",
-  "review": "Review"
+  "review": "Review",
+  "with": "Swap with",
+  "noteOptional": "Note (optional)",
+  "notePlaceholder": "Add a note to your request…"
 }

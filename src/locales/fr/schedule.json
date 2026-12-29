@@ -173,7 +173,8 @@
     "aiAssistant": "Assistant IA",
     "operateMode": "Opérer",
     "optimizeMode": "Optimiser",
-    "monitorMode": "Surveiller"
+    "monitorMode": "Surveiller",
+    "hidePanel": "Masquer le panneau"
   },
   "planner": {
     "holidayLabel": "Jour férié —",

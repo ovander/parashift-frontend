@@ -38,7 +38,7 @@
                 <span class="text-gray-500 ml-2">{{ slot.start_time }} – {{ slot.end_time }}</span>
                 <Tag :value="slot.required_role" class="ml-2" severity="secondary" />
               </div>
-              <Button icon="pi pi-trash" text rounded size="small" severity="danger"
+              <Button icon="pi pi-trash" :aria-label="t('common.delete')" text rounded size="small" severity="danger"
                 @click="templateStore.deleteTemplate(storeId, slot.id)" />
             </div>
           </div>
@@ -53,22 +53,22 @@
     <ResponsiveDialog v-model:visible="addSlotOpen" :header="t('manager.template.addSlotTitle')" size="sm">
       <div class="space-y-3">
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('manager.template.dayOfWeek') }}</label>
-          <Select v-model="newSlot.day_of_week" :options="dayOptions" option-label="label" option-value="value" :loading="optionsStore.loading" fluid />
+          <label id="slot-day" class="text-sm font-medium text-gray-700">{{ t('manager.template.dayOfWeek') }}</label>
+          <Select aria-labelledby="slot-day" v-model="newSlot.day_of_week" :options="dayOptions" option-label="label" option-value="value" :loading="optionsStore.loading" fluid />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('manager.template.startTime') }}</label>
-            <InputText v-model="newSlot.start_time" placeholder="08:00" fluid />
+            <label for="slot-start" class="text-sm font-medium text-gray-700">{{ t('manager.template.startTime') }}</label>
+            <InputText id="slot-start" v-model="newSlot.start_time" placeholder="08:00" fluid />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('manager.template.endTime') }}</label>
-            <InputText v-model="newSlot.end_time" placeholder="16:00" fluid />
+            <label for="slot-end" class="text-sm font-medium text-gray-700">{{ t('manager.template.endTime') }}</label>
+            <InputText id="slot-end" v-model="newSlot.end_time" placeholder="16:00" fluid />
           </div>
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm font-medium text-gray-700">{{ t('manager.template.requiredRole') }}</label>
-          <InputText v-model="newSlot.required_role" :placeholder="t('common.example', { value: 'NURSE' })" fluid />
+          <label for="slot-role" class="text-sm font-medium text-gray-700">{{ t('manager.template.requiredRole') }}</label>
+          <InputText id="slot-role" v-model="newSlot.required_role" :placeholder="t('common.example', { value: 'NURSE' })" fluid />
         </div>
       </div>
       <template #footer>

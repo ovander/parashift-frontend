@@ -19,8 +19,9 @@
   >
     <!-- Controls bar -->
     <div class="flex items-center gap-3 px-5 py-3 border-b border-gray-100">
-      <label class="text-sm font-medium text-gray-600 whitespace-nowrap">{{ t('schedule.selectMonth') }}</label>
+      <label for="pdf-month" class="text-sm font-medium text-gray-600 whitespace-nowrap">{{ t('schedule.selectMonth') }}</label>
       <select
+        id="pdf-month"
         v-model="selectedMonth"
         class="border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-300"
       >

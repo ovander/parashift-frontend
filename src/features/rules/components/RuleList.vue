@@ -3,7 +3,7 @@
     <Column :header="t('rules.type')" style="width: 160px">
       <template #body="{ data }">
         <span class="text-xs font-medium bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">
-          {{ ruleTypeLabel(data.rule_type) }}
+          {{ t(`rules.typeName.${data.rule_type}`, data.rule_type) }}
         </span>
       </template>
     </Column>
@@ -18,6 +18,7 @@
       <template #body="{ data }">
         <ToggleSwitch
           :model-value="data.is_enabled"
+          :aria-label="t('rules.enabled')"
           @update:model-value="rulesStore.toggleEnabled(ctx.storeId, data.id)"
         />
       </template>
@@ -25,9 +26,10 @@
     <Column :header="t('common.actions')" style="width: 100px">
       <template #body="{ data }">
         <div class="flex gap-1">
-          <Button icon="pi pi-pencil" text rounded size="small" @click="emit('edit', data)" />
+          <Button icon="pi pi-pencil" :aria-label="t('common.edit')" text rounded size="small" @click="emit('edit', data)" />
           <Button
             icon="pi pi-trash"
+            :aria-label="t('common.delete')"
             text
             rounded
             size="small"
@@ -40,7 +42,7 @@
     <template #empty>
       <div class="text-center py-8 text-gray-400">
         <i class="pi pi-inbox text-3xl mb-2 block" />
-        No rules configured. Create your first rule to enforce scheduling policies.
+        {{ t('rules.none') }}
       </div>
     </template>
   </DataTable>
@@ -71,22 +73,10 @@ const confirm     = useConfirm()
 
 const emit = defineEmits<{ (e: 'edit', rule: Rule): void }>()
 
-const RULE_TYPE_LABELS: Record<string, string> = {
-  MAX_HOURS:  'Max Hours',
-  MIN_REST:   'Min Rest',
-  NO_OVERLAP: 'No Overlap',
-  COVERAGE:   'Coverage',
-  ROLE:       'Role',
-}
-
-function ruleTypeLabel(type: string): string {
-  return RULE_TYPE_LABELS[type] ?? type
-}
-
 function confirmDelete(rule: Rule) {
   confirm.require({
-    message: `Delete rule "${rule.description}"? This cannot be undone.`,
-    header: 'Delete Rule',
+    message: t('rules.deleteConfirm', { name: rule.description }),
+    header: t('rules.deleteTitle'),
     icon: 'pi pi-exclamation-triangle',
     rejectProps: { label: t('common.cancel'), outlined: true },
     acceptProps: { label: t('common.delete'), severity: 'danger' },
