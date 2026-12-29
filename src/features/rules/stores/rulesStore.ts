@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import api from '@/composables/useApi'
 import { useDirtyState } from '@/composables/useDirtyState'
+import { i18n } from '@/plugins/i18n'
 import { useUiStore } from '@/stores/ui'
 import { extractApiError, createDevlog } from '@/utils/logger'
 
@@ -42,24 +43,36 @@ export const useRulesStore = defineStore('rules', () => {
     }
   }
 
+  async function putRule(storeId: string, ruleId: string, payload: Partial<Rule>) {
+    const res = await api.put<Rule>(`/api/v1/stores/${storeId}/rules/${ruleId}`, payload)
+    const idx = rules.value.findIndex((r) => r.id === ruleId)
+    if (idx !== -1) rules.value[idx] = res.data
+    useUiStore().showToast('success', 'Rule updated')
+  }
+
   async function updateRule(storeId: string, ruleId: string, payload: Partial<Rule>) {
     dirty.markSaving()
     try {
-      const res = await api.put<Rule>(`/api/v1/stores/${storeId}/rules/${ruleId}`, payload)
-      const idx = rules.value.findIndex((r) => r.id === ruleId)
-      if (idx !== -1) rules.value[idx] = res.data
+      await putRule(storeId, ruleId, payload)
       dirty.markClean()
-      useUiStore().showToast('success', 'Rule updated')
     } catch (err) {
       dirty.markError(extractApiError(err))
       throw err
     }
   }
 
+  // `dirty` is the form's save state: the switch in the list does not touch it.
   async function toggleEnabled(storeId: string, ruleId: string) {
     const rule = rules.value.find((r) => r.id === ruleId)
     if (!rule) return
-    await updateRule(storeId, ruleId, { is_enabled: !rule.is_enabled })
+    const is_enabled = !rule.is_enabled
+    rule.is_enabled = is_enabled // at once: the switch has moved, and a second click has to undo this one
+    try {
+      await putRule(storeId, ruleId, { is_enabled })
+    } catch (err) {
+      rule.is_enabled = !rule.is_enabled // undoes this click only: another may be on its way
+      useUiStore().showToast('error', i18n.global.t('common.error'), extractApiError(err))
+    }
   }
 
   async function deleteRule(storeId: string, ruleId: string) {

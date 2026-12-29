@@ -68,7 +68,7 @@
         />
       </div>
 
-      <KSaveBanner :dirty="rulesStore.dirty as any" />
+      <KSaveBanner :dirty="rulesStore.dirty" />
     </form>
   </AppDrawer>
 </template>
@@ -121,7 +121,9 @@ const form = reactive({
   is_enabled:  true,
 })
 
-watch(() => props.rule, (rule) => {
+// Filled at every opening: edits that were cancelled or refused are not the rule's.
+watch([() => props.rule, visible], ([rule, open]) => {
+  if (!open) return
   if (rule) {
     form.type        = rule.rule_type as string
     form.severity    = rule.severity as RuleSeverity
@@ -136,6 +138,9 @@ watch(() => props.rule, (rule) => {
     form.is_enabled  = true
   }
 }, { immediate: true })
+
+// An error already read goes away with the form; one that comes after it closed is kept for the next opening.
+watch(visible, (open) => { if (!open && rulesStore.dirty.hasError) rulesStore.dirty.reset() })
 
 function validate(): boolean {
   Object.keys(errors).forEach((k) => delete errors[k])
