@@ -44,11 +44,11 @@
             <div v-for="day in DAY_OPTIONS" :key="day.value" class="flex flex-col min-h-[80px]">
               <div v-for="(row, si) in cellsFor('A', day.value)" :key="si"
                 class="px-1.5 pt-1.5 flex flex-col gap-0.5 border-b border-dashed border-gray-100 last:border-b-0">
-                <input v-model="row.start_time" type="time"
+                <input v-model="row.start_time" :aria-label="`${t('manager.weekTemplate.weekA')} ${day.label}, ${t('manager.template.startTime')}`" type="time"
                   class="w-full text-xs border border-gray-200 rounded px-1 py-0.5 font-mono text-center focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-400" />
-                <input v-model="row.end_time" type="time"
+                <input v-model="row.end_time" :aria-label="`${t('manager.weekTemplate.weekA')} ${day.label}, ${t('manager.template.endTime')}`" type="time"
                   class="w-full text-xs border border-gray-200 rounded px-1 py-0.5 font-mono text-center focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-400" />
-                <select v-model="row.role"
+                <select v-model="row.role" :aria-label="`${t('manager.weekTemplate.weekA')} ${day.label}, ${t('manager.template.requiredRole')}`"
                   class="w-full text-[10px] border border-gray-200 rounded px-1 py-0.5 text-gray-600 bg-white focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-400 truncate">
                   <option value="">{{ t('manager.weekTemplate.anyRole') }}</option>
                   <option v-for="r in optionsStore.jobRoles" :key="r.value" :value="r.value">{{ r.label }}</option>
@@ -102,11 +102,11 @@
             <div v-for="day in DAY_OPTIONS" :key="day.value" class="flex flex-col min-h-[80px]">
               <div v-for="(row, si) in cellsFor('B', day.value)" :key="si"
                 class="px-1.5 pt-1.5 flex flex-col gap-0.5 border-b border-dashed border-gray-100 last:border-b-0">
-                <input v-model="row.start_time" type="time"
+                <input v-model="row.start_time" :aria-label="`${t('manager.weekTemplate.weekB')} ${day.label}, ${t('manager.template.startTime')}`" type="time"
                   class="w-full text-xs border border-gray-200 rounded px-1 py-0.5 font-mono text-center focus:outline-none focus:ring-1 focus:ring-amber-300 focus:border-amber-400" />
-                <input v-model="row.end_time" type="time"
+                <input v-model="row.end_time" :aria-label="`${t('manager.weekTemplate.weekB')} ${day.label}, ${t('manager.template.endTime')}`" type="time"
                   class="w-full text-xs border border-gray-200 rounded px-1 py-0.5 font-mono text-center focus:outline-none focus:ring-1 focus:ring-amber-300 focus:border-amber-400" />
-                <select v-model="row.role"
+                <select v-model="row.role" :aria-label="`${t('manager.weekTemplate.weekB')} ${day.label}, ${t('manager.template.requiredRole')}`"
                   class="w-full text-[10px] border border-gray-200 rounded px-1 py-0.5 text-gray-600 bg-white focus:outline-none focus:ring-1 focus:ring-amber-300 focus:border-amber-400 truncate">
                   <option value="">{{ t('manager.weekTemplate.anyRole') }}</option>
                   <option v-for="r in optionsStore.jobRoles" :key="r.value" :value="r.value">{{ r.label }}</option>

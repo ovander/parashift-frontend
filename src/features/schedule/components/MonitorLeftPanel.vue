@@ -30,6 +30,7 @@
           size="small"
           text
           icon="pi pi-refresh"
+          :aria-label="t('schedule.shell.refresh')"
           @click="refreshForecast"
           :loading="forecastLoading"
         />

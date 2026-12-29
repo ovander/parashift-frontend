@@ -9,6 +9,7 @@
       <!-- Job role filter -->
       <Select
         v-model="filters.job_role"
+        :aria-label="t('common.jobRole')"
         :options="jobRoleOptions"
         option-label="label"
         option-value="value"
@@ -20,6 +21,7 @@
       <!-- Status filter -->
       <Select
         v-model="filters.status"
+        :aria-label="t('common.status')"
         :options="statusOptions"
         option-label="label"
         option-value="value"
@@ -31,6 +33,7 @@
       <!-- Store filter -->
       <Select
         v-model="filters.store_id"
+        :aria-label="t('common.store')"
         :options="storeOptions"
         option-label="label"
         option-value="value"
@@ -43,6 +46,7 @@
       <!-- Integrity filter (pre-selected from dashboard routing) -->
       <Select
         v-model="filters.integrity"
+        :aria-label="t('admin.dashboard.sectionIntegrity')"
         :options="integrityOptions"
         option-label="label"
         option-value="value"

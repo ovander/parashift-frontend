@@ -34,6 +34,7 @@
                 <Button
                   size="small"
                   icon="pi pi-check"
+                  :aria-label="t('leave.tooltipApprove')"
                   severity="success"
                   outlined
                   v-tooltip.top="t('leave.tooltipApprove')"
@@ -42,6 +43,7 @@
                 <Button
                   size="small"
                   icon="pi pi-times"
+                  :aria-label="t('leave.tooltipReject')"
                   severity="danger"
                   outlined
                   v-tooltip.top="t('leave.tooltipReject')"

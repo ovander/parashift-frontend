@@ -4,12 +4,14 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Tag from 'primevue/tag'
 import type { RuleSeverity } from '@/types'
 
 const props = defineProps<{ severity: RuleSeverity }>()
 
-const label = computed(() => props.severity)
+const { t } = useI18n()
+const label = computed(() => t(`rules.severityName.${props.severity}`, props.severity))
 
 const primeSeverity = computed(() => {
   switch (props.severity) {

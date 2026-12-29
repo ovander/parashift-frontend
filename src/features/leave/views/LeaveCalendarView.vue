@@ -32,6 +32,7 @@
           <Button
             v-if="leave.status === 'pending'"
             icon="pi pi-times"
+            :aria-label="t('leave.tooltipCancel')"
             text rounded size="small" severity="danger"
             v-tooltip.top="t('leave.tooltipCancel')"
             @click="confirmCancel(leave.id)"

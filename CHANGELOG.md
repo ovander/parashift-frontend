@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Screen readers announce every form field by its label and every icon button by its action. A list was
+  announced by the value chosen in it, and a date by its example.
+- The scheduling rules (list, form, messages and deletion), the swap request form and the tooltip of the button
+  that hides the publishing page's panel are in the user's language.
+- The "Optimize" panel's accept and dismiss buttons show their tooltips.
+
 ## [3.0.6] - 2026-12-29
 
 Fix release: start dates. **Upgrading from v3.0.5:** no API release and no build setting to change. Start

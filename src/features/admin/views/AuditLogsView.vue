@@ -11,8 +11,9 @@
         <div class="flex flex-wrap gap-3 items-end">
           <!-- Store filter -->
           <div class="flex flex-col gap-1 w-full sm:w-auto sm:min-w-[200px]">
-            <label class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.store') }}</label>
+            <label id="audit-store" class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.store') }}</label>
             <Select
+              aria-labelledby="audit-store"
               v-model="filter.storeId"
               :options="storeOptions"
               option-label="name"
@@ -27,8 +28,9 @@
 
           <!-- Action category -->
           <div class="flex flex-col gap-1 w-full sm:w-auto sm:min-w-[180px]">
-            <label class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('admin.audit.category') }}</label>
+            <label id="audit-category" class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('admin.audit.category') }}</label>
             <Select
+              aria-labelledby="audit-category"
               v-model="filter.resourceType"
               :options="resourceTypeOptions"
               option-label="label"
@@ -42,8 +44,9 @@
 
           <!-- Action -->
           <div class="flex flex-col gap-1 w-full sm:w-auto sm:min-w-[200px]">
-            <label class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('admin.audit.colAction') }}</label>
+            <label id="audit-action" class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('admin.audit.colAction') }}</label>
             <Select
+              aria-labelledby="audit-action"
               v-model="filter.action"
               :options="actionOptions"
               option-label="label"
@@ -58,8 +61,9 @@
 
           <!-- Date from -->
           <div class="flex flex-col gap-1">
-            <label class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.from') }}</label>
+            <label for="audit-from" class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.from') }}</label>
             <DatePicker
+              input-id="audit-from"
               v-model="filter.from"
               date-format="yy-mm-dd"
               :placeholder="t('common.startDate')"
@@ -72,8 +76,9 @@
 
           <!-- Date to -->
           <div class="flex flex-col gap-1">
-            <label class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.to') }}</label>
+            <label for="audit-to" class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ t('common.to') }}</label>
             <DatePicker
+              input-id="audit-to"
               v-model="filter.to"
               date-format="yy-mm-dd"
               :placeholder="t('common.endDate')"

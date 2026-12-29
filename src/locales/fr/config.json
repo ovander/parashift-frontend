@@ -6,7 +6,9 @@
     "saveBtn": "Enregistrer les horaires",
     "open": "Ouvert",
     "closed": "Fermé",
-    "saved": "Horaires d'ouverture mis à jour"
+    "saved": "Horaires d'ouverture mis à jour",
+    "opensAt": "{day} : heure d'ouverture",
+    "closesAt": "{day} : heure de fermeture"
   },
   "coverage": {
     "title": "Exigences de couverture",

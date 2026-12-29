@@ -126,7 +126,7 @@
         <!-- Panel toggle button — sits between the panel and the calendar -->
         <button
           class="flex-shrink-0 self-center z-10 -mx-2.5 w-5 h-12 flex items-center justify-center bg-white border border-gray-200 rounded-full shadow-sm text-gray-400 hover:text-gray-600 hover:bg-gray-50 transition-colors"
-          :title="panelOpen ? 'Hide panel' : 'Show panel'"
+          :title="panelOpen ? t('schedule.shell.hidePanel') : t('schedule.shell.showPanel')"
           @click="panelOpen = !panelOpen"
         >
           <i class="pi text-[10px]" :class="panelOpen ? 'pi-chevron-left' : 'pi-chevron-right'" />
@@ -168,8 +168,9 @@
         </p>
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('schedule.shell.fromDate') }}</label>
+            <label for="generate-from" class="text-sm font-medium text-gray-700">{{ t('schedule.shell.fromDate') }}</label>
             <DatePicker
+              input-id="generate-from"
               v-model="generateFrom"
               date-format="yy-mm-dd"
               show-icon
@@ -177,8 +178,9 @@
             />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-sm font-medium text-gray-700">{{ t('schedule.shell.toDate') }}</label>
+            <label for="generate-to" class="text-sm font-medium text-gray-700">{{ t('schedule.shell.toDate') }}</label>
             <DatePicker
+              input-id="generate-to"
               v-model="generateTo"
               date-format="yy-mm-dd"
               show-icon
