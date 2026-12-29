@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.7] - 2026-12-29
+
+Fix release: refused saves, field names and the rules page in French. **Upgrading from v3.0.6:** no API release
+and no build setting to change.
+
 ### Fixed
 
 - Screen readers announce every form field by its label and every icon button by its action. A list was
