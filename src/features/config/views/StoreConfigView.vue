@@ -373,7 +373,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, reactive } from 'vue'
+import { ref, computed, onMounted, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Button    from 'primevue/button'
 import ResponsiveDialog from '@/components/common/ResponsiveDialog.vue'
@@ -409,6 +409,7 @@ interface HourRow {
 
 const hourRows   = ref<HourRow[]>([])
 const hoursDirty = ref(false)
+const pageLoaded = ref(false)
 
 function buildHourRows() {
   const map = Object.fromEntries(store.openingHours.map(s => [s.day_of_week, s]))
@@ -424,6 +425,9 @@ function buildHourRows() {
   })
   hoursDirty.value = false
 }
+
+// The router loads the days without waiting for them: they can arrive after the hours.
+watch([pageLoaded, dayOptions], () => { if (pageLoaded.value) buildHourRows() })
 
 function markHoursDirty() { hoursDirty.value = true }
 
@@ -595,6 +599,6 @@ onMounted(async () => {
     store.fetchRequirements(storeId.value),
     store.fetchExceptions(storeId.value, todayISO(), oneYearAheadISO()),
   ])
-  buildHourRows()
+  pageLoaded.value = true
 })
 </script>

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- "Opening hours" on the store configuration page no longer stays empty when the list of days arrives after the rest
+  of the page.
+
 ## [3.0.7] - 2026-12-29
 
 Fix release: refused saves, field names and the rules page in French. **Upgrading from v3.0.6:** no API release
