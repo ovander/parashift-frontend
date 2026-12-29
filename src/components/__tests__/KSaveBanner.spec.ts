@@ -1,24 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import KSaveBanner from '@/components/KSaveBanner.vue'
 import type { DirtyStateHandle, DirtyState } from '@/composables/useDirtyState'
 
-function makeDirty(state: DirtyState, errorMsg = ''): DirtyStateHandle {
+// reactive() unwraps the refs, as the Pinia store that holds the handle does.
+function makeDirty(state: DirtyState, errorMsg = '') {
   const stateRef = ref<DirtyState>(state)
   const errRef   = ref(errorMsg)
-  return {
-    state:        stateRef as any,
-    isDirty:      ref(state === 'dirty') as any,
-    hasError:     ref(state === 'error') as any,
-    isSaving:     ref(state === 'saving') as any,
-    errorMessage: errRef as any,
+  return reactive<DirtyStateHandle>({
+    state:        stateRef,
+    isDirty:      ref(state === 'dirty'),
+    hasError:     ref(state === 'error'),
+    isSaving:     ref(state === 'saving'),
+    errorMessage: errRef,
     markDirty:  () => { stateRef.value = 'dirty' },
     markSaving: () => { stateRef.value = 'saving' },
     markClean:  () => { stateRef.value = 'clean' },
     markError:  (m = '') => { stateRef.value = 'error'; errRef.value = m },
     reset:      () => { stateRef.value = 'clean' },
-  }
+  })
 }
 
 beforeEach(() => { vi.useFakeTimers() })

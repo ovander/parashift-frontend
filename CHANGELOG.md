@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A rule, a leave request or a template that the server refuses is shown as not saved: the form said "Saved".
+  The planner no longer says "Saved" all the time.
+
 ## [3.0.6] - 2026-12-29
 
 Fix release: start dates. **Upgrading from v3.0.5:** no API release and no build setting to change. Start

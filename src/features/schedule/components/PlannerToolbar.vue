@@ -20,7 +20,7 @@
     />
 
     <!-- Save indicator -->
-    <KSaveBanner :dirty="scheduleStore.dirty as any" />
+    <KSaveBanner :dirty="scheduleStore.dirty" />
 
     <Divider layout="vertical" class="h-5" />
 

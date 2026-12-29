@@ -66,7 +66,7 @@
         />
       </div>
 
-      <KSaveBanner :dirty="rulesStore.dirty as any" />
+      <KSaveBanner :dirty="rulesStore.dirty" />
     </form>
   </AppDrawer>
 </template>
@@ -134,6 +134,9 @@ watch(() => props.rule, (rule) => {
     form.is_enabled  = true
   }
 }, { immediate: true })
+
+// An error left by an earlier attempt is not this one's.
+watch(visible, (open) => { if (open) rulesStore.dirty.reset() })
 
 function validate(): boolean {
   Object.keys(errors).forEach((k) => delete errors[k])

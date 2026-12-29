@@ -24,7 +24,7 @@
         <label class="text-sm font-medium text-gray-700">{{ t('leave.formReason') }}</label>
         <Textarea v-model="form.reason" rows="3" fluid />
       </div>
-      <KSaveBanner :dirty="leaveStore.dirty as any" />
+      <KSaveBanner :dirty="leaveStore.dirty" />
     </div>
     <template #footer>
       <Button :label="t('common.cancel')" outlined @click="visible = false" />
@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, computed } from 'vue'
+import { reactive, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Dialog from 'primevue/dialog'
 import Button from 'primevue/button'
@@ -73,6 +73,9 @@ const form = reactive({
 })
 
 function toISO(d: Date | null): string { return d ? fmtLocal(d) : '' }
+
+// An error left by an earlier attempt is not this one's.
+watch(visible, (open) => { if (open) leaveStore.dirty.reset() })
 
 async function submit() {
   if (!form.start_date || !form.end_date) return
