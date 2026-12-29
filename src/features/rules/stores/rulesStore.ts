@@ -59,7 +59,12 @@ export const useRulesStore = defineStore('rules', () => {
   async function toggleEnabled(storeId: string, ruleId: string) {
     const rule = rules.value.find((r) => r.id === ruleId)
     if (!rule) return
-    await updateRule(storeId, ruleId, { is_enabled: !rule.is_enabled })
+    try {
+      await updateRule(storeId, ruleId, { is_enabled: !rule.is_enabled })
+    } catch (err) {
+      dirty.reset() // the form's banner is not where this error belongs
+      useUiStore().showToast('error', extractApiError(err))
+    }
   }
 
   async function deleteRule(storeId: string, ruleId: string) {

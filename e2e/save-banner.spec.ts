@@ -21,7 +21,7 @@ async function pickDates(page: Page) {
   }
 }
 
-test('a rule the server refuses is not shown as saved', async ({ page }) => {
+async function openRules(page: Page) {
   await signInAs(page, MOCK_MANAGER)
   await mockApiCalls(page, {
     '/options': OPTIONS,
@@ -29,6 +29,10 @@ test('a rule the server refuses is not shown as saved', async ({ page }) => {
   })
   await refuse(page, 'PUT', '**/rules/r0')
   await page.goto(`/stores/${STORE_ID}/rules`)
+}
+
+test('a rule the server refuses is not shown as saved', async ({ page }) => {
+  await openRules(page)
   const edit = page.locator('tbody button:has(.pi-pencil)')
   const form = page.locator('.p-drawer')
   await edit.click()
@@ -85,4 +89,38 @@ test('a leave request on its way cannot be sent twice by reopening the form', as
   await expect(form).toHaveCount(0)
   await open.click()
   await expect(form.getByRole('button', { name: 'Request Leave' })).toBeDisabled()
+})
+
+test('a leave request refused after the form was closed is said to be refused', async ({ page }) => {
+  await signInAs(page, MOCK_EMPLOYEE)
+  await mockApiCalls(page, { '/options': OPTIONS, '/leave-requests': { data: [] } })
+  let answer = () => {}
+  const closed = new Promise<void>((resolve) => { answer = resolve })
+  await page.route('**/leave-requests', async (route) => {
+    if (route.request().method() !== 'POST') return route.fallback()
+    await closed
+    await route.fulfill({ status: 500, contentType: 'application/json', body: '{}' })
+  })
+  await page.goto(`/stores/${STORE_ID}/leave`)
+  const open = page.locator('main button:has(.pi-plus)').first()
+  const form = page.getByRole('dialog', { name: 'Request Leave' })
+  await open.click()
+  await pickDates(page)
+  await form.getByRole('button', { name: 'Request Leave' }).click()
+  await form.getByRole('button', { name: 'Cancel' }).click()
+  await expect(form).toHaveCount(0)
+  const refused = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/leave-requests'))
+  answer()
+  await refused
+  await open.click()
+  await expect(form.locator('.bg-red-50')).toBeVisible()
+})
+
+test('a rule that cannot be switched off says so at once, not in the next form', async ({ page }) => {
+  await openRules(page)
+  await page.locator('tbody [role=switch]').click()
+  await expect(page.locator('.p-toast-message-error')).toBeVisible()
+  await page.locator('tbody button:has(.pi-pencil)').click()
+  await expect(page.locator('.p-drawer').getByText('Edit rule')).toBeVisible()
+  await expect(page.locator('.p-drawer .bg-red-50')).toHaveCount(0)
 })

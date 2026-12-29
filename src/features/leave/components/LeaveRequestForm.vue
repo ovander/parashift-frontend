@@ -75,8 +75,8 @@ const form = reactive({
 
 function toISO(d: Date | null): string { return d ? fmtLocal(d) : '' }
 
-// An error left by an earlier attempt is not this one's.
-watch(visible, (open) => { if (open && leaveStore.dirty.hasError) leaveStore.dirty.reset() })
+// An error already read goes away with the form; one that comes after it closed is kept for the next opening.
+watch(visible, (open) => { if (!open && leaveStore.dirty.hasError) leaveStore.dirty.reset() })
 
 async function submit() {
   if (!form.start_date || !form.end_date) return

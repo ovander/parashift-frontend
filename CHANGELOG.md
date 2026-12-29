@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows
 - The "Optimize" panel's accept and dismiss buttons show their tooltips.
 - A rule, a leave request or a template that the server refuses is shown as not saved: the form said "Saved".
   The planner no longer says "Saved" all the time.
+- A rule that could not be switched on or off in the list says so.
 
 ## [3.0.6] - 2026-12-29
 

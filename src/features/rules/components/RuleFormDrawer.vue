@@ -137,8 +137,8 @@ watch(() => props.rule, (rule) => {
   }
 }, { immediate: true })
 
-// An error left by an earlier attempt is not this one's.
-watch(visible, (open) => { if (open && rulesStore.dirty.hasError) rulesStore.dirty.reset() })
+// An error already read goes away with the form; one that comes after it closed is kept for the next opening.
+watch(visible, (open) => { if (!open && rulesStore.dirty.hasError) rulesStore.dirty.reset() })
 
 function validate(): boolean {
   Object.keys(errors).forEach((k) => delete errors[k])
