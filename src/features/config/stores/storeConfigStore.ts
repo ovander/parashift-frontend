@@ -36,15 +36,21 @@ export const useStoreConfigStore = defineStore('storeConfig', () => {
   // ── Opening hours ──────────────────────────────────────────────────
   const openingHours  = ref<OpeningHourSlot[]>([])
   const loadingHours  = ref(false)
+  const hoursLoaded   = ref(false)
+  const hoursFailed   = ref(false)
   const savingHours   = ref(false)
 
   async function fetchOpeningHours() {
     loadingHours.value = true
+    hoursLoaded.value = false
     try {
       const res = await api.get<{ opening_hours: OpeningHourSlot[] }>('/api/v1/stores/me')
       openingHours.value = res.data.opening_hours ?? []
+      hoursLoaded.value = true
+      hoursFailed.value = false
       log.info('fetchOpeningHours ←', { count: openingHours.value.length })
     } catch (err) {
+      hoursFailed.value = true
       log.error('fetchOpeningHours failed', extractApiError(err))
     } finally {
       loadingHours.value = false
@@ -190,7 +196,7 @@ export const useStoreConfigStore = defineStore('storeConfig', () => {
 
   return {
     // opening hours
-    openingHours, loadingHours, savingHours,
+    openingHours, loadingHours, hoursLoaded, hoursFailed, savingHours,
     fetchOpeningHours, saveOpeningHours,
     // coverage requirements
     requirements, loadingRequirements, savingRequirement,
