@@ -7,6 +7,7 @@
     "open": "Open",
     "closed": "Closed",
     "saved": "Opening hours updated",
+    "loadError": "The opening hours could not be loaded.",
     "opensAt": "{day}: opens at",
     "closesAt": "{day}: closes at"
   },

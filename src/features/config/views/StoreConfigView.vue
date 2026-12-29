@@ -34,6 +34,11 @@
       </div>
 
       <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div v-if="store.hoursFailed" role="alert" class="flex items-center gap-2 px-5 py-2 text-sm text-red-700">
+          <i class="pi pi-exclamation-circle" />
+          {{ t('config.openingHours.loadError') }}
+          <Button :label="t('common.retry')" text size="small" class="ml-auto" :loading="store.loadingHours" @click="store.fetchOpeningHours()" />
+        </div>
         <div
           v-for="row in hourRows"
           :key="row.day"
@@ -409,7 +414,6 @@ interface HourRow {
 
 const hourRows   = ref<HourRow[]>([])
 const hoursDirty = ref(false)
-const pageLoaded = ref(false)
 
 function buildHourRows() {
   const map = Object.fromEntries(store.openingHours.map(s => [s.day_of_week, s]))
@@ -426,8 +430,9 @@ function buildHourRows() {
   hoursDirty.value = false
 }
 
-// The router loads the days without waiting for them: they can arrive after the hours.
-watch([pageLoaded, dayOptions], () => { if (pageLoaded.value) buildHourRows() })
+// No rows before the hours are read: saving replaces them all. The router loads the days without waiting for them,
+// so they can arrive after the hours.
+watch([() => store.hoursLoaded, dayOptions], () => { if (store.hoursLoaded) buildHourRows() })
 
 function markHoursDirty() { hoursDirty.value = true }
 
@@ -593,12 +598,9 @@ function copyConfigAuditJson() {
 }
 
 // ── Init ───────────────────────────────────────────────────────────────
-onMounted(async () => {
-  await Promise.all([
-    store.fetchOpeningHours(),
-    store.fetchRequirements(storeId.value),
-    store.fetchExceptions(storeId.value, todayISO(), oneYearAheadISO()),
-  ])
-  pageLoaded.value = true
+onMounted(() => {
+  store.fetchOpeningHours()
+  store.fetchRequirements(storeId.value)
+  store.fetchExceptions(storeId.value, todayISO(), oneYearAheadISO())
 })
 </script>

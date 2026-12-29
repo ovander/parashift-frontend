@@ -7,6 +7,7 @@
     "open": "Ouvert",
     "closed": "Fermé",
     "saved": "Horaires d'ouverture mis à jour",
+    "loadError": "Les horaires d'ouverture n'ont pas pu être chargés.",
     "opensAt": "{day} : heure d'ouverture",
     "closesAt": "{day} : heure de fermeture"
   },

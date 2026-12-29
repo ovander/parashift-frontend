@@ -18,6 +18,8 @@ All notable changes to this project are documented here. The format follows
 - On phones, the print button of "Download my schedule" is no longer half off the screen.
 - "Opening hours" on the store configuration page no longer stays empty when the list of days arrives after the rest
   of the page.
+- When a store's opening hours cannot be loaded, the configuration page says so and offers to try again. It showed
+  every day as closed, and saving then erased the store's hours.
 
 ## [3.0.7] - 2026-12-29
 
