@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.6] - 2026-12-29
+
+Fix release: start dates. **Upgrading from v3.0.5:** no API release and no build setting to change. Start
+dates already saved are not corrected.
+
 ### Fixed
 
 - The start date of an employee or a manager is saved as picked: in Belgian time it was saved a day early.
