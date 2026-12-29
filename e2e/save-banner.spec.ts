@@ -134,6 +134,7 @@ test('a rule that cannot be switched off says so at once, not in the next form',
   await openRules(page)
   await page.locator('tbody [role=switch]').click()
   await expect(page.locator('.p-toast-message-error')).toBeVisible()
+  await expect(page.locator('tbody [role=switch]')).toBeChecked()
   await page.locator('tbody button:has(.pi-pencil)').click()
   await expect(page.locator('.p-drawer').getByText('Edit rule')).toBeVisible()
   await expect(page.locator('.p-drawer .bg-red-50')).toHaveCount(0)
