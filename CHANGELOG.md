@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- On phones, the store configuration page fits the screen: "Save hours", the closing times and the buttons to edit
+  and delete a coverage requirement were off the screen and could not be reached.
 - On phones, the print button of "Download my schedule" is no longer half off the screen.
 
 ## [3.0.7] - 2026-12-29

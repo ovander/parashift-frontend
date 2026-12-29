@@ -110,12 +110,16 @@ const hardToTap = (page: Page) => page.evaluate(() => {
     const { width, height, right, bottom } = target.getBoundingClientRect()
     if (!width || e.closest('[aria-hidden="true"], .p-hidden-accessible') || getComputedStyle(target).display === 'inline') return []
     const arrow = target.matches('.p-inputnumber-button')
-    let box = target.parentElement
-    while (box && !arrow && getComputedStyle(box).overflowX === 'visible') box = box.parentElement
-    if (box && getComputedStyle(box).overflowX !== 'hidden') box = null // it can be slid into view
-    const edge = (arrow ? target.closest('.p-inputnumber') : box)?.getBoundingClientRect()
     const small = !arrow && (Math.round(width) < MIN || Math.round(height) < MIN)
-    const cut = edge && (right > edge.right + 1 || (arrow && bottom > edge.bottom + 1))
+    let cut = arrow && bottom > target.closest('.p-inputnumber')!.getBoundingClientRect().bottom + 1
+    // What a sliding box holds can be brought into view, if the box itself is not cut off. A hidden one only cuts.
+    for (let box = target.parentElement, edge = right; box; box = box.parentElement) {
+      const { overflowX } = getComputedStyle(box)
+      if (overflowX === 'visible') continue
+      const end = box.getBoundingClientRect().right
+      if (overflowX !== 'hidden') edge = end
+      else if (edge > end + 1) cut = true
+    }
     return small || cut ? [`${cut ? 'cut off ' : ''}${Math.round(width)}x${Math.round(height)} ${target.outerHTML.slice(0, 160)}`] : []
   })
 })
